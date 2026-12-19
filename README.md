@@ -32,6 +32,24 @@ Luego abrir http://localhost:8765
 
 La primera isoforma del catálogo es la de referencia: su parte exclusiva se pinta en rojo.
 
+## Requisitos
+
+- Python 3.10+ con `requests`, `numpy`, `pillow` y `pytest` (`python3 -m venv .venv && .venv/bin/pip install requests numpy pillow pytest`).
+- [VMD](https://www.ks.uiuc.edu/Research/vmd/) para los renders (`pipeline/vmd/vmd.sh` usa la ruta de macOS; cámbiala con la variable `VMDDIR`).
+- Los archivos de GENCODE release 50 en `gencode_release_50/` (no se suben al repositorio): `gencode.v50.basic.annotation.gtf.gz` y `gencode.v50.pc_translations.fa.gz`, de https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_50/
+
+## Licencia
+
+El código de este proyecto es software libre bajo la [GNU General Public License v3.0](LICENSE).
+
+Datos y librerías de terceros, con sus propias licencias:
+
+- **Estructuras 3D** (`web/data/structures/`): AlphaFold DB, © DeepMind y EMBL-EBI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Jumper et al., *Nature* 2021; Varadi et al., *Nucleic Acids Research* 2024. Las estructuras de la segunda isoforma están rotadas para superponerlas a la primera.
+- **Red de interacciones** (`web/data/network.json`): [STRING](https://string-db.org), CC BY 4.0. Szklarczyk et al., *Nucleic Acids Research* 2023.
+- **Anotación de genes**: [GENCODE](https://www.gencodegenes.org) release 50. Frankish et al., *Nucleic Acids Research* 2023.
+- **Librerías** (`web/vendor/`): [3Dmol.js](https://3dmol.org) 2.5.5 (BSD-3-Clause) y [3d-force-graph](https://github.com/vasturiano/3d-force-graph) 1.81.0 (MIT).
+- **Renders**: hechos con [VMD](https://www.ks.uiuc.edu/Research/vmd/) (Humphrey et al., *J. Mol. Graphics* 1996) y STRIDE (Frishman & Argos, *Proteins* 1995).
+
 ## Pruebas
 
 ```bash
