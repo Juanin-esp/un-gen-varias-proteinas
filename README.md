@@ -40,6 +40,8 @@ Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
 - **Abrir en VMD de escritorio**: aparece si `server.py` corre en la misma computadora y encuentra VMD. Si está en otra carpeta, indícala con la variable `VMD_PATH`.
 - **Etiquetas en cada modelo** (`web/labels.js`): señalan las partes de la proteína y las siguen al moverla; al tocar una se explica y se resalta. Salen de `parts` en `pipeline/catalog.json`, numeradas sobre la isoforma izquierda.
 - **Una sobre otra** (`web/merge.js`): un deslizador junta las dos isoformas hasta superponerlas.
+- **Exones en 3D**: al elegir un bloque del diagrama de exones, su tramo se colorea y se acerca en el visor.
+- **Fármacos unidos a la proteína** (`web/farmacos.js`): complejos experimentales del PDB para BCL2L1 (2YXJ, 4QNQ) y PKM (4G1N), con los residuos de contacto.
 - **Íconos propios** (`web/icons.js`), niveles Curioso, Estudiante y Científico, y recorrido guiado.
 - **Modo claro y oscuro**: se elige en la cabecera y el navegador lo recuerda. Los colores de cada gen se adaptan (`web/theme.js`).
 - **Red de interacciones** (`web/network.js`): se gira, se desplaza y sus puntos se mueven; al pasar el cursor por uno de los 10 genes se ven sus dos formas. Las imágenes están en `web/data/thumbs/GEN_a.webp` y `GEN_b.webp`.
@@ -91,6 +93,7 @@ El código de este proyecto es software libre bajo la [GNU General Public Licens
 
 Datos y librerías de terceros, con sus propias licencias:
 
+- **Complejos con fármacos** (`web/data/drugs/`): RCSB PDB, entradas 2YXJ, 4QNQ y 4G1N, dominio público (CC0).
 - **Estructuras 3D** (`web/data/structures/`): AlphaFold DB, © DeepMind y EMBL-EBI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Jumper et al., *Nature* 2021; Varadi et al., *Nucleic Acids Research* 2024. Las estructuras de la segunda isoforma están rotadas para superponerlas a la primera.
 - **Red de interacciones** (`web/data/network.json`): [STRING](https://string-db.org), CC BY 4.0. Szklarczyk et al., *Nucleic Acids Research* 2023.
 - **Anotación de genes**: [GENCODE](https://www.gencodegenes.org) release 50. Frankish et al., *Nucleic Acids Research* 2023.

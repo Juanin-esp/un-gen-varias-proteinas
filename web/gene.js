@@ -8,6 +8,13 @@ addEventListener("hashchange", () => location.reload());
 
 const pharma = fetch("data/pharma.json").then(r => r.json()).catch(e => { console.error(e); return []; });
 const MED_WARNING = "Información educativa de referencia. Todo tratamiento, dosis u horario debe ser indicado por un profesional de la salud.";
+// Las dosis y pautas de pipeline/catalog.json siguen pendientes de la revisión de Biología (REVISION_BIO.md)
+const SHOW_DOSES = false;
+const exonPick = { show: null }; // viewer.js lo rellena cuando los visores están listos
+// Una fila de data/pharma.json solo vale como fuente si habla del mismo fármaco que la ficha de la isoforma
+const GENERIC = new Set(["terapia", "génica", "preclínico", "inhibidores", "activador"]);
+const sameDrug = (row, drug) => !!drug && row.drug.toLowerCase().split(/[\s,;/()]+/)
+  .some(w => w.length >= 4 && !GENERIC.has(w) && drug.toLowerCase().includes(w));
 const fmt = rs => rs.map(([s, e]) => s === e ? `${s}` : `${s}–${e}`).join(", ");
 const count = rs => rs.reduce((n, [s, e]) => n + e - s + 1, 0);
 
@@ -48,6 +55,7 @@ function render(d) {
   drawTable(d, A, B, onlyA, onlyB);
   drawExons(d, A, B);
   drawStructures(d, A, B, onlyA, onlyB);
+  prepararFarmacos(d.gene, onlyA);
   setupChat(d, A, B);
   setupTour();
 
@@ -106,12 +114,18 @@ function setupSide(root, iso, other, only, side, key) {
     ["Farmacología", "farmaco", box => {
       box.append(el("p", "", p.role), el("p", "warn", MED_WARNING));
       pharma.then(rows => {
-        const r = rows.find(x => x.gene === gene && x.side.includes(key));
+        const r = rows.find(x => x.gene === gene && x.side.includes(key) && sameDrug(x, p.drug));
         if (r && box.contains(anchor)) anchor.replaceWith(el("p", "state " + r.state, r.status), pharmaLinks(r));
       });
       const anchor = el("span");
       box.append(anchor);
       if (!p.drug && !p.dose) { box.append(el("p", "note", "No hay un fármaco aprobado que actúe directamente sobre esta forma.")); return; }
+      if (!SHOW_DOSES) {
+        const dl = el("dl");
+        dl.append(el("dt", "", "Fármaco o principio activo"), el("dd", "", p.drug || "Sin fármaco directo"));
+        box.append(dl, el("p", "note", "Las dosis y pautas se publicarán cuando las revise alguien de Biología o Salud."));
+        return;
+      }
       const b = el("button", "ghost", "Consultar fármaco y pauta"), dl = el("dl");
       b.type = "button";
       b.setAttribute("aria-expanded", "false");
@@ -218,19 +232,48 @@ function drawExons(d, A, B) {
     let g = `<text x="0" y="${y + 5}" fill="${iso === B ? C.bText : col}" font-size="17" font-weight="600">${iso.label}</text>`;
     g += `<line x1="${ends[0]}" x2="${ends[1]}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.5" opacity=".6"/>`;
     for (const [s, e] of iso.exons) g += rect(s, e, y, 12, `style="fill:var(--paper)" stroke="${col}" stroke-width="1.5"`);
-    for (const [s, e] of iso.cds) g += rect(s, e, y, 26, `fill="${col}"`);
+    // Tramo de aminoácidos de cada bloque, en orden de traducción. Un codón partido cuenta en los dos bloques
+    let bases = 0;
+    const side = iso === A ? 0 : 1;
+    for (const [s, e] of minus ? [...iso.cds].reverse() : iso.cds) {
+      const inicio = Math.floor(bases / 3) + 1;
+      bases += e - s + 1;
+      const fin = Math.min(iso.length, Math.ceil(bases / 3));
+      const name = `${iso.label}, aminoácidos ${inicio}–${fin}`;
+      const on = exonPick.now && exonPick.now.i === side && exonPick.now.inicio === inicio;
+      g += rect(s, e, y, 26, `fill="${col}" class="pick" tabindex="0" role="button" aria-pressed="${!!on}" aria-label="${name}" data-iso="${side}" data-inicio="${inicio}" data-fin="${fin}"`)
+        .replace("/>", `><title>${name}</title></rect>`);
+    }
     // Parte codificante que la otra isoforma no usa
     const cuts = [...new Set([...iso.cds, ...other.cds].flatMap(([s, e]) => [s, e + 1]))].sort((p, q) => p - q);
     for (let i = 0; i < cuts.length - 1; i++) {
-      if (inRanges(iso.cds, cuts[i]) && !inRanges(other.cds, cuts[i])) g += rect(cuts[i], cuts[i + 1] - 1, y, 26, `fill="${C.diff}"`);
+      if (inRanges(iso.cds, cuts[i]) && !inRanges(other.cds, cuts[i])) g += rect(cuts[i], cuts[i + 1] - 1, y, 26, `fill="${C.diff}" pointer-events="none"`);
     }
     return g;
   };
   svg.setAttribute("viewBox", `0 0 ${W} 110`);
   svg.setAttribute("aria-label", `Exones de ${A.label} y ${B.label}. Las cajas llenas codifican proteína; en el color de contraste, lo que la otra forma no usa.`);
-  const paint = () => { svg.innerHTML = row(A, B, 30, C.a) + row(B, A, 80, C.b); };
+  const choose = ex => {
+    exonPick.now = ex;
+    svg.querySelectorAll(".pick").forEach(r => r.setAttribute("aria-pressed",
+      !!ex && +r.dataset.iso === ex.i && +r.dataset.inicio === ex.inicio));
+    $("exon-pick").hidden = !ex;
+    if (ex) $("exon-pick-text").textContent = `Resaltado: ${d.isoforms[ex.i].label} del aminoácido ${ex.inicio} al ${ex.fin}.`;
+    if (exonPick.show) exonPick.show(ex);
+  };
+  const paint = () => {
+    svg.innerHTML = row(A, B, 30, C.a) + row(B, A, 80, C.b);
+    svg.querySelectorAll(".pick").forEach(r => {
+      r.onclick = () => {
+        choose({ i: +r.dataset.iso, inicio: +r.dataset.inicio, fin: +r.dataset.fin });
+        $("compare").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      };
+      r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.onclick(); } };
+    });
+  };
   paint();
   onMode.push(paint);
+  $("clear-exon").onclick = () => choose(null);
 }
 
 /* ---------- recorrido guiado ---------- */

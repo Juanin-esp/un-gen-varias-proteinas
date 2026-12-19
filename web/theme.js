@@ -20,11 +20,14 @@ function applyTheme(c) {
     a, b, diff: dark ? until(c.diff, "#FFFFFF", paper, 5) : c.diff,
     bText: until(b, far, paper, 4.8), bg: mix(c.b, paper, 0.08), ink: dark ? "#EAF0F4" : mix(c.a, "#0A0F14", 0.3),
   };
+  // Exón elegido: morado, salvo en los genes cuya paleta ya es violeta o rosada
+  const [r, g, bl] = rgb(c.b);
+  t.pick = bl > g * 1.15 && r > g * 0.9 ? "#0FA3A3" : "#8E5BD0";
   const deep = mix(c.a, "#0A0F14", 0.3);
   const vars = {
     main: c.a, "main-text": until(a, far, paper, 4.8), a: until(a, far, paper, 4.8), "a-fill": a, "a-solid": c.a,
     b: t.bText, "b-fill": b, "b-solid": until(c.b, "#000000", "#FFFFFF", 4.8),
-    diff: t.diff, mist: t.bg, ink: t.ink, "on-diff": contrast(t.diff, "#FFFFFF") >= 4 ? "#FFFFFF" : deep,
+    diff: t.diff, mist: t.bg, pick: t.pick, ink: t.ink, "on-diff": contrast(t.diff, "#FFFFFF") >= 4 ? "#FFFFFF" : deep,
   };
   for (const k in vars) document.documentElement.style.setProperty(`--${k}`, vars[k]);
   return t;

@@ -38,7 +38,7 @@ function drawStructures(d, A, B, onlyA, onlyB) {
 const changedIn = only => only.length ? `resid ${only.map(([s, e]) => `${s} to ${e}`).join(" ")}` : "none";
 
 function startViewers(d, A, sides) {
-  const state = { mark: true, sync: true, spin: false, draw: "NewCartoon", color: "iso", sel: "all", clip: 0, part: null };
+  const state = { mark: true, sync: true, spin: false, draw: "NewCartoon", color: "iso", sel: "all", clip: 0, part: null, exon: null };
   const items = partItems(d, sides);
 
   const colorOf = s => {
@@ -49,7 +49,8 @@ function startViewers(d, A, sides) {
     }[state.color];
     // Con una etiqueta abierta, solo su parte conserva el color
     const part = state.part && items[sides.indexOf(s)].find(p => p.id === state.part), lit = part && new Set(part.res), dim = mix("#8795A0", C.bg, 0.35);
-    return a => state.part && !(lit && lit.has(a.resi)) ? dim : state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
+    const i = sides.indexOf(s), ex = state.exon;
+    return a => ex && ex.i === i && ex.inicio <= a.resi && a.resi <= ex.fin ? C.pick : state.part && !(lit && lit.has(a.resi)) ? dim : state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
   };
 
   // Aplica la representación y devuelve cuántos átomos quedaron en cada lado
@@ -142,11 +143,28 @@ function startViewers(d, A, sides) {
   }));
   addEventListener("resize", () => sides.forEach(s => s.v.resize()));
 
+  // Bloque de exón elegido en el diagrama: se colorea y se acerca en su visor
+  exonPick.show = ex => {
+    state.exon = ex;
+    if (ex && state.part) { state.part = null; labels.forEach(l => l.open(null)); }
+    apply();
+    if (!ex) return;
+    if (state.spin) $("spin").click();
+    const s = sides[ex.i], resi = [];
+    for (let r = ex.inicio; r <= ex.fin; r++) resi.push(r);
+    busy = true;
+    s.v.zoomTo({ resi });
+    s.v.zoom(0.8);
+    if (state.sync) follow(ex.i);
+    busy = false;
+  };
+
   apply();
   center();
   onMode.push(() => { sides.forEach(s => s.v.setBackgroundColor(C.bg)); apply(); });
   const labels = sides.map((s, i) => createLabels(s.box, s.v, items[i], {
     pick: id => {
+      if (state.exon) $("clear-exon").click();
       state.part = state.part === id ? null : id;
       labels.forEach(l => l.open(state.part));
       apply();
