@@ -22,7 +22,6 @@
       <button type="button" data-level="curioso" data-icon="curioso">Curioso</button><button type="button" data-level="estudiante" data-icon="estudiante">Estudiante</button><button type="button" data-level="cientifico" data-icon="cientifico">Científico</button>
     </div>
     <div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div>
-    <button type="button" class="ghost" id="tour-start" data-icon="recorrido">Recorrido</button>
   </header>
 
   <main class="gene">
@@ -80,7 +79,7 @@
     <section id="merge">
       <div class="merge-head">
         <h2>Una sobre otra</h2>
-        <p>Desliza para juntar las dos formas. Donde coinciden, se parecen; donde se separan, el gen hizo algo distinto.</p>
+        <p>Elige por dónde entra y cómo gira cada una, y desliza para juntarlas. Donde coinciden, se parecen; donde se separan, el gen hizo algo distinto.</p>
       </div>
       <div class="viewer" id="merge-view" role="img" aria-label="Las dos isoformas en un mismo visor"></div>
       <div class="merge-bar">
@@ -89,6 +88,36 @@
         <span class="end" aria-hidden="true">Separadas</span>
         <input id="merge-range" type="range" min="0" max="100" value="0">
         <span class="end" aria-hidden="true">Superpuestas</span>
+      </div>
+      <div class="merge-modes" id="merge-modes">
+        <div>
+          <h3 id="mode-path">Por dónde entran</h3>
+          <div class="seg" role="group" aria-labelledby="mode-path" data-group="path">
+            <button type="button" value="lados" data-icon="lados">Lados</button>
+            <button type="button" value="vertical" data-icon="vertical">Vertical</button>
+            <button type="button" value="diagonal" data-icon="diagonal">Diagonal</button>
+            <button type="button" value="cruz" data-icon="cruz">En cruz</button>
+          </div>
+        </div>
+        <div>
+          <h3 id="mode-turn">Cómo giran</h3>
+          <div class="seg" role="group" aria-labelledby="mode-turn" data-group="turn">
+            <button type="button" value="recto" data-icon="recto">Sin giro</button>
+            <button type="button" value="igual" data-icon="girar">Igual</button>
+            <button type="button" value="opuesto" data-icon="opuesto">Opuesto</button>
+            <button type="button" value="cabeza" title="La derecha empieza de cabeza" data-icon="cabeza">De cabeza</button>
+          </div>
+        </div>
+        <div>
+          <h3 id="mode-show">Qué destacar</h3>
+          <div class="seg" role="group" aria-labelledby="mode-show" data-group="show">
+            <button type="button" value="ambas" data-icon="juntar">Ambas</button>
+            <button type="button" value="izquierda"><i class="key a"></i>Izquierda</button>
+            <button type="button" value="derecha"><i class="key b"></i>Derecha</button>
+            <button type="button" value="cambios" id="merge-diff"><i class="key d"></i>Cambios</button>
+          </div>
+        </div>
+        <button type="button" id="merge-swap" data-icon="cambiar" aria-pressed="false">Invertir sentido</button>
       </div>
       <p class="result" id="merge-out"></p>
       <details id="render" hidden><summary>Ver la imagen hecha con VMD</summary><img id="render-img" alt="" loading="lazy"></details>
@@ -128,32 +157,15 @@
       </div>
     </section>
 
-    <section class="chat" aria-labelledby="chat-title">
-      <h2 id="chat-title">Pregúntale a la proteína</h2>
-      <p class="note" id="chat-status">Conectando con el bot…</p>
-      <div class="chat-log" id="chat-log" aria-live="polite"></div>
-      <div class="chips" id="chips"></div>
-      <form id="chat-form">
-        <label class="sr" for="chat-q">Tu pregunta</label>
-        <input id="chat-q" name="q" autocomplete="off" maxlength="1000" placeholder="Escribe una pregunta sobre estas isoformas" disabled>
-        <button type="submit" id="chat-send" data-icon="enviar" disabled>Preguntar</button>
-      </form>
-    </section>
-
     <footer class="note">Información educativa. Datos: GENCODE 50 y AlphaFold DB (estructuras predichas, no experimentales).</footer>
   </main>
-
-  <div class="tour" id="tour" role="dialog" aria-label="Recorrido guiado" hidden>
-    <p id="tour-text" aria-live="polite"></p>
-    <div><button type="button" class="ghost" id="tour-end">Salir</button><button type="button" id="tour-next">Siguiente</button></div>
-  </div>
 
   <script src="theme.js"></script>
   <script src="icons.js"></script>
   <script src="splice.js"></script>
   <script src="vmdsel.js"></script>
   <script src="cell.js"></script>
-  <script src="chat.js"></script>
+  <script src="guti.js"></script>
   <script src="pharma.js"></script>
   <script src="labels.js"></script>
   <script src="merge.js"></script>

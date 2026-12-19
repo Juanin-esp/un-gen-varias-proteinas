@@ -97,7 +97,7 @@ select {
 #graph:active { cursor: grabbing; }
 .net-names { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .net-names span { position: absolute; left: 0; top: 0; padding: .1rem .5rem; border-radius: var(--r); background: var(--veil); color: var(--ink); border-bottom: 2px solid var(--g); font-size: .85rem; font-weight: 700; }
-.net-tools { position: absolute; right: var(--gap); bottom: 1.4rem; display: flex; gap: .4rem; }
+.net-tools { position: absolute; left: var(--gap); bottom: 1.4rem; display: flex; gap: .4rem; }
 .net-tools button { background: var(--paper); min-width: 48px; min-height: 48px; font-weight: 600; }
 .net-card { position: absolute; left: 0; top: 0; width: min(30rem, calc(100% - 1rem)); padding: 1rem 1.1rem; pointer-events: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 18px 50px rgba(5, 12, 18, .28); }
 .net-card.small { width: max-content; max-width: 18rem; }
@@ -252,6 +252,14 @@ button.mark-tag[aria-expanded="true"] { background: var(--paper); color: var(--i
 .merge-bar { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; --knob: #fff; --rail: rgba(255, 255, 255, .35); }
 .merge-bar input::-webkit-slider-thumb { border-color: var(--diff); }
 .merge-bar input::-moz-range-thumb { border-color: var(--diff); }
+.merge-modes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.4rem; margin-top: 1.4rem; }
+.merge-modes h3 { margin: 0 0 .45rem; font: 600 .95rem var(--text); }
+.merge-modes .seg { background: var(--paper); border-color: transparent; color: var(--ink); }
+.merge-modes .seg button { color: var(--ink); background: none; white-space: nowrap; }
+.merge-modes .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.merge-modes .key { margin-right: .45em; }
+#merge-swap { background: none; border-color: rgba(255, 255, 255, .6); color: #fff; }
+#merge-swap[aria-pressed="true"] { background: #fff; color: #10171E; }
 #merge :focus-visible { outline-color: #fff; }
 #merge-go { background: #fff; color: #10171E; border-color: #fff; font-weight: 600; min-width: 8.6rem; }
 .result { font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.4; min-height: 2.8em; margin: 1rem 0 0; }
@@ -283,30 +291,54 @@ tbody th { color: var(--muted); font-weight: 400; width: 24%; }
 #residues button.diff { border-color: var(--diff); color: var(--ink); background: color-mix(in srgb, var(--diff) 18%, transparent); }
 #residues button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 
-/* ---------- chat ---------- */
-.chat { max-width: 54rem; }
-.chat-log { display: flex; flex-direction: column; gap: .8rem; margin: 1rem 0; }
-.msg { padding: .9rem 1.1rem; border-radius: var(--r); max-width: 44rem; white-space: pre-wrap; margin: 0; }
+/* ---------- Guti, la mesa de ayuda ---------- */
+.guti { position: fixed; right: max(1.2rem, env(safe-area-inset-right)); bottom: max(1.2rem, env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; pointer-events: none; }
+.guti > * { pointer-events: auto; }
+.guti-ball, .guti-ball[aria-expanded="true"] { display: flex; flex-direction: column; align-items: flex-end; gap: .7rem; padding: 0; min-height: 0; border: 0; background: none; color: var(--ink); }
+.guti-ball img { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--paper); outline: 3px solid var(--b-fill); box-shadow: 0 10px 28px rgba(10, 20, 26, .28); transition: transform .25s; }
+.guti-ball:hover img { transform: scale(1.06); }
+.guti-ball:focus-visible { outline-offset: 8px; border-radius: var(--pill); }
+.guti-ball span { background: var(--paper); border: 1px solid var(--line); border-radius: var(--pill); padding: .45rem 1rem; font-weight: 600; box-shadow: 0 6px 18px rgba(10, 20, 26, .14); }
+.says .guti-ball span, .guti-ball[aria-expanded="true"] span { display: none; }
+.guti-say, .guti-panel { background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(10, 20, 26, .24); }
+.guti-say { position: relative; width: min(21rem, calc(100vw - 2.4rem)); padding: 1rem 1.2rem 1.1rem; border-radius: 24px 24px 8px 24px; animation: guti-in .3s ease-out; }
+.guti-say strong { display: block; padding-right: 2.2rem; }
+.guti-say p { margin: .3rem 0 0; }
+.guti-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: .9rem; }
+.guti .go, .guti form button { background: var(--main); color: #fff; border-color: var(--main); font-weight: 600; }
+.guti-x { flex: none; width: 44px; padding: 0; border: 0; }
+.guti-x .ico { margin: 0; }
+.guti-say .guti-x { position: absolute; top: .35rem; right: .45rem; }
+.guti-panel { display: flex; flex-direction: column; width: min(25rem, calc(100vw - 2.4rem)); height: min(38rem, calc(100dvh - 12.5rem)); border-radius: var(--r-lg); overflow: hidden; animation: guti-in .25s ease-out; }
+.guti-panel:focus { outline: none; }
+.guti-panel header { display: flex; align-items: center; gap: .8rem; padding: .8rem .8rem .8rem 1.1rem; background: var(--main); color: #fff; }
+.guti-panel header img { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; }
+.guti-panel header div { flex: 1; display: grid; line-height: 1.3; }
+.guti-panel header strong { font: 400 1.4rem/1.2 var(--display); }
+.guti-panel header :focus-visible { outline-color: #fff; }
+.guti-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.1rem; }
+.guti-here { margin: 0 0 .9rem; padding: .8rem 1rem; background: var(--mist); border-radius: 22px 22px 22px 6px; }
+.guti-here strong { display: block; }
+.guti-tools, .guti .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+.guti-tools button { flex: 1 0 auto; padding: .4rem .8rem; }
+.guti .chips button { text-align: left; padding: .4rem .9rem; font-size: .9rem; }
+.chat-log { display: flex; flex-direction: column; gap: .7rem; margin: 1rem 0; }
+.msg { padding: .75rem 1rem; max-width: 92%; white-space: pre-wrap; margin: 0; }
 .msg.user { align-self: flex-end; background: var(--main); color: #fff; }
 .msg.bot { align-self: flex-start; background: var(--mist); }
-.msg.error, .msg.wait { color: var(--muted); }
-.chat .chips { margin-bottom: .8rem; }
-#chat-form { display: flex; gap: .6rem; }
-#chat-form input { flex: 1; min-width: 0; font-size: 1rem; background: var(--paper); border: 1px solid #8795A0; border-radius: var(--r); padding: .7rem .9rem; min-height: 50px; }
-#chat-form button { background: var(--main); color: #fff; border-color: var(--main); font-weight: 600; }
-
-.tour {
-  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 30; width: min(34rem, calc(100vw - 2rem));
-  background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--diff); border-radius: var(--r); padding: 1.2rem 1.4rem;
-  box-shadow: 0 18px 50px rgba(10, 42, 32, .22);
-}
-.tour p { margin: 0 0 .9rem; font-size: 1.08rem; }
-.tour div { display: flex; justify-content: flex-end; gap: .6rem; }
-#tour-next { background: var(--main); color: #fff; border-color: var(--main); font-weight: 600; }
+.msg.wait { color: var(--muted); }
+.guti form { display: flex; gap: .5rem; padding: .7rem 1.1rem 0; border-top: 1px solid var(--line); }
+.guti form input { flex: 1; min-width: 0; font-size: 1rem; background: var(--paper); border: 1px solid #8795A0; border-radius: var(--pill); padding: .6rem 1rem; min-height: 46px; }
+.guti form button { width: 46px; min-height: 46px; padding: 0; }
+.guti form .ico { margin: 0; }
+.guti-panel > .note { margin: 0; padding: .5rem 1.1rem .8rem; font-size: .82rem; }
+main { padding-bottom: 6rem; }
+.home .rail { padding-right: 7.5rem; } /* deja libre la bolita */
+@keyframes guti-in { from { opacity: 0; transform: translateY(12px); } }
 
 /* ---------- curvas ---------- */
 body { overflow-x: clip; }
-button, .cta, .go select, .bar select, .top a, #chat-form input, .pharma-bar input, .fine .row input { border-radius: var(--pill); }
+button, .cta, .go select, .bar select, .top a, .pharma-bar input, .fine .row input { border-radius: var(--pill); }
 .seg, .switch { border-radius: var(--pill); overflow: hidden; }
 .fates { border-radius: var(--r-lg); overflow: hidden; }
 .seg button, .switch button, .fates button, .rail button { border-radius: 0; }
@@ -315,7 +347,7 @@ button, .cta, .go select, .bar select, .top a, #chat-form input, .pharma-bar inp
 .duo, .vmd, .factbox { border-radius: var(--r-lg); }
 .duo { overflow: hidden; }
 .viewer { border-radius: 20px; }
-#merge-view, .net-card, .tour, #render img { border-radius: var(--r-lg); overflow: hidden; }
+#merge-view, .net-card, #render img { border-radius: var(--r-lg); overflow: hidden; }
 .net-card img { border-radius: 16px; margin-top: .6rem; }
 .net-card figure { border-top: 0; }
 .net-card img { border-bottom: 3px solid var(--g); }
@@ -355,6 +387,7 @@ input[type="range"] { border-radius: var(--pill); }
 @media (max-width: 640px) {
   .mark-tag { font-size: .76rem; padding: .25rem .45rem; }
   .mark-tag > span:not(.what) { display: none; }
+  .merge-modes > * { flex: 1 0 100%; }
   .merge-bar { flex-wrap: wrap; }
   .merge-bar #merge-go { flex: 1 0 100%; }
   .merge-bar .end { font-size: .85rem; }
@@ -364,11 +397,15 @@ input[type="range"] { border-radius: var(--pill); }
   .top div > a, .top p span { display: none; }
   .bar { flex-wrap: wrap; gap: .5rem .7rem; }
   .bar #mode { order: 2; flex: 1; }
-  .bar #tour-start { order: 3; }
   .bar #level { order: 1; flex: 1 0 100%; }
   .seg button { flex: 1; padding: .4rem .3rem; }
   .gene > section { margin-bottom: 4rem; }
   .viewer, #merge-view { height: 360px; }
+  .guti { right: .9rem; bottom: .9rem; }
+  .guti-ball span { display: none; }
+  .guti-ball img { width: 62px; height: 62px; }
+  .guti-say { font-size: .95rem; }
+  .guti-panel { width: calc(100vw - 1.8rem); height: min(34rem, calc(100dvh - 7rem)); }
   .go > * { flex: 1 1 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

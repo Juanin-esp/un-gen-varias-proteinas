@@ -13,12 +13,13 @@
   <script defer src="splice.js"></script>
   <script defer src="network.js"></script>
   <script defer src="pharma.js"></script>
+  <script defer src="guti.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body class="home">
   <header class="top"><p data-icon="helice">Tsáchi Bio 3D <span>Un gen, varias proteínas</span></p><div><a href="#red" data-icon="red">Red</a><a href="#farmacos" data-icon="farmaco">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div></div></header>
   <main>
-    <section class="stage">
+    <section class="stage" id="inicio">
       <canvas id="helix" role="img" aria-label="Hélice de ADN en 3D con los exones del gen elegido"></canvas>
       <div class="intro" aria-live="polite">
         <h1 id="question">¿Y si un mismo gen pudiera salvar o matar a una célula?</h1>

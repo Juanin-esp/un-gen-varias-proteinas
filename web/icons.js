@@ -22,11 +22,21 @@ const ICONS = {
   abrir: '<path d="M13 4h7v7M20 4l-9.5 9.5M17 14v6H4V7h6"/>',
   corte: '<path d="M12 2v20M9 6L3.5 9v6L9 18"/><path d="M15 6l5.5 3v6L15 18" stroke-dasharray="2 2.5"/>',
   juntar: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+  // modos de "Una sobre otra"
+  lados: '<path d="M2 12h7M6 8.5L9.5 12 6 15.5M22 12h-7M18 8.5L14.5 12l3.5 3.5"/>',
+  vertical: '<path d="M12 2v7M8.5 6L12 9.5 15.5 6M12 22v-7M8.5 18l3.5-3.5 3.5 3.5"/>',
+  diagonal: '<path d="M3.5 3.5L10 10M10 5v5H5M20.5 20.5L14 14M14 19v-5h5"/>',
+  cruz: '<path d="M2 15h9M7.5 11.5L11 15l-3.5 3.5M16 2v9M12.5 7.5L16 11l3.5-3.5"/>',
+  recto: '<path d="M4 8h15M16 5l3.5 3L16 11M20 16H5M8 13l-3.5 3L8 19"/>',
+  opuesto: '<path d="M10 5a7 7 0 1 0 0 14M7.5 2.5L10.5 5 8 7.8M14 5a7 7 0 0 1 0 14M16.5 16.2L13.5 19l3 2.5"/>',
+  cabeza: '<path d="M7 20V5M3.5 8.5L7 5l3.5 3.5M17 4v15M13.5 15.5L17 19l3.5-3.5"/>',
+  cambiar: '<path d="M4 8h15M15.5 4.5L19 8l-3.5 3.5M20 16H5M8.5 12.5L5 16l3.5 3.5"/>',
   // pestañas de cada isoforma
   ventajas: '<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6zM8.5 12l2.5 2.5 4.5-5"/>',
   desventajas: `<path d="M12 3.5L22 20.5H2zM12 10v5"/>${dot(12, 17.8, 1)}`,
   enfermedades: '<path d="M2 12.5h4.5L9 6l4.5 12.5 2.5-6h6"/>',
   farmaco: '<path d="M4.3 12.6l8.3-8.3a5 5 0 0 1 7.1 7.1l-8.3 8.3a5 5 0 0 1-7.1-7.1zM8.5 8.5l7 7"/>',
+  cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
   enviar: '<path d="M3 11.5L21 3l-7 18-3.5-7.5zM10.5 13.5L21 3"/>',
   // formas de dibujo
   NewCartoon: '<path d="M3 17c0-9 6-12 6-5s6 4 6-3M3 20.5c2.5 0 3.5-2 4.5-4M15 9c0-4 3-5 6-5l-2 3"/><path d="M9 12c0 7 6 8 9 4"/>',
