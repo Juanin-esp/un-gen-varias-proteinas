@@ -41,7 +41,7 @@ function render(d) {
   onMode.push(() => Object.assign(C, applyTheme(d.colors)));
   const [A, B] = d.isoforms, cmp = d.comparison;
   const onlyA = cmp.only_in[A.label], onlyB = cmp.only_in[B.label];
-  document.title = `${d.gene}: ${A.label} y ${B.label}`;
+  document.title = `${d.gene}: ${A.label} y ${B.label} | Tsáchi Bio 3D`;
   $("name").append(icon(d.gene), d.gene);
   $("official").textContent = d.official_name;
   $("question").textContent = d.question;

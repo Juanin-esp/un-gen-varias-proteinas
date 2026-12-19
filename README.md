@@ -1,4 +1,6 @@
-# Un gen, varias proteínas
+# Tsáchi Bio 3D
+
+**Un gen, varias proteínas**
 
 Explorador de isoformas de proteínas humanas en 3D. Datos: GENCODE 50, AlphaFold DB, STRING. Renders: VMD.
 

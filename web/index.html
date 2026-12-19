@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Un gen, varias proteínas</title>
+  <title>Tsáchi Bio 3D: un gen, varias proteínas</title>
   <meta name="claude:search" content="Explorador de isoformas de proteínas humanas. Portada blanca y médica, con un color propio por gen y una hélice de ADN 3D cuyos tramos son los exones reales del gen: al elegir una isoforma, los tramos de contraste salen o entran. Debajo, una red 3D de interacciones.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M9 3c0 13 14 13 14 26M23 3C23 16 9 16 9 29%27 fill=%27none%27 stroke=%27%231F3FA8%27 stroke-width=%274%27/%3E%3C/svg%3E">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("modo") || "claro"; } catch { document.documentElement.dataset.theme = "claro"; }</script>
@@ -16,7 +16,7 @@
   <script defer src="home.js"></script>
 </head>
 <body class="home">
-  <header class="top"><p data-icon="helice">Un gen, varias proteínas</p><div><a href="#red" data-icon="red">Red</a><a href="#farmacos" data-icon="farmaco">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div></div></header>
+  <header class="top"><p data-icon="helice">Tsáchi Bio 3D <span>Un gen, varias proteínas</span></p><div><a href="#red" data-icon="red">Red</a><a href="#farmacos" data-icon="farmaco">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div></div></header>
   <main>
     <section class="stage">
       <canvas id="helix" role="img" aria-label="Hélice de ADN en 3D con los exones del gen elegido"></canvas>
