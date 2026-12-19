@@ -26,6 +26,8 @@ function drawStructures(d, A, B, onlyA, onlyB) {
       s.model = s.v.addModel(pdbs[i], "pdb");
       s.atoms = s.model.selectedAtoms({});
     });
+    // Copia de la derecha en el visor izquierdo, para superponerlas (ya vienen alineadas)
+    sides[0].ghost = sides[0].v.addModel(pdbs[1], "pdb");
     startViewers(d, A, sides);
   }).catch(e => {
     console.error(e);
@@ -37,7 +39,8 @@ function drawStructures(d, A, B, onlyA, onlyB) {
 const changedIn = only => only.length ? `resid ${only.map(([s, e]) => `${s} to ${e}`).join(" ")}` : "none";
 
 function startViewers(d, A, sides) {
-  const state = { mark: true, sync: true, spin: false, draw: "NewCartoon", color: "iso", sel: "all", clip: 0 };
+  const state = { mark: true, sync: true, spin: false, overlay: false, exon: null, draw: "NewCartoon", color: "iso", sel: "all", clip: 0 };
+  const EXON = "#8E5BD0"; // bloque de exón elegido en el diagrama
 
   const colorOf = s => {
     const base = {
@@ -45,7 +48,9 @@ function startViewers(d, A, sides) {
       ss: a => a.ss === "h" ? "#8E3FB0" : a.ss === "s" ? "#E0A100" : "#9AA9B2",
       index: a => `hsl(${Math.round(240 - 240 * a.resi / s.iso.length)},70%,45%)`,
     }[state.color];
-    return a => state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
+    const i = s.key === "b" ? 1 : 0, ex = state.exon;
+    return a => ex && ex.i === i && ex.inicio <= a.resi && a.resi <= ex.fin ? EXON
+      : state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
   };
 
   // Aplica la representación y devuelve cuántos átomos quedaron en cada lado
@@ -55,15 +60,22 @@ function startViewers(d, A, sides) {
     if (state.draw === "Surf" && Math.max(...n) > MAX_SURF) {
       throw new Error(`Surf admite hasta ${MAX_SURF} átomos por lado. Reduce la selección, por ejemplo con "resid 1 to 100".`);
     }
+    const keeps = sides.map((s, i) => new Set(s.atoms.filter((_, k) => hits[i][k]).map(a => a.serial)));
+    // Dibuja en un modelo la selección y los colores de un lado (la copia superpuesta usa los de la derecha)
+    const paint = (v, model, keep, s, opacity) => {
+      const sel = { model, predicate: a => keep.has(a.serial) }, c = colorOf(s);
+      model.setStyle({}, {});
+      if (state.draw !== "Surf") model.setStyle(sel, STYLE[state.draw](c));
+      else if (keep.size) v.addSurface($3Dmol.SurfaceType.VDW, { colorfunc: c, opacity }, sel);
+    };
     sides.forEach((s, i) => {
-      const keep = new Set(s.atoms.filter((_, k) => hits[i][k]).map(a => a.serial));
-      const sel = { predicate: a => keep.has(a.serial) }, c = colorOf(s);
       s.v.removeAllSurfaces();
-      s.model.setStyle({}, {});
-      if (state.draw !== "Surf") s.model.setStyle(sel, STYLE[state.draw](c));
-      else if (keep.size) s.v.addSurface($3Dmol.SurfaceType.VDW, { colorfunc: c, opacity: 1 }, sel);
-      s.v.render();
+      paint(s.v, s.model, keeps[i], s, 1);
     });
+    const ghost = sides[0].ghost;
+    ghost.setStyle({}, {});
+    if (state.overlay) paint(sides[0].v, ghost, keeps[1], sides[1], 0.6);
+    sides.forEach(s => s.v.render());
     $("mark").disabled = state.color !== "iso";
     return n;
   }
@@ -73,7 +85,7 @@ function startViewers(d, A, sides) {
   let busy = false;
   sides.forEach(s => {
     const sure = s.iso.structure.plddt.filter(b => b >= 70).length;
-    s.focus = sure >= 0.4 * s.iso.length ? { predicate: a => a.b >= 70 } : {};
+    s.focus = sure >= 0.4 * s.iso.length ? { model: s.model, predicate: a => a.b >= 70 } : { model: s.model };
     const at = s.atoms.filter(x => !s.focus.predicate || s.focus.predicate(x));
     const mid = ["x", "y", "z"].map(k => at.reduce((n, x) => n + x[k], 0) / at.length);
     s.radius = s.atoms.reduce((q, x) => Math.max(q, Math.hypot(x.x - mid[0], x.y - mid[1], x.z - mid[2])), 1);
@@ -90,12 +102,12 @@ function startViewers(d, A, sides) {
     busy = false;
     clip();
   }
-  // Copia rotación y desplazamiento de un visor al otro. El zoom de cada lado es independiente
+  // Copia rotación, desplazamiento y zoom de un visor al otro, relativos a la vista fija de cada uno
   function follow(from) {
     const to = sides[1 - from], src = sides[from];
     if (!src.home || !to.home) return;
     const v = src.v.getView();
-    to.v.setView([0, 1, 2].map(k => to.home[k] + v[k] - src.home[k]).concat(to.v.getView()[3], v.slice(4)));
+    to.v.setView([0, 1, 2, 3].map(k => to.home[k] + v[k] - src.home[k]).concat(v.slice(4)));
   }
   sides.forEach((s, i) => s.v.setViewChangeCallback(() => {
     if (busy || !state.sync) return;
@@ -109,6 +121,7 @@ function startViewers(d, A, sides) {
     b.onclick = () => { state[key] = !state[key]; b.setAttribute("aria-pressed", state[key]); after(); };
   };
   toggle("mark", "mark", apply);
+  toggle("overlay", "overlay", apply);
   toggle("sync", "sync", () => { if (state.sync) { busy = true; follow(0); busy = false; } });
   let near = true, turning = false;
   function turn() {
@@ -137,6 +150,21 @@ function startViewers(d, A, sides) {
     busy = false;
   }));
   addEventListener("resize", () => sides.forEach(s => s.v.resize()));
+
+  // Bloque de exón elegido en el diagrama: se colorea y se acerca en su visor
+  exonPick.show = ex => {
+    state.exon = ex;
+    apply();
+    if (!ex) return;
+    if (state.spin) $("spin").click();
+    const s = sides[ex.i], resi = [];
+    for (let r = ex.inicio; r <= ex.fin; r++) resi.push(r);
+    busy = true;
+    s.v.zoomTo({ model: s.model, resi });
+    s.v.zoom(0.8);
+    if (state.sync) follow(ex.i);
+    busy = false;
+  };
 
   apply();
   center();

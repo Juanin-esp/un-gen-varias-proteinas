@@ -29,6 +29,27 @@ def _ranges(idx: list) -> list:
     return out
 
 
+def local_structure(name: str, transcript: str, seq: str) -> tuple:
+    """Estructura ya publicada en web/data, para no perderla si AlphaFold DB no responde.
+
+    Devuelve (texto PDB, fuente) o (None, None). Solo se usa si la secuencia coincide.
+    """
+    path = OUT / "structures" / f"{name}_{transcript}.pdb"
+    if not path.exists():
+        return None, None
+    pdb = path.read_text(encoding="utf-8")
+    if st.pdb_sequence(pdb) != seq:
+        return None, None
+    source = "AlphaFold DB"
+    try:
+        old = json.loads((OUT / "genes" / f"{name}.json").read_text(encoding="utf-8"))
+        source = next(i["structure"]["source"] for i in old["isoforms"]
+                      if i["transcript"] == transcript and i.get("structure"))
+    except (OSError, ValueError, KeyError, StopIteration):
+        pass
+    return pdb, source
+
+
 def build_gene(entry: dict, gene: dict, prots: dict) -> dict:
     name = entry["gene"]
     print(f"== {name}")
@@ -38,13 +59,18 @@ def build_gene(entry: dict, gene: dict, prots: dict) -> dict:
         t = iso["transcript"]
         seq = prots[t]
         pdb, version = st.fetch_alphafold(iso["uniprot"])
+        source = f"AlphaFold DB v{version}"
+        if not pdb:  # sin conexión o API caída: se conserva la copia local
+            pdb, source = local_structure(name, t, seq)
+            if pdb:
+                print(f"  Se conserva la estructura local de {t}")
         rec = {**iso, "name": gene["transcripts"][t]["name"], "length": len(seq), "sequence": seq,
                "exons": gene["transcripts"][t]["exons"], "cds": gene["transcripts"][t]["cds"],
                "structure": None}
         if pdb:
             if st.pdb_sequence(pdb) != seq:
                 print(f"  AVISO: la secuencia de AlphaFold {iso['uniprot']} no coincide con {t}")
-            rec["structure"] = {"source": f"AlphaFold DB v{version}", "uniprot": iso["uniprot"],
+            rec["structure"] = {"source": source, "uniprot": iso["uniprot"],
                                 "mean_plddt": st.mean_plddt(pdb), "plddt": st.plddt_per_residue(pdb),
                                 "file": f"structures/{name}_{t}.pdb"}
             rec["_pdb"] = pdb

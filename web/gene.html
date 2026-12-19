@@ -50,6 +50,7 @@
           <button type="button" id="center">Centrar vista fija</button>
           <button type="button" id="mark" aria-pressed="true">Resaltar lo que cambia</button>
           <button type="button" id="sync" aria-pressed="true">Mover juntas</button>
+          <button type="button" id="overlay" aria-pressed="false">Superponer</button>
           <button type="button" id="spin" aria-pressed="false">Girar</button>
           <button type="button" id="vmd-toggle" aria-expanded="false" aria-controls="vmd">Modo VMD</button>
         </div>
@@ -75,7 +76,8 @@
         <article class="side b" id="side-b"></article>
         <p class="rmsd" id="rmsd" hidden></p>
       </div>
-      <p class="note legend"><span class="key a"></span> izquierda <span class="key b"></span> derecha <span class="key d"></span> lo que cambia. Arrastra para rotar; usa la rueda o pellizca para acercar cada lado por separado.</p>
+      <p class="note legend"><span class="key a"></span> izquierda <span class="key b"></span> derecha <span class="key d"></span> lo que cambia. Arrastra para rotar y usa la rueda o pellizca para acercar. Con «Mover juntas», giro, desplazamiento y zoom se copian al otro lado. «Superponer» dibuja la derecha sobre la izquierda.</p>
+      <p class="note exon-pick" id="exon-pick" hidden><span id="exon-pick-text"></span> <button type="button" class="ghost" id="clear-exon">Quitar selección</button></p>
     </section>
 
     <section id="edit">
@@ -89,8 +91,34 @@
       <h2>Datos informáticos y estructurales</h2>
       <div class="scroll"><table id="table"></table></div>
       <h3>Exones de cada isoforma, de 5′ a 3′ (intrones acortados)</h3>
-      <div class="scroll"><svg id="exons" role="img"></svg></div>
+      <div class="scroll"><svg id="exons" role="group"></svg></div>
+      <p class="note">Elige un bloque relleno para verlo en 3D. Si un codón cruza la unión de dos exones, su aminoácido cuenta en ambos bloques.</p>
       <p class="note" id="rmsd-text"></p>
+    </section>
+
+    <section class="complexes" id="complejos" hidden>
+      <h2>Fármacos unidos a la proteína</h2>
+      <p class="lead">Estructuras experimentales del PDB con el fármaco en su sitio de unión. Los residuos en contacto que caen en la región que cambia entre isoformas llevan el color de contraste.</p>
+      <div class="chips" id="complexes" role="group" aria-label="Complejos experimentales"></div>
+      <div class="drug-grid">
+        <div>
+          <div class="viewer" id="drug-view" role="img" aria-label="Complejo experimental en tres dimensiones"></div>
+          <div class="controls">
+            <button type="button" id="binding" aria-pressed="true">Sitio de unión</button>
+            <button type="button" id="whole" aria-pressed="false">Vista general</button>
+            <button type="button" id="contacts" aria-pressed="true">Contactos</button>
+          </div>
+        </div>
+        <div>
+          <h3 id="drug-name"></h3>
+          <p class="sci" id="drug-info"></p>
+          <div class="drug-key" id="drug-key"></div>
+          <p id="drug-result" aria-live="polite"></p>
+          <div id="residues"></div>
+          <p class="note" id="drug-note"></p>
+          <a id="pdb" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
     </section>
 
     <section class="render" id="render" hidden>
@@ -127,6 +155,7 @@
   <script src="cell.js"></script>
   <script src="chat.js"></script>
   <script src="pharma.js"></script>
+  <script src="farmacos.js"></script>
   <script src="viewer.js"></script>
   <script src="gene.js"></script>
 </body>
