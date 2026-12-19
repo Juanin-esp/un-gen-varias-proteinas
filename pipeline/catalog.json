@@ -17,6 +17,42 @@
         }
       ],
       "why": "BORRADOR para que Bio lo revise: el mismo gen BCL2L1 produce dos proteínas con funciones opuestas. Bcl-xL mantiene viva a la célula y muchos tumores la producen en exceso para resistir la quimioterapia; Bcl-xS, que pierde 63 aminoácidos por splicing alternativo del exón 2, favorece la muerte celular. Cambiar el splicing hacia Bcl-xS se estudia como estrategia contra el cáncer."
+    },
+    {
+      "gene": "PKM",
+      "isoforms": [
+        {
+          "transcript": "ENST00000335181",
+          "uniprot": "P14618",
+          "label": "PKM2",
+          "role": "Isoforma de tumores y tejidos en división: frena el último paso de la glucólisis y desvía azúcar a construir células"
+        },
+        {
+          "transcript": "ENST00000568459",
+          "uniprot": "P14618-2",
+          "label": "PKM1",
+          "role": "Isoforma de músculo y cerebro: siempre activa, quema glucosa al máximo para dar energía"
+        }
+      ],
+      "why": "BORRADOR para que Bio lo revise: PKM tiene dos exones mutuamente excluyentes: PKM1 usa el exón 9 y PKM2 el exón 10, nunca los dos. Son 45 aminoácidos distintos (posiciones 389–433) en una enzima de 531: la forma casi no cambia, pero sí cómo se regula. Los tumores cambian a PKM2, lo que ayuda a explicar el efecto Warburg: consumir mucha glucosa sin quemarla del todo para fabricar nuevas células."
+    },
+    {
+      "gene": "CASP9",
+      "isoforms": [
+        {
+          "transcript": "ENST00000333868",
+          "uniprot": "P55211",
+          "label": "Caspasa-9",
+          "role": "Pro-apoptótica: inicia la cascada que desmonta la célula"
+        },
+        {
+          "transcript": "ENST00000348549",
+          "uniprot": "P55211-2",
+          "label": "Caspasa-9b",
+          "role": "Anti-apoptótica: bloquea a la caspasa-9 completa"
+        }
+      ],
+      "why": "BORRADOR para que Bio lo revise: en caspasa-9b se saltan cuatro exones (3 a 6) y se pierde gran parte del dominio catalítico. Sin poder cortar otras proteínas, la caspasa-9b compite con la completa y frena la apoptosis. Varios cánceres, como el de pulmón, aumentan la proporción de caspasa-9b para sobrevivir."
     }
   ]
 }

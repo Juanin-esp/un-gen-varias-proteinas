@@ -8,7 +8,7 @@ Promise.all([
   catalog.forEach((g, i) => { color[g.gene] = PALETTE[i % PALETTE.length]; });
 
   document.getElementById("genes").innerHTML = catalog.map(g =>
-    `<li><a href="gene.html?g=${g.gene}" style="border-color:${color[g.gene]}">${g.gene}<small>${g.labels.join(" / ")}</small></a></li>`
+    `<li><a href="gene.html#${g.gene}" style="border-color:${color[g.gene]}">${g.gene}<small>${g.labels.join(" / ")}</small></a></li>`
   ).join("");
 
   const nodeColor = n => n.catalog ? color[n.id] : (color[n.group] ? color[n.group] + "AA" : "#8A93B566");
@@ -31,7 +31,7 @@ Promise.all([
     })
     .linkOpacity(0.12)
     .linkWidth(l => (color[l.source.id] || color[l.target.id]) ? 0.6 : 0)
-    .onNodeClick(n => { if (n.catalog) location.href = `gene.html?g=${n.id}`; });
+    .onNodeClick(n => { if (n.catalog) location.href = `gene.html#${n.id}`; });
 
   graph.d3Force("charge").strength(-60);
   graph.cameraPosition({ z: 420 });

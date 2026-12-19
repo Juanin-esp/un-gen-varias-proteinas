@@ -1,5 +1,6 @@
 const C = { a: "#8A93B5", aOnly: "#FF5C8A", b: "#5B7CFF", bOnly: "#FFC857", cds: "#E8ECF8" };
-const gene = new URLSearchParams(location.search).get("g") || "BCL2L1";
+const gene = location.hash.slice(1) || new URLSearchParams(location.search).get("g") || "BCL2L1";
+addEventListener("hashchange", () => location.reload());
 
 fetch(`data/genes/${gene}.json`)
   .then(r => { if (!r.ok) throw new Error(`No hay datos para ${gene}. Ejecuta el pipeline para este gen.`); return r.json(); })
@@ -33,7 +34,10 @@ function render(d) {
   const rm = cmp.rmsd_confident ?? cmp.rmsd;
   document.getElementById("rmsd").textContent = rm == null ? "Sin estructura" : `${rm} Å`;
   document.getElementById("rmsd-text").textContent = rm == null ? "" :
-    `RMSD entre las dos estructuras, medido sobre los ${cmp.confident_residues ?? cmp.common_residues} aminoácidos que comparten y que AlphaFold predice con confianza. Más de 2 Å indica que la parte común se acomoda de forma distinta en el espacio.`;
+    `RMSD entre las dos estructuras, medido sobre los ${cmp.confident_residues ?? cmp.common_residues} aminoácidos que comparten y que AlphaFold predice con confianza. ` +
+    (rm < 1 ? "Menos de 1 Å: la parte común tiene prácticamente la misma forma; la diferencia está en la región que cambia."
+      : rm < 2 ? "Entre 1 y 2 Å: la parte común se parece mucho, con ajustes pequeños."
+      : "Más de 2 Å: la parte común se acomoda de forma distinta en el espacio.");
   const src = [A, B].map(i => i.structure ? `${i.label}: ${i.structure.source} (${i.structure.uniprot}), confianza media ${i.structure.mean_plddt}/100` : `${i.label}: sin estructura disponible`);
   document.getElementById("source").textContent = `Estructuras predichas, no experimentales. ${src.join(". ")}.`;
 

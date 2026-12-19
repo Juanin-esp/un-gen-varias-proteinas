@@ -5,5 +5,19 @@
    "Bcl-xL",
    "Bcl-xS"
   ]
+ },
+ {
+  "gene": "PKM",
+  "labels": [
+   "PKM2",
+   "PKM1"
+  ]
+ },
+ {
+  "gene": "CASP9",
+  "labels": [
+   "Caspasa-9",
+   "Caspasa-9b"
+  ]
  }
 ]

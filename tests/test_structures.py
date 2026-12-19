@@ -20,11 +20,11 @@ def test_pdb_sequence_and_coords():
 
 
 def test_aligned_pairs_internal_deletion():
-    a = "MSQSNREKVVDFLSYKLSQKGYSWSQF"
-    b = "MSQSNREK" + "SYKLSQKGYSWSQF"  # falta "VVDFL" (índices 8-12 de a)
+    a = "MSQSNREKAVVDFLSYKLSQKGYSWSQF"
+    b = "MSQSNREKA" + "SYKLSQKGYSWSQF"  # falta "VVDFL" (índices 9-13 de a)
     pairs = aligned_pairs(a, b)
-    assert pairs[:8] == [(i, i) for i in range(8)]
-    assert (13, 8) in pairs
+    assert pairs[:9] == [(i, i) for i in range(9)]
+    assert (14, 9) in pairs
     assert len(pairs) == len(b)
 
 

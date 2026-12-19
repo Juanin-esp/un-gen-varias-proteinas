@@ -17,7 +17,7 @@ TCL = ROOT / "pipeline" / "vmd" / "render.tcl"
 
 
 def _sel(ranges: list) -> str:
-    return " ".join(f"{s} to {e}" for s, e in ranges) or "none"
+    return " ".join(f"{s} to {e}" for s, e in ranges)
 
 
 def _runs(idx: list) -> list:
@@ -36,10 +36,19 @@ def render_gene(gene: str, frames: int = 72) -> Path:
     pairs = d["comparison"]["pairs"]
     com_a = _sel(_runs([p[0] + 1 for p in pairs]))
     com_b = _sel(_runs([p[1] + 1 for p in pairs]))
-    only_a = _sel(d["comparison"]["only_in"][a["label"]])
+    region = lambda rs: f"resid {_sel(rs)}" if rs else "none"
+    only_a = region(d["comparison"]["only_in"][a["label"]])
+    only_b = region(d["comparison"]["only_in"][b["label"]])
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run([str(VMD), str(TCL), str(DATA / a["structure"]["file"]), str(DATA / b["structure"]["file"]),
-                        com_a, com_b, only_a, tmp, str(frames)], check=True, capture_output=True)
+        # VMD en modo texto se cierra si su entrada estándar llega a EOF: se mantiene abierta hasta que termina
+        proc = subprocess.Popen([str(VMD), str(TCL), str(DATA / a["structure"]["file"]), str(DATA / b["structure"]["file"]),
+                                 com_a, com_b, only_a, only_b, tmp, str(frames)],
+                                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        log = proc.stdout.read()
+        proc.wait()
+        proc.stdin.close()
+        if "VMD_DONE" not in log:
+            raise RuntimeError(f"VMD no terminó el render de {gene}:\n{log[-2000:]}")
         print(f"  RMSD según VMD (todos los comunes): {(Path(tmp) / 'vmd_rmsd.txt').read_text().strip()} Å")
         imgs = [Image.open(p).convert("RGB").resize((960, 720), Image.LANCZOS)
                 for p in sorted(Path(tmp).glob("frame_*.tga"))]

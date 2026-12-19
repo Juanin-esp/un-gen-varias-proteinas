@@ -45,7 +45,7 @@ def fetch_alphafold(uniprot: str) -> tuple:
         return None, None
 
 
-def aligned_pairs(a: str, b: str, min_block: int = 5) -> list:
+def aligned_pairs(a: str, b: str, min_block: int = 8) -> list:
     """Pares (i en a, j en b) de residuos idénticos en bloques contiguos.
 
     Las isoformas difieren por exones enteros, así que se buscan bloques idénticos
