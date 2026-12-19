@@ -1,9 +1,6 @@
 // Guti, la mesa de ayuda: explica cada sección al bajar, hace el recorrido guiado y responde preguntas.
 // stops: [id, título, explicación] en el orden de la página. answers: [pregunta, respuesta, palabras que la activan],
 // de lo más específico a lo más general; funcionan sin internet. gene() dice de qué gen hablar con la IA.
-// En la copia publicada en GitHub Pages la IA vive en otro servidor; en la demo local, en el mismo
-const GUTI_API = location.hostname.endsWith(".github.io") ? "https://tsachi-bio-3d.onrender.com/api/" : "api/";
-
 function setupGuti({ stops, answers, gene }) {
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const btn = (cls, text, onclick, ico) => { const b = make("button", cls); b.type = "button"; if (ico) b.append(icon(ico)); if (text) b.append(text); b.onclick = onclick; return b; };
@@ -165,7 +162,7 @@ function setupGuti({ stops, answers, gene }) {
     send.disabled = true;
     const wait = add("wait", "Pensando…");
     try {
-      const r = await fetch(`${GUTI_API}chat`, {
+      const r = await fetch("api/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ gene: gene(), question: q, history }),
       });
@@ -183,12 +180,10 @@ function setupGuti({ stops, answers, gene }) {
   form.onsubmit = e => { e.preventDefault(); ask(input.value); };
 
   status.textContent = "Respondo con respuestas guardadas. Información educativa, no es consejo médico.";
-  // El servidor gratuito se duerme y tarda cerca de un minuto en despertar: se insiste unas veces
-  const wake = left => fetch(`${GUTI_API}status`).then(r => r.ok ? r.json() : Promise.reject()).then(s => {
+  fetch("api/status").then(r => r.ok ? r.json() : Promise.reject()).then(s => {
     ai = s.configured;
     if (ai) status.textContent = `Uso IA (Grok, modelo ${s.model}) y puedo equivocarme. No es consejo médico.`;
-  }).catch(() => { if (left) setTimeout(wake, 15000, left - 1); /* mientras tanto quedan las respuestas guardadas */ });
-  wake(GUTI_API === "api/" ? 0 : 6);
+  }).catch(() => { /* copia sin servidor: quedan las respuestas guardadas */ });
 
   addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
