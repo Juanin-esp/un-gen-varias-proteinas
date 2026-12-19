@@ -41,7 +41,7 @@ Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
 - **Modo VMD** (`web/vmdpanel.js`, `web/vmdsel.js`): forma, color, vistas rápidas, plano de corte y selección de átomos con la sintaxis de VMD, por ejemplo `same residue as (within 4 of resid 126 to 188)`. La palabra `cambia` es nuestra: equivale a los residuos propios de cada isoforma. Admite un subconjunto del lenguaje; si algo no existe, lo dice.
 - **Abrir en VMD de escritorio**: aparece si `server.py` corre en la misma computadora y encuentra VMD. Si está en otra carpeta, indícala con la variable `VMD_PATH`.
 - **Etiquetas en cada modelo** (`web/labels.js`): señalan las partes de la proteína y las siguen al moverla; al tocar una se explica y se resalta. Salen de `parts` en `pipeline/catalog.json`, numeradas sobre la isoforma izquierda.
-- **Una sobre otra** (`web/merge.js`): un deslizador junta las dos isoformas hasta superponerlas.
+- **Una sobre otra** (`web/merge.js`): un deslizador junta las dos isoformas hasta superponerlas. Se elige por dónde entra cada una, cómo gira y qué destacar; la posición final no depende del modo.
 - **Exones en 3D**: al elegir un bloque del diagrama de exones, su tramo se colorea y se acerca en el visor.
 - **Fármacos unidos a la proteína** (`web/farmacos.js`): complejos experimentales del PDB para BCL2L1 (2YXJ, 4QNQ) y PKM (4G1N), con los residuos de contacto.
 - **Íconos propios** (`web/icons.js`), niveles Curioso, Estudiante y Científico, y recorrido guiado.

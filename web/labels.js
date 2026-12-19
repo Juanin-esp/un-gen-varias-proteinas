@@ -52,8 +52,8 @@ const labelSets = [];
   requestAnimationFrame(tick);
 })();
 
-// offset(item) permite mover una molécula completa, como en "Una sobre otra"
-function createLabels(box, v, items, { pick, offset } = {}) {
+// at(item) permite mover o girar una molécula completa, como en "Una sobre otra"
+function createLabels(box, v, items, { pick, at = it => it.at } = {}) {
   const root = el("div", "marks"), svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("aria-hidden", "true");
   root.append(svg);
@@ -83,12 +83,11 @@ function createLabels(box, v, items, { pick, offset } = {}) {
     place() {
       const W = box.clientWidth, H = box.clientHeight;
       if (root.hidden || !W) return;
-      const key = `${v.getView()}|${W}|${H}|${offset ? nodes.map(n => offset(n.it)) : ""}`;
+      const key = `${v.getView()}|${W}|${H}|${nodes.map(n => { const p = at(n.it); return [p.x, p.y, p.z].map(c => c.toFixed(2)); })}`;
       if (key === last) return;
       const b0 = box.getBoundingClientRect();
       nodes.forEach(n => {
-        const o = offset ? offset(n.it) : [0, 0, 0], a = n.it.at;
-        const p = v.modelToScreen({ x: a.x + o[0], y: a.y + o[1], z: a.z + o[2] });
+        const p = v.modelToScreen(at(n.it));
         n.px = p.x - b0.left - scrollX; n.py = p.y - b0.top - scrollY;
         n.w = n.b.offsetWidth; n.h = n.b.offsetHeight;
         // Cambia de columna solo al cruzar claramente el centro, para que no salte

@@ -80,7 +80,7 @@
     <section id="merge">
       <div class="merge-head">
         <h2>Una sobre otra</h2>
-        <p>Desliza para juntar las dos formas. Donde coinciden, se parecen; donde se separan, el gen hizo algo distinto.</p>
+        <p>Elige por dónde entra y cómo gira cada una, y desliza para juntarlas. Donde coinciden, se parecen; donde se separan, el gen hizo algo distinto.</p>
       </div>
       <div class="viewer" id="merge-view" role="img" aria-label="Las dos isoformas en un mismo visor"></div>
       <div class="merge-bar">
@@ -89,6 +89,36 @@
         <span class="end" aria-hidden="true">Separadas</span>
         <input id="merge-range" type="range" min="0" max="100" value="0">
         <span class="end" aria-hidden="true">Superpuestas</span>
+      </div>
+      <div class="merge-modes" id="merge-modes">
+        <div>
+          <h3 id="mode-path">Por dónde entran</h3>
+          <div class="seg" role="group" aria-labelledby="mode-path" data-group="path">
+            <button type="button" value="lados" data-icon="lados">Lados</button>
+            <button type="button" value="vertical" data-icon="vertical">Vertical</button>
+            <button type="button" value="diagonal" data-icon="diagonal">Diagonal</button>
+            <button type="button" value="cruz" data-icon="cruz">En cruz</button>
+          </div>
+        </div>
+        <div>
+          <h3 id="mode-turn">Cómo giran</h3>
+          <div class="seg" role="group" aria-labelledby="mode-turn" data-group="turn">
+            <button type="button" value="recto" data-icon="recto">Sin giro</button>
+            <button type="button" value="igual" data-icon="girar">Igual</button>
+            <button type="button" value="opuesto" data-icon="opuesto">Opuesto</button>
+            <button type="button" value="cabeza" title="La derecha empieza de cabeza" data-icon="cabeza">De cabeza</button>
+          </div>
+        </div>
+        <div>
+          <h3 id="mode-show">Qué destacar</h3>
+          <div class="seg" role="group" aria-labelledby="mode-show" data-group="show">
+            <button type="button" value="ambas" data-icon="juntar">Ambas</button>
+            <button type="button" value="izquierda"><i class="key a"></i>Izquierda</button>
+            <button type="button" value="derecha"><i class="key b"></i>Derecha</button>
+            <button type="button" value="cambios" id="merge-diff"><i class="key d"></i>Cambios</button>
+          </div>
+        </div>
+        <button type="button" id="merge-swap" data-icon="cambiar" aria-pressed="false">Invertir sentido</button>
       </div>
       <p class="result" id="merge-out"></p>
       <details id="render" hidden><summary>Ver la imagen hecha con VMD</summary><img id="render-img" alt="" loading="lazy"></details>
