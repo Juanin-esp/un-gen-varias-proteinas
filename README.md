@@ -58,6 +58,13 @@ Con una clave, Guti también responde preguntas libres usando los datos del gen 
 1. Copiar `.env.example` como `.env` y pegar la clave en `XAI_API_KEY=`.
 2. Reiniciar `python3 server.py`. Sin clave o sin internet, Guti usa sus respuestas guardadas y el resto de la web sigue funcionando.
 
+Para usar la IA desde una página publicada, se sube este repositorio a un servicio como Render con estos valores:
+
+- Comando de construcción: `true`. Comando de inicio: `python server.py`.
+- Variables: `XAI_API_KEY` (secreta), `WEB_ORIGIN` (por ejemplo `https://darimca.github.io`) y, si se quiere, `CHAT_PER_DAY` (300 preguntas al día por defecto).
+
+La dirección del servicio va en `GUTI_API`, en `web/guti.js`.
+
 `python3 server.py --lan` deja entrar a otras computadoras de la red (usan tus créditos).
 
 ## Agregar un gen
