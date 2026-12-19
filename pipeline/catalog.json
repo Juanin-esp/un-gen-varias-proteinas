@@ -1,0 +1,22 @@
+{
+  "genes": [
+    {
+      "gene": "BCL2L1",
+      "isoforms": [
+        {
+          "transcript": "ENST00000307677",
+          "label": "Bcl-xL",
+          "role": "Anti-apoptótica: protege a la célula de morir",
+          "uniprot": "Q07817"
+        },
+        {
+          "transcript": "ENST00000376055",
+          "label": "Bcl-xS",
+          "role": "Pro-apoptótica: empuja a la célula a morir",
+          "uniprot": "Q07817-2"
+        }
+      ],
+      "why": "BORRADOR para que Bio lo revise: el mismo gen BCL2L1 produce dos proteínas con funciones opuestas. Bcl-xL mantiene viva a la célula y muchos tumores la producen en exceso para resistir la quimioterapia; Bcl-xS, que pierde 63 aminoácidos por splicing alternativo del exón 2, favorece la muerte celular. Cambiar el splicing hacia Bcl-xS se estudia como estrategia contra el cáncer."
+    }
+  ]
+}
