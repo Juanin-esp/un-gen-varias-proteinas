@@ -7,6 +7,8 @@
   <meta name="claude:search" content="Explorador de isoformas de proteínas humanas. La portada es una red 3D giratoria de proteínas que interactúan, en fondo azul noche; al elegir un gen se abre la comparación de sus isoformas. Parecido a un grafo de interacciones de STRING o a un mapa de red.">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/3d-force-graph.min.js"></script>
+  <!-- Sin la copia local (p. ej. en el enlace de Claude), se carga la misma versión desde el CDN -->
+  <script>window.ForceGraph3D || document.write('<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.81.0/dist/3d-force-graph.min.js"><\/script>')</script>
 </head>
 <body class="home">
   <div id="graph" aria-label="Red de interacciones entre proteínas"></div>
