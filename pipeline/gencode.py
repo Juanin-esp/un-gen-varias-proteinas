@@ -10,12 +10,19 @@ def _strip_version(tid: str) -> str:
 
 
 def load_gene(gtf_path: str, gene_name: str) -> dict:
-    """Lee el GTF en streaming y devuelve los transcritos codificantes de un gen."""
-    needle = f'gene_name "{gene_name}";'
-    gene = {"gene": gene_name, "gene_id": None, "chrom": None, "strand": None, "transcripts": {}}
-    with gzip.open(gtf_path, "rt") as fh:
+    """Devuelve los transcritos codificantes de un gen."""
+    return load_genes(gtf_path, [gene_name])[gene_name]
+
+
+def load_genes(gtf_path: str, names: list) -> dict:
+    """Lee el GTF una sola vez, en streaming, y devuelve {gen: transcritos codificantes}."""
+    genes = {n: {"gene": n, "gene_id": None, "chrom": None, "strand": None, "transcripts": {}} for n in names}
+    name_re = re.compile(r'gene_name "([^"]+)"')
+    with gzip.open(gtf_path, "rt", encoding="utf-8") as fh:
         for line in fh:
-            if needle not in line:
+            m = name_re.search(line)
+            gene = genes.get(m.group(1)) if m else None
+            if gene is None:
                 continue
             f = line.rstrip("\n").split("\t")
             feature, start, end = f[2], int(f[3]), int(f[4])
@@ -33,12 +40,13 @@ def load_gene(gtf_path: str, gene_name: str) -> dict:
             elif feature == "CDS":
                 t["cds"].append([start, end])
                 t["protein_id"] = attrs.get("protein_id")
-    if gene["gene_id"] is None:
-        raise KeyError(f"{gene_name} no está en {gtf_path}")
-    for t in gene["transcripts"].values():
-        t["exons"].sort()
-        t["cds"].sort()
-    return gene
+    for n, gene in genes.items():
+        if gene["gene_id"] is None:
+            raise KeyError(f"{n} no está en {gtf_path}")
+        for t in gene["transcripts"].values():
+            t["exons"].sort()
+            t["cds"].sort()
+    return genes
 
 
 def load_proteins(fasta_path: str, transcript_ids: set) -> dict:

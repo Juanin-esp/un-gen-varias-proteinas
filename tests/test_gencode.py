@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 
 from pipeline.gencode import load_gene, load_proteins
 
-DATA = Path(__file__).resolve().parents[1] / "gencode_release_50"
+DATA = Path(os.environ.get("GENCODE_DIR") or Path(__file__).resolve().parents[1] / "gencode_release_50")
 GTF = DATA / "gencode.v50.basic.annotation.gtf.gz"
 FASTA = DATA / "gencode.v50.pc_translations.fa.gz"
 

@@ -3,23 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Un gen, varias proteínas</title>
-  <meta name="claude:search" content="Explorador de isoformas de proteínas humanas. La portada es una red 3D giratoria de proteínas que interactúan, en fondo azul noche; al elegir un gen se abre la comparación de sus isoformas. Parecido a un grafo de interacciones de STRING o a un mapa de red.">
+  <title>Tsáchi Bio 3D: un gen, varias proteínas</title>
+  <meta name="claude:search" content="Explorador de isoformas de proteínas humanas. Portada blanca y médica, con un color propio por gen y una hélice de ADN 3D cuyos tramos son los exones reales del gen: al elegir una isoforma, los tramos de contraste salen o entran. Debajo, una red 3D de interacciones.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M9 3c0 13 14 13 14 26M23 3C23 16 9 16 9 29%27 fill=%27none%27 stroke=%27%231F3FA8%27 stroke-width=%274%27/%3E%3C/svg%3E">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("modo") || "claro"; } catch { document.documentElement.dataset.theme = "claro"; }</script>
   <link rel="stylesheet" href="style.css">
-  <script src="vendor/3d-force-graph.min.js"></script>
-  <!-- Sin la copia local (p. ej. en el enlace de Claude), se carga la misma versión desde el CDN -->
-  <script>window.ForceGraph3D || document.write('<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.81.0/dist/3d-force-graph.min.js"><\/script>')</script>
+  <script defer src="theme.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="splice.js"></script>
+  <script defer src="network.js"></script>
+  <script defer src="pharma.js"></script>
+  <script defer src="home.js"></script>
 </head>
 <body class="home">
-  <div id="graph" aria-label="Red de interacciones entre proteínas"></div>
-
-  <section class="intro">
-    <h1>Un gen,<span class="split">varias proteínas</span></h1>
-    <p>Cada punto es una proteína humana y cada línea, una interacción conocida. Los genes marcados producen isoformas distintas por splicing alternativo. Elige uno para ver en 3D en qué se diferencian.</p>
-    <ul class="genes" id="genes"></ul>
-  </section>
-  <p class="credit">Datos: GENCODE 50 · STRING · AlphaFold DB</p>
-
-  <script src="home.js"></script>
+  <header class="top"><p data-icon="helice">Tsáchi Bio 3D <span>Un gen, varias proteínas</span></p><div><a href="#red" data-icon="red">Red</a><a href="#farmacos" data-icon="farmaco">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div></div></header>
+  <main>
+    <section class="stage">
+      <canvas id="helix" role="img" aria-label="Hélice de ADN en 3D con los exones del gen elegido"></canvas>
+      <div class="intro" aria-live="polite">
+        <h1 id="question">¿Y si un mismo gen pudiera salvar o matar a una célula?</h1>
+        <p id="summary"></p>
+        <div class="fates" id="fates" role="group" aria-label="Elige una isoforma para ver qué tramos usa"></div>
+        <div class="go">
+          <a class="cta" id="enter" href="gene.html#BCL2L1">Explorar BCL2L1</a>
+          <label class="sr" for="gene-select">Elige una molécula</label>
+          <select id="gene-select"></select>
+        </div>
+        <p class="note"><span class="key d"></span> Exones que una forma usa y la otra no.</p>
+      </div>
+      <nav class="rail" id="quick" aria-label="Acceso rápido a las moléculas"></nav>
+    </section>
+    <section class="net" id="red">
+      <div class="net-head">
+        <h2>Ninguna proteína trabaja sola</h2>
+        <p>Cada punto es una proteína humana y cada línea, una interacción conocida. Pasa el cursor por un punto grande para ver sus dos formas y haz clic para entrar.</p>
+      </div>
+      <div class="net-stage" id="net-stage">
+        <div id="graph" role="img" aria-label="Red de interacciones entre proteínas"></div>
+        <div class="net-names" id="net-names" aria-hidden="true"></div>
+        <div class="net-tools" role="group" aria-label="Controles de la red">
+          <button type="button" id="net-in" aria-label="Acercar">+</button><button type="button" id="net-out" aria-label="Alejar">−</button><button type="button" id="net-fit">Centrar</button>
+        </div>
+        <div class="net-card" id="net-card" hidden></div>
+      </div>
+      <p class="note net-foot">Arrastra el fondo para girar, el botón derecho para desplazar y un punto para moverlo. Tras un clic, la rueda acerca. Datos reales de GENCODE 50, AlphaFold DB y STRING.</p>
+    </section>
+    <section class="pharma" id="farmacos">
+      <h2>Fármacos y evidencia clínica</h2>
+      <div class="pharma-bar">
+        <div class="chips" id="pharma-groups" role="group" aria-label="Tipo de relación con el gen"></div>
+        <label class="sr" for="pharma-find">Buscar en la tabla</label>
+        <input id="pharma-find" type="search" placeholder="Busca un gen, fármaco o enfermedad" autocomplete="off">
+      </div>
+      <table><thead><tr><th scope="col">Gen</th><th scope="col">Fármaco</th><th scope="col">Para qué se estudia o usa</th><th scope="col">Estado</th><th scope="col">Fuentes</th></tr></thead><tbody id="pharma-body"></tbody></table>
+      <p id="pharma-empty" hidden>Nada coincide con esa búsqueda. Prueba con otro nombre o elige Todos.</p>
+      <p class="warn">Información educativa de referencia. Todo tratamiento, dosis u horario debe ser indicado por un profesional de la salud.</p>
+    </section>
+  </main>
 </body>
 </html>

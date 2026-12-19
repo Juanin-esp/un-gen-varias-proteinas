@@ -1,23 +1,192 @@
 [
  {
   "gene": "BCL2L1",
+  "name": "BCL2 Like 1 (Regulador de apoptosis Bcl-X)",
+  "question": "¿Y si un mismo gen pudiera salvar o matar a una célula?",
+  "why": "Un mismo gen decide entre la vida y la muerte celular: su forma larga protege a la célula y su forma corta la destruye.",
+  "fates": [
+   "La célula sobrevive",
+   "La célula muere"
+  ],
   "labels": [
    "Bcl-xL",
    "Bcl-xS"
-  ]
+  ],
+  "colors": {
+   "a": "#0B5D43",
+   "b": "#43B97F",
+   "diff": "#D9982B"
+  }
+ },
+ {
+  "gene": "TP53",
+  "name": "Tumor Protein p53 (Guardián del genoma)",
+  "question": "¿Qué pasa cuando el guardián del ADN pierde una parte?",
+  "why": "El interruptor maestro de defensa celular: su forma completa frena el cáncer y su forma truncada puede favorecer la invasión tumoral.",
+  "fates": [
+   "La célula se detiene y repara",
+   "La célula se divide con menos freno"
+  ],
+  "labels": [
+   "p53α",
+   "Δ133p53α"
+  ],
+  "colors": {
+   "a": "#1F3FA8",
+   "b": "#5B9BF0",
+   "diff": "#F0A020"
+  }
+ },
+ {
+  "gene": "VEGFA",
+  "name": "Vascular Endothelial Growth Factor A",
+  "question": "¿Seis letras pueden cambiar la orden de crear vasos sanguíneos?",
+  "why": "Solo seis aminoácidos al final separan una proteína que impulsa la creación de vasos sanguíneos de otra que la frena.",
+  "fates": [
+   "Crecen vasos nuevos",
+   "El crecimiento se frena"
+  ],
+  "labels": [
+   "VEGF165a",
+   "VEGF165b"
+  ],
+  "colors": {
+   "a": "#A3123A",
+   "b": "#F07A8C",
+   "diff": "#1F8FA8"
+  }
+ },
+ {
+  "gene": "MAPT",
+  "name": "Microtubule Associated Protein Tau (Proteína Tau)",
+  "question": "¿Cómo se sostienen los rieles de una neurona?",
+  "why": "El equilibrio entre 3 o 4 dominios de anclaje en los axones mantiene sanas las neuronas; su desbalance desencadena demencias.",
+  "fates": [
+   "Rieles firmes",
+   "Rieles flexibles"
+  ],
+  "labels": [
+   "Tau 4R",
+   "Tau 3R"
+  ],
+  "colors": {
+   "a": "#5A2CA0",
+   "b": "#A987E8",
+   "diff": "#E8A21C"
+  }
  },
  {
   "gene": "PKM",
+  "name": "Pyruvate Kinase M1/2",
+  "question": "¿Quemar azúcar para dar energía o usarla para crecer?",
+  "why": "El motor metabólico que decide si la glucosa produce energía limpia (M1) o bloques de construcción para tumores (M2).",
+  "fates": [
+   "La célula crece y se divide",
+   "La célula produce energía"
+  ],
   "labels": [
    "PKM2",
    "PKM1"
-  ]
+  ],
+  "colors": {
+   "a": "#B0430A",
+   "b": "#F59A45",
+   "diff": "#2563A8"
+  }
+ },
+ {
+  "gene": "FAS",
+  "name": "Fas Cell Surface Death Receptor (CD95)",
+  "question": "¿Receptor de muerte o señuelo que la evita?",
+  "why": "Con el exón 6 se ancla a la membrana para eliminar células dañadas; sin él flota libre como señuelo que protege tumores.",
+  "fates": [
+   "La célula recibe la orden y muere",
+   "La señal no llega y la célula vive"
+  ],
+  "labels": [
+   "FAS de membrana",
+   "FAS soluble"
+  ],
+  "colors": {
+   "a": "#0A5F73",
+   "b": "#3FB8C9",
+   "diff": "#E0603A"
+  }
  },
  {
   "gene": "CASP9",
+  "name": "Caspase 9 (Iniciadora mitocondrial)",
+  "question": "¿Qué pasa si a las tijeras les quitas las cuchillas?",
+  "why": "La tijera molecular de la apoptosis: completa ejecuta la muerte celular, pero sin sus exones centrales bloquea el proceso.",
+  "fates": [
+   "La célula se desmonta",
+   "La célula resiste"
+  ],
   "labels": [
    "Caspasa-9",
    "Caspasa-9b"
-  ]
+  ],
+  "colors": {
+   "a": "#4B5D0F",
+   "b": "#A5BF3A",
+   "diff": "#D0452F"
+  }
+ },
+ {
+  "gene": "BDNF",
+  "name": "Brain Derived Neurotrophic Factor",
+  "question": "¿Cómo cuida el cerebro sus conexiones?",
+  "why": "El abono del cerebro: nutre a las neuronas y participa en la memoria. Sus dos formas solo se diferencian en ocho aminoácidos del inicio.",
+  "fates": [
+   "La neurona se fortalece",
+   "Efecto muy parecido"
+  ],
+  "labels": [
+   "BDNF",
+   "BDNF extendido"
+  ],
+  "colors": {
+   "a": "#3A2E8C",
+   "b": "#7E8BF0",
+   "diff": "#F0709A"
+  }
+ },
+ {
+  "gene": "INS",
+  "name": "Insulin (Insulina humana)",
+  "question": "¿Puede cambiar el mensaje sin cambiar la proteína?",
+  "why": "La hormona que regula la glucosa. Aquí el splicing cambia el mensaje, pero la proteína es exactamente la misma.",
+  "fates": [
+   "El azúcar entra a la célula",
+   "Misma llave, mismo efecto"
+  ],
+  "labels": [
+   "Insulina",
+   "Insulina (intrón 1)"
+  ],
+  "colors": {
+   "a": "#0B62A8",
+   "b": "#4CC0F0",
+   "diff": "#F2B632"
+  }
+ },
+ {
+  "gene": "BRCA1",
+  "name": "BRCA1 DNA Repair Associated",
+  "question": "¿Qué pasa si el reparador del ADN pierde la mitad?",
+  "why": "El gran reparador del ADN: la forma completa arregla roturas graves; la variante sin la mayor parte del exón 11 pierde 1104 aminoácidos y repara peor.",
+  "fates": [
+   "El ADN se repara",
+   "Se acumula daño en el ADN"
+  ],
+  "labels": [
+   "BRCA1 completa",
+   "BRCA1-Δ11q"
+  ],
+  "colors": {
+   "a": "#B3246E",
+   "b": "#F089B5",
+   "diff": "#3A7CC0"
+  }
  }
 ]

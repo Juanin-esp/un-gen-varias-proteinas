@@ -43,7 +43,7 @@ def build_network(genes: list, add_nodes: int = 250, score: int = 700) -> dict:
 
 
 if __name__ == "__main__":
-    catalog = json.loads((ROOT / "pipeline" / "catalog.json").read_text())
+    catalog = json.loads((ROOT / "pipeline" / "catalog.json").read_text(encoding="utf-8"))
     net = build_network([g["gene"] for g in catalog["genes"]])
     out = ROOT / "web" / "data" / "network.json"
     out.write_text(json.dumps(net))

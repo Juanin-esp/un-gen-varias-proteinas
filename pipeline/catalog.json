@@ -2,57 +2,1033 @@
   "genes": [
     {
       "gene": "BCL2L1",
+      "official_name": "BCL2 Like 1 (Regulador de apoptosis Bcl-X)",
+      "cytoband": "20q11.21",
+      "question": "¿Y si un mismo gen pudiera salvar o matar a una célula?",
+      "why": "Un mismo gen decide entre la vida y la muerte celular: su forma larga protege a la célula y su forma corta la destruye.",
+      "function": "Regula la permeabilidad de la membrana externa mitocondrial controlando la apoptosis.",
+      "mechanism": "Uso alternativo de sitios 5' en el exón 2: conserva 63 aminoácidos (Bcl-xL) o los pierde (Bcl-xS).",
       "isoforms": [
         {
           "transcript": "ENST00000307677",
+          "uniprot": "Q07817",
           "label": "Bcl-xL",
           "role": "Anti-apoptótica: protege a la célula de morir",
-          "uniprot": "Q07817"
+          "full_name": "Bcl-xL (Forma Larga Anti-apoptótica)",
+          "simple": "Es el guardaespaldas de la célula: bloquea las señales que le ordenan morir.",
+          "description": "Proteína transmembrana mitocondrial de 233 aminoácidos que conserva intactos los cuatro dominios de homología BCL-2 (BH1, BH2, BH3 y BH4), formando un surco hidrofóbico que atrapa proteínas pro-apoptóticas.",
+          "fate": {
+            "text": "La célula sobrevive",
+            "death": 0,
+            "growth": 0.1,
+            "energy": 0.6
+          },
+          "pros": "Protege neuronas, cardiomiocitos y células madre frente al estrés oxidativo y lesiones isquémicas leves.",
+          "cons": "Impide que células con daño genético grave entren en apoptosis, generando resistencia a quimioterapia.",
+          "diseases": [
+            "Linfomas y leucemias linfocíticas crónicas (por sobreexpresión)",
+            "Cáncer de pulmón de células no pequeñas y cáncer colorrectal",
+            "Resistencia tumoral a fármacos citotóxicos"
+          ],
+          "pharma": {
+            "role": "Diana terapéutica directa (no se administra como principio activo; se bloquea mediante fármacos BH3-miméticos como Navitoclax / ABT-263).",
+            "drug": "Navitoclax (ABT-263), inhibidor de Bcl-xL, Bcl-2 y Bcl-w (en ensayos clínicos)",
+            "dose": "En el ensayo de fase 3 TRANSFORM-1 (mielofibrosis, junto con ruxolitinib): inicio con 200 mg al día, o 100 mg si las plaquetas están bajas, con ajuste posterior. Fármaco en investigación, no aprobado.",
+            "schedule": "Una toma oral al día dentro del ensayo, con control frecuente de plaquetas."
+          }
         },
         {
           "transcript": "ENST00000376055",
+          "uniprot": "Q07817-2",
           "label": "Bcl-xS",
           "role": "Pro-apoptótica: empuja a la célula a morir",
-          "uniprot": "Q07817-2"
+          "full_name": "Bcl-xS (Forma Corta Pro-apoptótica)",
+          "simple": "Le falta un pedazo y cambia de bando: deja que la célula se autodestruya.",
+          "description": "Variante truncada de 170 aminoácidos que pierde los dominios BH1 y BH2 (residuos 126-188), alterando su plegamiento tridimensional e invirtiendo su función para activar la muerte celular.",
+          "fate": {
+            "text": "La célula muere",
+            "death": 1,
+            "growth": 0,
+            "energy": 0.1
+          },
+          "pros": "Actúa como supresor tumoral natural eliminando células precancerosas o infectadas por virus.",
+          "cons": "Su activación excesiva en tejidos post-mitóticos provoca pérdida celular irreversible.",
+          "diseases": [
+            "Degeneración neuronal tras isquemia cerebral aguda",
+            "Cardiotoxicidad y pérdida de cardiomiocitos en insuficiencia cardíaca",
+            "Susceptibilidad tumoral cuando su expresión disminuye frente a Bcl-xL"
+          ],
+          "pharma": {
+            "role": "Objetivo de oligonucleótidos moduladores de splicing (SSO) en investigación para redirigir el splicing de Bcl-xL hacia Bcl-xS en tumores.",
+            "drug": "Oligonucleótidos antisentido moduladores de empalme (terapia experimental)",
+            "dose": "Uso exclusivamente experimental/hospitalario bajo protocolo oncológico; sin presentación comercial oral.",
+            "schedule": "Administración parenteral programada según ciclo hospitalario."
+          }
         }
       ],
-      "why": "BORRADOR para que Bio lo revise: el mismo gen BCL2L1 produce dos proteínas con funciones opuestas. Bcl-xL mantiene viva a la célula y muchos tumores la producen en exceso para resistir la quimioterapia; Bcl-xS, que pierde 63 aminoácidos por splicing alternativo del exón 2, favorece la muerte celular. Cambiar el splicing hacia Bcl-xS se estudia como estrategia contra el cáncer."
+      "colors": {
+        "a": "#0B5D43",
+        "b": "#43B97F",
+        "diff": "#D9982B"
+      },
+      "parts": [
+        {
+          "name": "BH4",
+          "range": [
+            4,
+            24
+          ],
+          "what": "Hélice que ayuda a proteger a la célula de la muerte."
+        },
+        {
+          "name": "BH3",
+          "range": [
+            86,
+            100
+          ],
+          "what": "Tramo de contacto con otras proteínas de la familia BCL2."
+        },
+        {
+          "name": "BH1",
+          "range": [
+            129,
+            148
+          ],
+          "what": "Forma parte del surco que atrapa a las proteínas que matan a la célula."
+        },
+        {
+          "name": "BH2",
+          "range": [
+            180,
+            195
+          ],
+          "what": "Cierra el surco protector junto con BH1."
+        },
+        {
+          "name": "Ancla de membrana",
+          "range": [
+            210,
+            226
+          ],
+          "what": "La sujeta a la membrana de la mitocondria."
+        }
+      ]
+    },
+    {
+      "gene": "TP53",
+      "official_name": "Tumor Protein p53 (Guardián del genoma)",
+      "cytoband": "17p13.1",
+      "question": "¿Qué pasa cuando el guardián del ADN pierde una parte?",
+      "why": "El interruptor maestro de defensa celular: su forma completa frena el cáncer y su forma truncada puede favorecer la invasión tumoral.",
+      "function": "Factor de transcripción que coordina la reparación del ADN, el arresto del ciclo celular y la apoptosis.",
+      "mechanism": "Uso de promotor interno en el intrón 4 y splicing alternativo que elimina los primeros 132 aminoácidos.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000269305",
+          "uniprot": "P04637",
+          "label": "p53α",
+          "role": "Supresora de tumores: detiene a la célula para reparar el ADN",
+          "full_name": "TAp53α (Completa de 393 aa)",
+          "simple": "Es el guardián: si el ADN se daña, frena a la célula hasta que se repare.",
+          "description": "Tetrámero completo con dominio de transactivación N-terminal (TAD), dominio central de unión al ADN (DBD) y dominio de oligomerización C-terminal.",
+          "fate": {
+            "text": "La célula se detiene y repara",
+            "death": 0,
+            "growth": 0,
+            "energy": 0.45
+          },
+          "pros": "Protege la integridad del genoma humano y evita la formación de tumores malignos.",
+          "cons": "Su hiperactivación crónica acelera la senescencia celular y el deterioro tisular tras radioterapia.",
+          "diseases": [
+            "Síndrome de Li-Fraumeni (cuando presenta mutaciones germinales)",
+            "Más del 50 % de los cánceres humanos (mama, colon, pulmón, ovario)",
+            "Atrofia tisular prematura por hiperactivación"
+          ],
+          "pharma": {
+            "role": "Reactivada por fármacos estabilizadores de conformación (Eprenetapopt / APR-246) o inhibidores de MDM2 (Nutlin-3a / Idasanutlin).",
+            "drug": "Eprenetapopt (APR-246) / Idasanutlin",
+            "dose": "En el ensayo de fase 3 MIRROS (leucemia mieloide aguda): idasanutlin 300 mg por vía oral dos veces al día, junto con citarabina. No mejoró la supervivencia global. Ninguno de los dos fármacos está aprobado.",
+            "schedule": "Días 1 a 5 de ciclos de 28 días en ese ensayo. Eprenetapopt se administra solo por vía intravenosa."
+          }
+        },
+        {
+          "transcript": "ENST00000504937",
+          "uniprot": "P04637-7",
+          "label": "Δ133p53α",
+          "role": "Moduladora: puede frenar a la p53 completa",
+          "full_name": "Delta133p53α (Truncada N-terminal)",
+          "simple": "Le falta el inicio y puede estorbar al guardián: el freno funciona peor.",
+          "description": "Isoforma de 261 aminoácidos que carece del dominio de transactivación N-terminal y parte del dominio de unión al ADN, actuando como modulador dominante.",
+          "fate": {
+            "text": "La célula se divide con menos freno",
+            "death": 0,
+            "growth": 0.85,
+            "energy": 0.6
+          },
+          "pros": "Promueve la reparación fisiológica del ADN tras daños leves y previene la senescencia prematura en células madre.",
+          "cons": "Puede bloquear la función supresora de la p53α, y se ha asociado a angiogénesis y migración tumoral.",
+          "diseases": [
+            "Cáncer de mama triple negativo y colangiocarcinoma",
+            "Metástasis y progresión de melanoma",
+            "Resistencia a terapias basadas en daño al ADN"
+          ],
+          "pharma": {
+            "role": "Biomarcador pronóstico en oncología; sin principio activo comercial aprobado directamente.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#1F3FA8",
+        "b": "#5B9BF0",
+        "diff": "#F0A020"
+      },
+      "parts": [
+        {
+          "name": "Activación",
+          "range": [
+            1,
+            44
+          ],
+          "what": "Enciende los genes que frenan a la célula dañada."
+        },
+        {
+          "name": "Unión al ADN",
+          "range": [
+            102,
+            292
+          ],
+          "what": "Se agarra al ADN. Aquí caen muchas mutaciones del cáncer."
+        },
+        {
+          "name": "Unión en cuartetos",
+          "range": [
+            325,
+            356
+          ],
+          "what": "Junta cuatro copias de p53 para que funcione."
+        },
+        {
+          "name": "Zona reguladora",
+          "range": [
+            368,
+            387
+          ],
+          "what": "Ajusta cuándo se une al ADN."
+        }
+      ]
+    },
+    {
+      "gene": "VEGFA",
+      "official_name": "Vascular Endothelial Growth Factor A",
+      "cytoband": "6p21.1",
+      "question": "¿Seis letras pueden cambiar la orden de crear vasos sanguíneos?",
+      "why": "Solo seis aminoácidos al final separan una proteína que impulsa la creación de vasos sanguíneos de otra que la frena.",
+      "function": "Regula la angiogénesis y el crecimiento de vasos sanguíneos nuevos.",
+      "mechanism": "Selección alternativa en el exón 8 (exón 8a vs. exón 8b) manteniendo 191 aminoácidos pero cambiando la secuencia terminal.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000523950",
+          "uniprot": "P15692-4",
+          "label": "VEGF165a",
+          "role": "Pro-angiogénica: ordena crear vasos sanguíneos",
+          "full_name": "VEGF-A165a (Pro-angiogénica)",
+          "simple": "Da la orden de construir nuevos vasos sanguíneos.",
+          "description": "Dímero de 191 aminoácidos terminado en la secuencia CDKPRR que activa plenamente al receptor VEGFR2 y al correceptor Neuropilina-1.",
+          "fate": {
+            "text": "Crecen vasos nuevos",
+            "death": 0,
+            "growth": 0.9,
+            "energy": 0.8
+          },
+          "pros": "Indispensable para la cicatrización de heridas, regeneración vascular y desarrollo embrionario.",
+          "cons": "Promueve vascularización patológica en tumores y edema macular en la retina.",
+          "diseases": [
+            "Degeneración macular asociada a la edad (DMAE húmeda)",
+            "Retinopatía diabética y edema macular diabético",
+            "Crecimiento y metástasis de tumores sólidos (colorrectal, renal, pulmón)"
+          ],
+          "pharma": {
+            "role": "Neutralizada directamente por anticuerpos monoclonales anti-VEGF (Bevacizumab, Ranibizumab) y proteínas de fusión (Aflibercept).",
+            "drug": "Ranibizumab / Bevacizumab / Aflibercept (Inhibidores de VEGF-A)",
+            "dose": "Ranibizumab: 0.5 mg por inyección intravítrea una vez al mes. Bevacizumab, según la indicación: 5 o 10 mg/kg cada 2 semanas, o 7.5 o 15 mg/kg cada 3 semanas, por vía intravenosa.",
+            "schedule": "Administración clínica programada (vía intravítrea o infusión intravenosa hospitalaria; no es de toma oral)."
+          }
+        },
+        {
+          "transcript": "ENST00000518824",
+          "uniprot": "P15692-8",
+          "label": "VEGF165b",
+          "role": "Anti-angiogénica: ocupa el receptor sin activarlo del todo",
+          "full_name": "VEGF-A165b (Anti-angiogénica)",
+          "simple": "Casi idéntica, pero con otro final: ocupa la cerradura sin abrir la puerta.",
+          "description": "Proteína de 191 aminoácidos terminada en SLTRKD. Compite por el receptor VEGFR2 sin activarlo por completo. Su presencia natural en tejidos aún se debate entre investigadores.",
+          "fate": {
+            "text": "El crecimiento se frena",
+            "death": 0,
+            "growth": 0.05,
+            "energy": 0.35
+          },
+          "pros": "Protege la retina y los glomérulos renales frente a la neovascularización patológica.",
+          "cons": "Su exceso impide la formación de vasos colaterales tras infartos o isquemia periférica.",
+          "diseases": [
+            "Enfermedad arterial periférica con mala revascularización",
+            "Retraso en la cicatrización de úlceras crónicas",
+            "Preeclampsia (cuando se alteran proporciones angiogénicas)"
+          ],
+          "pharma": {
+            "role": "Inspiración biológica para terapias anti-angiogénicas selectivas y moduladores de splicing SRPK1.",
+            "drug": "Proteína recombinante rhVEGF165b (en fase preclínica)",
+            "dose": "En investigación preclínica; sin dosis comercial aprobada.",
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#A3123A",
+        "b": "#F07A8C",
+        "diff": "#1F8FA8"
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            26
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Unión al receptor",
+          "range": [
+            34,
+            135
+          ],
+          "what": "Se acopla al receptor VEGFR de los vasos sanguíneos."
+        },
+        {
+          "name": "Unión a heparina",
+          "range": [
+            137,
+            185
+          ],
+          "what": "La retiene cerca de la superficie de las células."
+        }
+      ]
+    },
+    {
+      "gene": "MAPT",
+      "official_name": "Microtubule Associated Protein Tau (Proteína Tau)",
+      "cytoband": "17q21.31",
+      "question": "¿Cómo se sostienen los rieles de una neurona?",
+      "why": "El equilibrio entre 3 o 4 dominios de anclaje en los axones mantiene sanas las neuronas; su desbalance desencadena demencias.",
+      "function": "Estabiliza los microtúbulos axonales para el transporte neuronal.",
+      "mechanism": "Inclusión o exclusión del exón 10 (31 aminoácidos), generando Tau 4R o Tau 3R.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000351559",
+          "uniprot": "P10636-8",
+          "label": "Tau 4R",
+          "role": "Cuatro repeticiones: sujeta con fuerza los microtúbulos",
+          "full_name": "Tau 2N4R (4 repeticiones de unión)",
+          "simple": "Sujeta los rieles de la neurona con cuatro ganchos: agarre firme.",
+          "description": "Proteína de 441 aminoácidos con cuatro motivos repetidos (R1-R4) que sujetan con alta afinidad los microtúbulos en el cerebro adulto.",
+          "fate": {
+            "text": "Rieles firmes",
+            "death": 0,
+            "growth": 0,
+            "energy": 0.8
+          },
+          "pros": "Proporciona rigidez y estabilidad estructural óptima al citoesqueleto neuronal adulto.",
+          "cons": "Tendencia a agregarse en filamentos helicoidales cuando sufre hiperfosforilación.",
+          "diseases": [
+            "Parálisis supranuclear progresiva (PSP)",
+            "Degeneración corticobasal (DCB)",
+            "Enfermedad de Alzheimer (ovillos neurofibrilares mixtos 3R/4R)"
+          ],
+          "pharma": {
+            "role": "Diana de anticuerpos anti-Tau y oligonucleótidos antisentido (BIIB080) que reducen su acumulación.",
+            "drug": "BIIB080 (IONIS-MAPTRx) / Semorinemab (en ensayos clínicos)",
+            "dose": "Administración intratecal o intravenosa periódica dentro de protocolos neurológicos especializados.",
+            "schedule": "BIIB080 se aplica por vía intratecal cada 12 o 24 semanas en el ensayo de fase 2 CELIA. Reduce la tau total, no solo la 4R."
+          }
+        },
+        {
+          "transcript": "ENST00000431008",
+          "uniprot": "P10636-5",
+          "label": "Tau 3R",
+          "role": "Tres repeticiones: unión más flexible",
+          "full_name": "Tau 2N3R (3 repeticiones de unión)",
+          "simple": "Tiene un gancho menos: sujeta con menos fuerza y da más flexibilidad.",
+          "description": "Proteína de 410 aminoácidos sin el exón 10 (pierde la repetición R2), permitiendo mayor flexibilidad y remodelación sináptica.",
+          "fate": {
+            "text": "Rieles flexibles",
+            "death": 0.12,
+            "growth": 0.25,
+            "energy": 0.5
+          },
+          "pros": "Facilita la plasticidad neuronal y el crecimiento axonal durante el neurodesarrollo.",
+          "cons": "Su acumulación desproporcionada frente a 4R forma cuerpos de Pick intraneuronales.",
+          "diseases": [
+            "Enfermedad de Pick (demencia frontotemporal con cuerpos de Pick)",
+            "Enfermedad de Alzheimer",
+            "Deterioro cognitivo frontotemporal"
+          ],
+          "pharma": {
+            "role": "Modulación indirecta mediante estabilizadores de microtúbulos o inhibidores de quinasas (GSK-3β).",
+            "drug": "No existe fármaco comercial específico exclusivo para Tau 3R",
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#5A2CA0",
+        "b": "#A987E8",
+        "diff": "#E8A21C"
+      },
+      "parts": [
+        {
+          "name": "Insertos del inicio",
+          "range": [
+            45,
+            102
+          ],
+          "what": "Dos tramos que separan a tau de sus vecinas."
+        },
+        {
+          "name": "Repetición 1",
+          "range": [
+            244,
+            274
+          ],
+          "what": "Se une a los microtúbulos, los rieles de la neurona."
+        },
+        {
+          "name": "Repetición 2",
+          "range": [
+            275,
+            305
+          ],
+          "what": "La repetición extra: con ella hay cuatro, sin ella hay tres."
+        },
+        {
+          "name": "Repetición 3",
+          "range": [
+            306,
+            336
+          ],
+          "what": "Se une a los microtúbulos."
+        },
+        {
+          "name": "Repetición 4",
+          "range": [
+            337,
+            368
+          ],
+          "what": "Se une a los microtúbulos."
+        }
+      ]
     },
     {
       "gene": "PKM",
+      "official_name": "Pyruvate Kinase M1/2",
+      "cytoband": "15q23",
+      "question": "¿Quemar azúcar para dar energía o usarla para crecer?",
+      "why": "El motor metabólico que decide si la glucosa produce energía limpia (M1) o bloques de construcción para tumores (M2).",
+      "function": "Enzima final de la glucólisis que genera piruvato y ATP.",
+      "mechanism": "Exones mutuamente excluyentes: PKM1 usa el exón 9 y PKM2 el 10. Ambas miden 531 aminoácidos y difieren en 22, todos entre las posiciones 389 y 433.",
       "isoforms": [
         {
           "transcript": "ENST00000335181",
           "uniprot": "P14618",
           "label": "PKM2",
-          "role": "Isoforma de tumores y tejidos en división: frena el último paso de la glucólisis y desvía azúcar a construir células"
+          "role": "Regulable: desvía azúcar a construir células; abunda en tumores",
+          "full_name": "Piruvato Quinasa M2 (Exón 10)",
+          "simple": "Baja el ritmo del motor y guarda azúcar para fabricar células nuevas.",
+          "description": "Enzima de 531 aminoácidos regulada alostéricamente por FBP; alterna entre tetrámero activo y dímero poco activo.",
+          "fate": {
+            "text": "La célula crece y se divide",
+            "death": 0,
+            "growth": 1,
+            "energy": 0.45
+          },
+          "pros": "Sostiene la síntesis de nucleótidos y lípidos durante el desarrollo embrionario y la cicatrización.",
+          "cons": "Se asocia a la glucólisis aeróbica de los tumores (efecto Warburg), que aporta materiales para que crezcan.",
+          "diseases": [
+            "Carcinoma hepatocelular, cáncer de pulmón y glioblastoma",
+            "Inflamación crónica mediada por macrófagos activados",
+            "Nefropatía diabética (cuando cae su actividad tetramérica)"
+          ],
+          "pharma": {
+            "role": "Diana de activadores alostéricos (TEPP-46 / DASA-58) que fuerzan su estado tetramérico frenando el crecimiento tumoral.",
+            "drug": "TEPP-46 (ML-265) - Activador alostérico experimental de PKM2",
+            "dose": "Uso en investigación preclínica; sin presentación farmacéutica comercial.",
+            "schedule": null
+          }
         },
         {
           "transcript": "ENST00000568459",
           "uniprot": "P14618-2",
           "label": "PKM1",
-          "role": "Isoforma de músculo y cerebro: siempre activa, quema glucosa al máximo para dar energía"
+          "role": "Siempre activa: convierte glucosa en energía",
+          "full_name": "Piruvato Quinasa M1 (Exón 9)",
+          "simple": "Es un motor siempre encendido: convierte el azúcar en energía.",
+          "description": "Tetrámero enzimático de 531 aminoácidos constitutivamente activo que maximiza la producción rápida de energía ATP.",
+          "fate": {
+            "text": "La célula produce energía",
+            "death": 0,
+            "growth": 0,
+            "energy": 1
+          },
+          "pros": "Abastece de energía constante a tejidos de alto consumo como cerebro, corazón y músculo.",
+          "cons": "No permite desviar metabolitos hacia biosíntesis cuando se requiere proliferación celular rápida.",
+          "diseases": [
+            "Disfunción bioenergética muscular/cardíaca cuando disminuye su expresión",
+            "Reemplazo patológico por PKM2 en procesos neoplásicos"
+          ],
+          "pharma": {
+            "role": "Referencia fisiológica; los activadores alostéricos de PKM2 buscan que PKM2 imite la conformación tetramérica activa de PKM1.",
+            "drug": "Mitapivat (activador alostérico de piruvato quinasa en anemias hemolíticas)",
+            "dose": "Mitapivat (en deficiencia de piruvato quinasa): inicio con 5 mg dos veces al día por vía oral, titulable hasta 20-50 mg dos veces al día bajo control médico.",
+            "schedule": "Cada 12 horas (mañana y noche), con o sin alimentos."
+          }
         }
       ],
-      "why": "BORRADOR para que Bio lo revise: PKM tiene dos exones mutuamente excluyentes: PKM1 usa el exón 9 y PKM2 el exón 10, nunca los dos. Son 45 aminoácidos distintos (posiciones 389–433) en una enzima de 531: la forma casi no cambia, pero sí cómo se regula. Los tumores cambian a PKM2, lo que ayuda a explicar el efecto Warburg: consumir mucha glucosa sin quemarla del todo para fabricar nuevas células."
+      "colors": {
+        "a": "#B0430A",
+        "b": "#F59A45",
+        "diff": "#2563A8"
+      },
+      "parts": [
+        {
+          "name": "Dominio B",
+          "range": [
+            117,
+            218
+          ],
+          "what": "Tapa móvil que se cierra sobre el sitio activo."
+        },
+        {
+          "name": "Sitio activo",
+          "range": [
+            270,
+            296
+          ],
+          "what": "Aquí se produce la energía (ATP)."
+        },
+        {
+          "name": "Interruptor FBP",
+          "range": [
+            432,
+            437
+          ],
+          "what": "Donde se une FBP, la molécula que activa a PKM2.",
+          "side": "a"
+        }
+      ]
+    },
+    {
+      "gene": "FAS",
+      "official_name": "Fas Cell Surface Death Receptor (CD95)",
+      "cytoband": "10q23.31",
+      "question": "¿Receptor de muerte o señuelo que la evita?",
+      "why": "Con el exón 6 se ancla a la membrana para eliminar células dañadas; sin él flota libre como señuelo que protege tumores.",
+      "function": "Receptor de muerte celular esencial para la homeostasis del sistema inmunológico.",
+      "mechanism": "Inclusión o salto (exon skipping) del exón 6 que codifica el dominio transmembrana.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000652046",
+          "uniprot": "P25445",
+          "label": "FAS de membrana",
+          "role": "Pro-apoptótica: recibe la orden de morir",
+          "full_name": "FAS de membrana (Pro-apoptótica)",
+          "simple": "Es una antena en la superficie: si recibe la señal, la célula muere.",
+          "description": "Receptor transmembrana de 335 aminoácidos que al unirse a FasL activa el complejo DISC y las caspasas.",
+          "fate": {
+            "text": "La célula recibe la orden y muere",
+            "death": 1,
+            "growth": 0,
+            "energy": 0.15
+          },
+          "pros": "Elimina linfocitos autorreactivos evitando enfermedades autoinmunes y destruye células infectadas.",
+          "cons": "Su activación desmedida provoca destrucción tisular aguda en hígado y pulmón.",
+          "diseases": [
+            "Síndrome linfoproliferativo autoinmune (ALPS, por pérdida de función)",
+            "Hepatitis fulminante (por hiperactivación en hepatocitos)",
+            "Linfomas cuando disminuye su expresión en membrana"
+          ],
+          "pharma": {
+            "role": "Modulada indirectamente en inmunoterapia o bloqueada por proteínas de fusión Fas-Fc (Asunercept) en mielodisplasia y glioblastoma.",
+            "drug": "Asunercept (APG101) - Proteína de fusión inhibidora de la vía FasL/Fas",
+            "dose": "En glioblastoma recurrente (fase 2): 400 mg por semana por vía intravenosa, antes de la reirradiación. Fármaco en investigación, no aprobado.",
+            "schedule": "Una infusión semanal de 30 minutos dentro del ensayo."
+          }
+        },
+        {
+          "transcript": "ENST00000357339",
+          "uniprot": "P25445-6",
+          "label": "FAS soluble",
+          "role": "Anti-apoptótica: señuelo que atrapa la señal",
+          "full_name": "FAS soluble (Señuelo Anti-apoptótico)",
+          "simple": "Sin ancla, sale de la célula y atrapa la señal antes de que llegue.",
+          "description": "Proteína secretada de 314 aminoácidos sin hélice transmembrana que secuestra al ligando FasL fuera de la célula.",
+          "fate": {
+            "text": "La señal no llega y la célula vive",
+            "death": 0,
+            "growth": 0.15,
+            "energy": 0.6
+          },
+          "pros": "Amortigua respuestas inflamatorias excesivas protegiendo tejidos sanos del ataque citotóxico.",
+          "cons": "Permite que las células tumorales escapen de los linfocitos T citotóxicos y perpetúa la autoinmunidad.",
+          "diseases": [
+            "Lupus eritematoso sistémico (LES)",
+            "Artritis reumatoide",
+            "Evasión inmune en cáncer de mama, ovario y vejiga"
+          ],
+          "pharma": {
+            "role": "Biomarcador sérico de actividad autoinmune y pronóstico oncológico.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#0A5F73",
+        "b": "#3FB8C9",
+        "diff": "#E0603A"
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            25
+          ],
+          "what": "Lleva a la proteína hasta la superficie y luego se corta."
+        },
+        {
+          "name": "Receptor de la señal",
+          "range": [
+            47,
+            166
+          ],
+          "what": "Fuera de la célula: recibe la orden de morir (FasL)."
+        },
+        {
+          "name": "Ancla de membrana",
+          "range": [
+            174,
+            190
+          ],
+          "what": "La sujeta a la membrana de la célula."
+        },
+        {
+          "name": "Dominio de muerte",
+          "range": [
+            230,
+            314
+          ],
+          "what": "Dentro de la célula: pone en marcha su muerte."
+        }
+      ]
     },
     {
       "gene": "CASP9",
+      "official_name": "Caspase 9 (Iniciadora mitocondrial)",
+      "cytoband": "1p36.21",
+      "question": "¿Qué pasa si a las tijeras les quitas las cuchillas?",
+      "why": "La tijera molecular de la apoptosis: completa ejecuta la muerte celular, pero sin sus exones centrales bloquea el proceso.",
+      "function": "Caspasa iniciadora activada por el apoptosoma Apaf-1/citocromo c.",
+      "mechanism": "Salto en bloque de los exones 3, 4, 5 y 6, eliminando el centro catalítico.",
       "isoforms": [
         {
           "transcript": "ENST00000333868",
           "uniprot": "P55211",
           "label": "Caspasa-9",
-          "role": "Pro-apoptótica: inicia la cascada que desmonta la célula"
+          "role": "Pro-apoptótica: inicia la cascada que desmonta la célula",
+          "full_name": "Caspasa-9a completa (Activa)",
+          "simple": "Son las tijeras que empiezan a desmontar una célula dañada.",
+          "description": "Enzima de 416 aminoácidos con dominio CARD N-terminal y centro catalítico activo (QACGG) que corta y activa a Caspasa-3.",
+          "fate": {
+            "text": "La célula se desmonta",
+            "death": 1,
+            "growth": 0,
+            "energy": 0.1
+          },
+          "pros": "Ejecuta de manera limpia y controlada la eliminación de células dañadas sin causar inflamación.",
+          "cons": "Su activación masiva tras isquemia contribuye a la muerte neuronal y miocárdica.",
+          "diseases": [
+            "Daño isquémico cerebral (ACV) e infarto agudo de miocardio",
+            "Enfermedades neurodegenerativas con apoptosis acelerada"
+          ],
+          "pharma": {
+            "role": "Se utiliza una versión modificada (iCasp9 - Caspasa-9 inducible) como interruptor de seguridad suicida en terapias celulares CAR-T.",
+            "drug": "Rimiducid (AP1903) - Activador químico de iCasp9 en terapia celular",
+            "dose": "En ensayos publicados: 0.4 mg/kg por vía intravenosa para eliminar células T con iCasp9 ante enfermedad injerto contra huésped aguda. En investigación.",
+            "schedule": "Una infusión de 2 horas, en hospital y dentro del ensayo."
+          }
         },
         {
           "transcript": "ENST00000348549",
           "uniprot": "P55211-2",
           "label": "Caspasa-9b",
-          "role": "Anti-apoptótica: bloquea a la caspasa-9 completa"
+          "role": "Anti-apoptótica: bloquea a la caspasa-9 completa",
+          "full_name": "Caspasa-9b corta (Inhibidor natural)",
+          "simple": "Tijeras sin cuchillas: ocupan el lugar de las buenas y nada se corta.",
+          "description": "Proteína de 266 aminoácidos que conserva el dominio CARD para unirse a Apaf-1, pero carece de sitio activo, bloqueando el apoptosoma.",
+          "fate": {
+            "text": "La célula resiste",
+            "death": 0,
+            "growth": 0.2,
+            "energy": 0.6
+          },
+          "pros": "Previene activaciones accidentales de la muerte celular por fluctuaciones mitocondriales leves.",
+          "cons": "Confiere resistencia a la apoptosis en células cancerosas.",
+          "diseases": [
+            "Cáncer de pulmón de células no pequeñas",
+            "Resistencia tumoral a cisplatino y radioterapia"
+          ],
+          "pharma": {
+            "role": "Diana en investigación para moduladores de splicing que restauren la proporción de Caspasa-9a.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
         }
       ],
-      "why": "BORRADOR para que Bio lo revise: en caspasa-9b se saltan cuatro exones (3 a 6) y se pierde gran parte del dominio catalítico. Sin poder cortar otras proteínas, la caspasa-9b compite con la completa y frena la apoptosis. Varios cánceres, como el de pulmón, aumentan la proporción de caspasa-9b para sobrevivir."
+      "colors": {
+        "a": "#4B5D0F",
+        "b": "#A5BF3A",
+        "diff": "#D0452F"
+      },
+      "parts": [
+        {
+          "name": "CARD",
+          "range": [
+            1,
+            92
+          ],
+          "what": "La conecta con el apoptosoma, donde se activa."
+        },
+        {
+          "name": "Sitio activo",
+          "range": [
+            237,
+            287
+          ],
+          "what": "Las cuchillas: corta a la siguiente caspasa."
+        },
+        {
+          "name": "Subunidad pequeña",
+          "range": [
+            331,
+            416
+          ],
+          "what": "Completa la tijera activa."
+        }
+      ]
+    },
+    {
+      "gene": "BDNF",
+      "official_name": "Brain Derived Neurotrophic Factor",
+      "cytoband": "11p14.1",
+      "question": "¿Cómo cuida el cerebro sus conexiones?",
+      "why": "El abono del cerebro: nutre a las neuronas y participa en la memoria. Sus dos formas solo se diferencian en ocho aminoácidos del inicio.",
+      "function": "Promueve la supervivencia neuronal, plasticidad sináptica y neurogénesis.",
+      "mechanism": "Un inicio alternativo añade ocho aminoácidos al comienzo de la proteína.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000439476",
+          "uniprot": "P23560",
+          "label": "BDNF",
+          "role": "Precursor principal del factor que nutre a las neuronas",
+          "full_name": "BDNF canónico (precursor de 247 aa)",
+          "simple": "Es el abono de las neuronas: las ayuda a vivir y a conectarse.",
+          "description": "Precursor de 247 aminoácidos con estructura de nudo de cistina que al madurar activa al receptor TrkB fortaleciendo la sinapsis.",
+          "fate": {
+            "text": "La neurona se fortalece",
+            "death": 0,
+            "growth": 0.2,
+            "energy": 0.9
+          },
+          "pros": "Potencia la memoria a largo plazo, el aprendizaje y la neuroprotección frente al estrés.",
+          "cons": "Su exceso en vías espinales puede sensibilizar circuitos de dolor neuropático.",
+          "diseases": [
+            "Depresión mayor y trastorno bipolar (por disminución)",
+            "Enfermedad de Alzheimer y enfermedad de Huntington",
+            "Dolor neuropático crónico (por hiperactividad en médula espinal)"
+          ],
+          "pharma": {
+            "role": "Los antidepresivos modernos (ISRS como Fluoxetina/Sertralina y Ketamina) ejercen parte de su efecto aumentando la expresión y unión de BDNF a TrkB.",
+            "drug": "Sertralina / Fluoxetina (inductores indirectos de vía BDNF-TrkB)",
+            "dose": "Sertralina (referencia clínica en adultos): 50 mg a 200 mg una vez al día por vía oral, siempre bajo prescripción psiquiátrica/médica.",
+            "schedule": "Una toma diaria por la mañana (o noche si produce somnolencia), con o sin alimentos."
+          }
+        },
+        {
+          "transcript": "ENST00000314915",
+          "uniprot": "P23560-2",
+          "label": "BDNF extendido",
+          "role": "Ocho aminoácidos más al inicio; función propia poco conocida",
+          "full_name": "Isoforma alternativa N-terminal extendida (255 aa)",
+          "simple": "Lleva ocho piezas extra al inicio. El abono final es el mismo.",
+          "description": "Variante de 255 aminoácidos con ocho más al inicio, en la zona del péptido señal. La parte madura, la que actúa sobre las neuronas, es idéntica a la de la forma canónica.",
+          "fate": {
+            "text": "Efecto muy parecido",
+            "death": 0,
+            "growth": 0.2,
+            "energy": 0.8
+          },
+          "pros": "Da origen al mismo BDNF maduro. No se ha demostrado una ventaja exclusiva de esta forma.",
+          "cons": "Su función propia está poco estudiada. El exceso de proBDNF sin procesar, de cualquier forma, se asocia a la retracción de dendritas.",
+          "diseases": [
+            "Sin enfermedades asociadas de forma específica a esta variante",
+            "La alteración general de BDNF se estudia en depresión, ansiedad y estrés crónico"
+          ],
+          "pharma": {
+            "role": "Biomarcador neurobiológico; sin fármaco comercial directo sobre esta isoforma.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#3A2E8C",
+        "b": "#7E8BF0",
+        "diff": "#F0709A"
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            18
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Propéptido",
+          "range": [
+            19,
+            128
+          ],
+          "what": "Ayuda a plegarla y se retira al madurar."
+        },
+        {
+          "name": "BDNF maduro",
+          "range": [
+            129,
+            247
+          ],
+          "what": "La parte que actúa sobre las neuronas."
+        }
+      ]
+    },
+    {
+      "gene": "INS",
+      "official_name": "Insulin (Insulina humana)",
+      "cytoband": "11p15.5",
+      "question": "¿Puede cambiar el mensaje sin cambiar la proteína?",
+      "why": "La hormona que regula la glucosa. Aquí el splicing cambia el mensaje, pero la proteína es exactamente la misma.",
+      "function": "Regula la captación celular de glucosa, síntesis de glucógeno y metabolismo lipídico.",
+      "mechanism": "Splicing alternativo en el intrón 1, en la región 5′ que no se traduce. Cambia el mensaje, no la proteína.",
+      "isoforms": [
+        {
+          "transcript": "ENST00000381330",
+          "uniprot": "P01308",
+          "label": "Insulina",
+          "role": "Transcrito principal de la preproinsulina",
+          "full_name": "Preproinsulina canónica (110 aa)",
+          "simple": "Es la llave que deja entrar el azúcar a las células.",
+          "description": "Precursor de 110 aminoácidos que tras perder el péptido señal y el péptido C forma la insulina madura (Cadenas A y B unidas por puentes disulfuro).",
+          "fate": {
+            "text": "El azúcar entra a la célula",
+            "death": 0,
+            "growth": 0.05,
+            "energy": 0.95
+          },
+          "pros": "Mantiene niveles normales de glucosa en sangre y evita cetoacidosis o hiperglucemia.",
+          "cons": "La hiperinsulinemia crónica por resistencia periférica favorece el aumento de peso y riesgo cardiovascular.",
+          "diseases": [
+            "Diabetes mellitus tipo 1 (déficit absoluto de insulina)",
+            "Diabetes mellitus tipo 2 (resistencia y agotamiento beta-pancreático)",
+            "Diabetes neonatal permanente (por mutaciones en plegamiento de puentes disulfuro)"
+          ],
+          "pharma": {
+            "role": "SÍ es un principio activo farmacológico directo (Insulina humana recombinante y análogos como Glargina, Lispro y Aspart).",
+            "drug": "Insulina humana recombinante (Regular / NPH) y análogos (Insulina Glargina, Insulina Lispro)",
+            "dose": "No hay una dosis general. La calcula el equipo médico para cada persona según su glucosa, peso y alimentación; un error puede ser grave.",
+            "schedule": "Se inyecta, no se ingiere. Las rápidas acompañan a las comidas y las basales se ponen a la misma hora cada día, según la pauta médica."
+          }
+        },
+        {
+          "transcript": "ENST00000397262",
+          "uniprot": "P01308",
+          "label": "Insulina (intrón 1)",
+          "role": "Otro mensaje, la misma proteína",
+          "full_name": "Transcrito que conserva el intrón 1",
+          "simple": "El mensaje es más largo, pero la llave que se fabrica es idéntica.",
+          "description": "Este mensaje conserva el intrón 1 en su región 5′, que no se traduce. La proteína resultante es idéntica: preproinsulina de 110 aminoácidos.",
+          "fate": {
+            "text": "Misma llave, mismo efecto",
+            "death": 0,
+            "growth": 0.05,
+            "energy": 0.95
+          },
+          "pros": "Los cambios en la región 5′ pueden ajustar cuánta insulina se fabrica a partir de cada mensaje.",
+          "cons": "La sobreproducción de precursor, si se pliega mal, estresa a las células beta.",
+          "diseases": [
+            "Estrés del retículo endoplásmico y apoptosis de células beta en diabetes tipo 2",
+            "Susceptibilidad genética a diabetes autoinmune (polimorfismos VNTR/intrón 1)"
+          ],
+          "pharma": {
+            "role": "Variante endógena de regulación traduccional; no se comercializa como fármaco separado.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#0B62A8",
+        "b": "#4CC0F0",
+        "diff": "#F2B632"
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            24
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Cadena B",
+          "range": [
+            25,
+            54
+          ],
+          "what": "Una de las dos cadenas de la insulina madura."
+        },
+        {
+          "name": "Péptido C",
+          "range": [
+            57,
+            87
+          ],
+          "what": "Conector que se retira al madurar."
+        },
+        {
+          "name": "Cadena A",
+          "range": [
+            90,
+            110
+          ],
+          "what": "La otra cadena de la insulina madura."
+        }
+      ]
+    },
+    {
+      "gene": "BRCA1",
+      "official_name": "BRCA1 DNA Repair Associated",
+      "cytoband": "17q21.31",
+      "question": "¿Qué pasa si el reparador del ADN pierde la mitad?",
+      "why": "El gran reparador del ADN: la forma completa arregla roturas graves; la variante sin la mayor parte del exón 11 pierde 1104 aminoácidos y repara peor.",
+      "function": "Reparación de roturas de doble cadena del ADN por recombinación homóloga.",
+      "mechanism": "Salto natural del exón 11q (deleción interna de 1,104 aminoácidos manteniendo extremos RING y BRCT).",
+      "isoforms": [
+        {
+          "transcript": "ENST00000357654",
+          "uniprot": "P38398",
+          "label": "BRCA1 completa",
+          "role": "Repara roturas del ADN",
+          "full_name": "BRCA1 completa (1,863 aa)",
+          "simple": "Es el taller de reparación del ADN: arregla las roturas más graves.",
+          "description": "Proteína nuclear completa con dominio RING N-terminal, región central del exón 11 (con señales NLS y unión a RAD51) y dominios BRCT C-terminales.",
+          "fate": {
+            "text": "El ADN se repara",
+            "death": 0,
+            "growth": 0.05,
+            "energy": 0.6
+          },
+          "pros": "Mantiene la fidelidad genómica y previene mutaciones oncogénicas.",
+          "cons": "Cuando está intacta en tumores establecidos puede reparar el daño causado por quimioterapia.",
+          "diseases": [
+            "Cáncer de mama y ovario hereditario (cuando presenta mutaciones inactivadoras)",
+            "Cáncer de páncreas y próstata asociado a deficiencia de recombinación homóloga"
+          ],
+          "pharma": {
+            "role": "Biomarcador clínico para indicar inhibidores de PARP (Olaparib, Talazoparib) mediante letalidad sintética cuando BRCA1 está mutado.",
+            "drug": "Olaparib / Talazoparib (Inhibidores de PARP)",
+            "dose": "Olaparib (referencia clínica en adultos): 300 mg (dos tabletas de 150 mg) dos veces al día por vía oral, bajo prescripción oncológica.",
+            "schedule": "Cada 12 horas (mañana y noche), aproximadamente a la misma hora, con o sin alimentos."
+          }
+        },
+        {
+          "transcript": "ENST00000491747",
+          "uniprot": "P38398-3",
+          "label": "BRCA1-Δ11q",
+          "role": "Pierde 1104 aminoácidos: repara peor",
+          "full_name": "BRCA1-Delta11q (759 aa)",
+          "simple": "Pierde más de la mitad de la proteína: el taller trabaja con menos herramientas.",
+          "description": "Variante de 759 aminoácidos que pierde la mayor parte del exón 11 (incluyendo señales de localización nuclear), acumulándose parcialmente en el citoplasma.",
+          "fate": {
+            "text": "Se acumula daño en el ADN",
+            "death": 0.35,
+            "growth": 0.45,
+            "energy": 0.4
+          },
+          "pros": "Participa en la regulación fisiológica del punto de control del ciclo celular.",
+          "cons": "Altera la reparación por recombinación homóloga y confiere resistencia parcial a inhibidores PARP y cisplatino en tumores.",
+          "diseases": [
+            "Cáncer de mama resistente a terapia dirigida",
+            "Inestabilidad cromosómica en tumores epiteliales"
+          ],
+          "pharma": {
+            "role": "Mecanismo de resistencia adquirida a inhibidores PARP (Olaparib); en estudio como biomarcador de respuesta terapéutica.",
+            "drug": null,
+            "dose": null,
+            "schedule": null
+          }
+        }
+      ],
+      "colors": {
+        "a": "#B3246E",
+        "b": "#F089B5",
+        "diff": "#3A7CC0"
+      },
+      "parts": [
+        {
+          "name": "RING",
+          "range": [
+            24,
+            65
+          ],
+          "what": "Se une a BARD1 para marcar proteínas."
+        },
+        {
+          "name": "Unión a PALB2",
+          "range": [
+            1397,
+            1424
+          ],
+          "what": "Llama al equipo que repara el ADN."
+        },
+        {
+          "name": "BRCT",
+          "range": [
+            1642,
+            1855
+          ],
+          "what": "Reconoce proteínas marcadas en el ADN dañado."
+        }
+      ]
     }
   ]
 }

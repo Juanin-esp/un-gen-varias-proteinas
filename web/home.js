@@ -1,47 +1,84 @@
-const PALETTE = ["#FF5C8A", "#5B7CFF", "#FFC857", "#7FE3D0", "#C49BFF"];
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(`falta ${url}`); return r.json(); });
+let choose = () => {};
+setupMode();
 
-Promise.all([
-  fetch("data/network.json").then(r => r.json()),
-  fetch("data/catalog.json").then(r => r.json()),
-]).then(([net, catalog]) => {
-  const color = {};
-  catalog.forEach((g, i) => { color[g.gene] = PALETTE[i % PALETTE.length]; });
+const helix = import("./helix.js").then(m => m.createHelix($("helix"))).catch(e => { console.error(e); return null; });
+helix.then(h => { if (!h) $("helix").hidden = true; });
 
-  document.getElementById("genes").innerHTML = catalog.map(g =>
-    `<li><a href="gene.html#${g.gene}" style="border-color:${color[g.gene]}">${g.gene}<small>${g.labels.join(" / ")}</small></a></li>`
-  ).join("");
+json("data/catalog.json").then(catalog => {
+  const select = $("gene-select"), quick = $("quick");
+  catalog.forEach(g => {
+    select.add(new Option(`${g.gene}: ${g.labels.join(" y ")}`, g.gene));
+    const b = document.createElement("button");
+    b.type = "button";
+    b.append(icon(g.gene), g.gene);
+    b.style.setProperty("--ga", g.colors.a);
+    b.style.setProperty("--gb", g.colors.b);
+    b.onclick = () => choose(g.gene);
+    quick.append(b);
+  });
 
-  const nodeColor = n => n.catalog ? color[n.id] : (color[n.group] ? color[n.group] + "AA" : "#8A93B566");
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let colors = null;
+  choose = gene => {
+    const g = catalog.find(x => x.gene === gene);
+    colors = applyTheme(g.colors);
+    select.value = gene;
+    $("question").textContent = g.question;
+    $("summary").textContent = g.why;
+    $("enter").textContent = `Explorar ${gene}`;
+    $("enter").href = `gene.html#${gene}`;
+    quick.querySelectorAll("button").forEach(b => {
+      const on = b.textContent === gene;
+      b.setAttribute("aria-pressed", on);
+      if (on) quick.scrollTo({ left: b.offsetLeft - quick.clientWidth / 2 + b.offsetWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    });
+    const btns = g.labels.map((label, i) => {
+      const b = document.createElement("button"), name = document.createElement("strong"), fate = document.createElement("span");
+      b.type = "button";
+      b.className = i ? "b" : "a";
+      name.textContent = label;
+      fate.textContent = g.fates[i];
+      b.append(name, fate);
+      b.onclick = () => iso(i);
+      return b;
+    });
+    const iso = i => {
+      btns.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      helix.then(h => h && h.setIso(i));
+    };
+    $("fates").replaceChildren(...btns);
+    btns[0].setAttribute("aria-pressed", "true");
+    btns[1].setAttribute("aria-pressed", "false");
+    Promise.all([helix, json(`data/genes/${gene}.json`)]).then(([h, d]) => {
+      if (!h || select.value !== gene) return; // se eligió otro gen mientras cargaba
+      h.setGene(spliceSegments(d).segs, colors);
+      h.setIso(btns[1].getAttribute("aria-pressed") === "true" ? 1 : 0);
+    }).catch(console.error);
+  };
+  select.onchange = () => choose(select.value);
+  choose("BCL2L1");
+  onMode.push(() => {
+    const alt = $("fates").lastChild.getAttribute("aria-pressed") === "true";
+    choose(select.value);
+    if (alt) $("fates").lastChild.click();
+  });
+}).catch(e => { $("summary").textContent = `No se pudieron cargar los datos: ${e.message}`; });
 
-  const el = document.getElementById("graph");
-  const graph = ForceGraph3D()(el)
-    .width(el.clientWidth).height(el.clientHeight)
-    .backgroundColor("#070A1F")
-    .graphData(net)
-    .nodeLabel(n => n.catalog ? `${n.id} · clic para ver sus isoformas` : n.id)
-    .nodeColor(nodeColor)
-    .nodeVal(n => n.catalog ? 22 : 0.5)
-    .nodeOpacity(0.9)
-    .nodeResolution(12)
-    .linkColor(l => {
-      const s = typeof l.source === "object" ? l.source : { id: l.source };
-      const t = typeof l.target === "object" ? l.target : { id: l.target };
-      return color[s.id] || color[t.id] || "#5B7CFF";
-    })
-    .linkOpacity(0.12)
-    .linkWidth(l => (color[l.source.id] || color[l.target.id]) ? 0.6 : 0)
-    .onNodeClick(n => { if (n.catalog) location.href = `gene.html#${n.id}`; });
-
-  graph.d3Force("charge").strength(-60);
-  graph.cameraPosition({ z: 420 });
-
-  if (!reduce) {
-    let angle = 0;
-    setInterval(() => {
-      angle += 0.0015;
-      graph.cameraPosition({ x: 420 * Math.sin(angle), z: 420 * Math.cos(angle) });
-    }, 30);
-  }
-  addEventListener("resize", () => graph.width(el.clientWidth).height(el.clientHeight));
+/* ---------- red de interacciones: se carga al acercarse ---------- */
+const script = src => new Promise((ok, no) => {
+  const s = document.createElement("script");
+  s.src = src; s.onload = ok; s.onerror = no;
+  document.head.append(s);
 });
+new IntersectionObserver((es, io) => {
+  if (!es.some(e => e.isIntersecting)) return;
+  io.disconnect();
+  script("vendor/3d-force-graph.min.js")
+    .catch(() => script("https://cdn.jsdelivr.net/npm/3d-force-graph@1.81.0/dist/3d-force-graph.min.js"))
+    .then(() => Promise.all([json("data/network.json"), json("data/catalog.json")])).then(drawNetwork)
+    .catch(e => { console.error(e); $("graph").textContent = "No se pudo cargar la red."; });
+}, { rootMargin: "400px" }).observe($("red"));
+
+json("data/pharma.json").then(drawPharma).catch(e => { console.error(e); $("pharma-empty").hidden = false; $("pharma-empty").textContent = "No se pudo cargar la tabla de fármacos."; });
