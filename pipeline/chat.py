@@ -33,11 +33,14 @@ def gene_context(d: dict) -> str:
     why = d.get("why", "").split(":", 1)[-1].strip() if d.get("why", "").startswith("BORRADOR") else d.get("why", "")
     if why:
         lines.append(f"Contexto biológico: {why}")
+    if d.get("mechanism"):
+        lines.append(f"Splicing: {d['mechanism']}")
     for iso in d["isoforms"]:
         s = iso.get("structure") or {}
         lines.append(f"- {iso['label']} ({iso['name']}, {iso['transcript']}): {iso['role']}. {iso['length']} aminoácidos. "
                      f"Solo en esta isoforma: posiciones {_ranges(cmp['only_in'].get(iso['label'], []))}. "
-                     f"Estructura: {s.get('source', 'ninguna')} {s.get('uniprot', '')}, pLDDT medio {s.get('mean_plddt', '?')}/100.")
+                     f"Estructura: {s.get('source', 'ninguna')} {s.get('uniprot', '')}, pLDDT medio {s.get('mean_plddt', '?')}/100."
+                     + (f" {iso['description']}" if iso.get("description") else ""))
     lines.append(f"Aminoácidos comunes: {cmp['common_residues']}. RMSD con todos los comunes: {cmp.get('rmsd')} Å. "
                  f"RMSD con los {cmp.get('confident_residues', '?')} comunes de alta confianza (pLDDT ≥ 70): {cmp.get('rmsd_confident')} Å.")
     return "\n".join(lines)

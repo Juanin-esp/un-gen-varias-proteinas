@@ -4,49 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Isoformas en 3D</title>
-  <meta name="claude:search" content="Página de un gen con dos isoformas de proteína: diagrama de exones, las dos estructuras de AlphaFold superpuestas en un visor 3D que gira, el RMSD entre ellas y un render hecho en VMD. Parecido a un visor molecular como Mol* o PyMOL.">
+  <meta name="claude:search" content="Página de un gen con dos isoformas de proteína lado a lado: una célula animada que cambia según la isoforma, dos visores 3D sincronizados con modo VMD, editor de exones y tabla comparativa. Parecido a un visor molecular como VMD, Mol* o PyMOL.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M9 3c0 13 14 13 14 26M23 3C23 16 9 16 9 29%27 fill=%27none%27 stroke=%27%231F3FA8%27 stroke-width=%274%27/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/3Dmol-min.js"></script>
   <!-- Sin la copia local (p. ej. en el enlace de Claude), se carga la misma versión desde el CDN -->
   <script>window.$3Dmol || document.write('<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"><\/script>')</script>
 </head>
 <body>
-  <main class="gene">
-    <a class="back" href="index.html">← Volver a la red</a>
-    <header>
-      <div>
-        <h1 id="name"></h1>
-        <p id="locus"></p>
-      </div>
-      <p class="why" id="why"></p>
-    </header>
+  <header class="bar">
+    <a class="back" href="index.html">← Inicio</a>
+    <label class="sr" for="gene-select">Molécula</label>
+    <select id="gene-select"></select>
+    <nav class="quick" id="quick" aria-label="Acceso rápido a las moléculas"></nav>
+    <div class="seg" id="level" role="group" aria-label="Nivel de explicación">
+      <button type="button" data-level="curioso">Curioso</button><button type="button" data-level="estudiante">Estudiante</button><button type="button" data-level="cientifico">Científico</button>
+    </div>
+    <button type="button" class="ghost" id="tour-start">Recorrido</button>
+  </header>
 
-    <section class="exons">
-      <h2>Exones que usa cada isoforma (de 5′ a 3′; los intrones están acortados)</h2>
-      <svg id="exons" role="img"></svg>
+  <main class="gene">
+    <p id="error" class="error" hidden></p>
+
+    <section class="hero" id="hero">
+      <div>
+        <p class="symbol"><strong id="name"></strong> <span id="official"></span></p>
+        <h1 id="question"></h1>
+        <p class="why" id="why"></p>
+        <p class="why more" id="mechanism"></p>
+      </div>
+      <div class="cellbox">
+        <canvas id="cell" role="img" aria-label="Célula animada"></canvas>
+        <p class="fate" id="fate" aria-live="polite"></p>
+        <div class="switch" id="switch" role="group" aria-label="Elige la isoforma que fabrica la célula"></div>
+        <p class="note">Elige qué proteína fabrica la célula. Animación ilustrativa, no es una simulación.</p>
+      </div>
     </section>
 
-    <section class="stage">
-      <div id="viewer" aria-label="Estructuras 3D superpuestas"></div>
-      <aside class="panel">
-        <div id="isos"></div>
-        <div class="metric">
-          <h2>Diferencia estructural</h2>
-          <div class="big" id="rmsd"></div>
-          <p id="rmsd-text"></p>
+    <section id="compare">
+      <div class="head">
+        <h2>Las dos proteínas en 3D</h2>
+        <div class="controls">
+          <button type="button" id="center">Centrar vista fija</button>
+          <button type="button" id="mark" aria-pressed="true">Resaltar lo que cambia</button>
+          <button type="button" id="sync" aria-pressed="true">Mover juntas</button>
+          <button type="button" id="spin" aria-pressed="false">Girar</button>
+          <button type="button" id="vmd-toggle" aria-expanded="false" aria-controls="vmd">Modo VMD</button>
         </div>
-        <div>
-          <h2>Mostrar</h2>
-          <div class="controls" id="controls">
-            <button data-mode="both" aria-pressed="true">Ambas</button>
-            <button data-mode="a" aria-pressed="false"></button>
-            <button data-mode="b" aria-pressed="false"></button>
-            <button data-mode="plddt" aria-pressed="false">Confianza de la predicción</button>
-            <button id="spin" aria-pressed="true">Girar</button>
-          </div>
-        </div>
-        <p class="note" id="source"></p>
-      </aside>
+      </div>
+
+      <form class="vmd" id="vmd" hidden>
+        <div class="vmd-title"><span>Graphical Representations</span><button type="button" id="vmd-open" hidden>Abrir en VMD de escritorio</button></div>
+        <label>Drawing Method
+          <select id="v-draw"><option>NewCartoon</option><option>Tube</option><option>Licorice</option><option>CPK</option><option>VDW</option><option>Lines</option><option>Surf</option></select></label>
+        <label>Coloring Method
+          <select id="v-color"><option value="iso">Isoforma</option><option value="name">Name (elemento)</option><option value="restype">ResType (tipo de residuo)</option><option value="ss">Secondary Structure</option><option value="beta">Beta (confianza de AlphaFold)</option><option value="index">Index (de inicio a fin)</option></select></label>
+        <label class="sel">Selected Atoms
+          <input id="v-sel" value="all" spellcheck="false" autocomplete="off"></label>
+        <button type="submit" class="apply">Apply</button>
+        <div class="chips wide" id="v-chips"></div>
+        <label class="clip">Plano de corte
+          <input id="v-clip" type="range" min="0" max="100" value="0"></label>
+        <output class="wide" id="v-out"></output>
+      </form>
+
+      <div class="duo">
+        <article class="side a" id="side-a"></article>
+        <article class="side b" id="side-b"></article>
+      </div>
+      <p class="note legend"><span class="key a"></span> izquierda <span class="key b"></span> derecha <span class="key d"></span> lo que cambia. Arrastra para rotar; usa la rueda o pellizca para acercar.</p>
+    </section>
+
+    <section id="edit">
+      <h2>Corta y pega: edita el mensaje del gen</h2>
+      <p class="lead" id="edit-goal"></p>
+      <div class="strip" id="strip"></div>
+      <p class="result" id="edit-out" aria-live="polite"></p>
+    </section>
+
+    <section id="tech">
+      <h2>Datos informáticos y estructurales</h2>
+      <div class="scroll"><table id="table"></table></div>
+      <h3>Exones de cada isoforma, de 5′ a 3′ (intrones acortados)</h3>
+      <div class="scroll"><svg id="exons" role="img"></svg></div>
+      <p class="note" id="rmsd-text"></p>
+    </section>
+
+    <section class="render" id="render" hidden>
+      <div>
+        <h2>Una sobre otra</h2>
+        <p>Las dos isoformas superpuestas y renderizadas con VMD. Cuanto más coinciden, más se parecen sus formas.</p>
+      </div>
+      <img id="render-img" alt="">
     </section>
 
     <section class="chat" aria-labelledby="chat-title">
@@ -61,12 +110,20 @@
       </form>
     </section>
 
-    <section class="render" id="render" hidden>
-      <h2>Render en VMD</h2>
-      <img id="render-img" alt="">
-      <p class="note">Mismos colores que el visor: gris, la parte común de la primera isoforma; rojo, lo que solo ella tiene; azul, la segunda isoforma superpuesta.</p>
-    </section>
+    <footer class="note">Información educativa. Datos: GENCODE 50 y AlphaFold DB (estructuras predichas, no experimentales).</footer>
   </main>
+
+  <div class="tour" id="tour" role="dialog" aria-label="Recorrido guiado" hidden>
+    <p id="tour-text" aria-live="polite"></p>
+    <div><button type="button" class="ghost" id="tour-end">Salir</button><button type="button" id="tour-next">Siguiente</button></div>
+  </div>
+
+  <script src="theme.js"></script>
+  <script src="splice.js"></script>
+  <script src="vmdsel.js"></script>
+  <script src="cell.js"></script>
+  <script src="chat.js"></script>
+  <script src="viewer.js"></script>
   <script src="gene.js"></script>
 </body>
 </html>

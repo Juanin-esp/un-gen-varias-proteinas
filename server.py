@@ -14,6 +14,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from pipeline import chat
+from pipeline.vmd import desktop
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -22,7 +23,7 @@ WEB = ROOT / "web"
 def load_env(path: Path) -> None:
     if not path.exists():
         return
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             k, v = line.split("=", 1)
@@ -36,7 +37,7 @@ def config() -> dict:
 
 
 def catalog_genes() -> set:
-    return {g["gene"] for g in json.loads((WEB / "data" / "catalog.json").read_text())}
+    return {g["gene"] for g in json.loads((WEB / "data" / "catalog.json").read_text(encoding="utf-8"))}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -48,18 +49,53 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def end_headers(self):
+        # Sin esto el navegador puede mezclar datos viejos con código nuevo tras actualizar el proyecto
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+    def _body(self, limit: int) -> bytes:
+        size = int(self.headers.get("Content-Length", 0))
+        if not 0 < size <= limit:  # un tamaño negativo leería sin fin
+            raise ValueError("Tamaño inválido")
+        return self.rfile.read(size)
+
+    def _local(self) -> bool:
+        """Solo esta computadora, entrando por localhost (evita que otra web o la red abran programas)."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        return self.client_address[0] == "127.0.0.1" and host in ("localhost", "127.0.0.1")
+
+    def _open_vmd(self):
+        # Exigir JSON obliga al navegador a pedir permiso antes de aceptar peticiones de otras páginas
+        if not self._local() or self.headers.get("Content-Type", "").split(";")[0] != "application/json":
+            return self._json(403, {"error": "VMD solo se abre desde esta computadora."})
+        try:
+            gene = json.loads(self._body(1000))["gene"]
+        except (ValueError, KeyError, TypeError):
+            return self._json(400, {"error": "Petición inválida."})
+        if not isinstance(gene, str) or gene not in catalog_genes():
+            return self._json(400, {"error": "Gen desconocido."})
+        data = json.loads((WEB / "data" / "genes" / f"{gene}.json").read_text(encoding="utf-8"))
+        try:
+            desktop.open_gene(data, WEB / "data")
+        except OSError as e:
+            return self._json(500, {"error": str(e)})
+        return self._json(200, {"ok": True})
+
     def do_GET(self):
         if self.path == "/api/status":
             c = config()
-            return self._json(200, {"configured": bool(c["api_key"]), "model": c["model"]})
+            return self._json(200, {"configured": bool(c["api_key"]), "model": c["model"],
+                                    "vmd": self._local() and bool(desktop.find_vmd())})
         return super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/vmd":
+            return self._open_vmd()
         if self.path != "/api/chat":
             return self._json(404, {"error": "No existe."})
         try:
-            size = int(self.headers.get("Content-Length", 0))
-            req = json.loads(self.rfile.read(min(size, 100_000)))
+            req = json.loads(self._body(100_000))
             gene, question = req.get("gene"), (req.get("question") or "").strip()
         except (ValueError, AttributeError):
             return self._json(400, {"error": "Petición inválida."})
@@ -67,7 +103,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(400, {"error": "Gen desconocido."})
         if not question:
             return self._json(400, {"error": "Escribe una pregunta."})
-        data = json.loads((WEB / "data" / "genes" / f"{gene}.json").read_text())
+        data = json.loads((WEB / "data" / "genes" / f"{gene}.json").read_text(encoding="utf-8"))
         try:
             answer = chat.ask(data, req.get("history") or [], question, **config())
         except chat.ChatError as e:
