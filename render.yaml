@@ -1,0 +1,17 @@
+# Servidor de la IA de Guti en Render. La clave se escribe en Render; nunca va en este archivo.
+services:
+  - type: web
+    name: tsachi-bio-3d
+    runtime: python
+    plan: free
+    branch: mejoras-isoview
+    buildCommand: "true"
+    startCommand: python server.py
+    healthCheckPath: /api/status
+    envVars:
+      - key: XAI_API_KEY
+        sync: false
+      - key: WEB_ORIGIN
+        value: https://darimca.github.io
+      - key: CHAT_PER_DAY
+        value: "300"
