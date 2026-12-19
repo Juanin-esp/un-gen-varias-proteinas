@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un gen, varias proteínas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/3d-force-graph.min.js"></script>
+</head>
+<body class="home">
+  <div id="graph" aria-label="Red de interacciones entre proteínas"></div>
+
+  <section class="intro">
+    <h1>Un gen,<span class="split">varias proteínas</span></h1>
+    <p>Cada punto es una proteína humana y cada línea, una interacción conocida. Los genes marcados producen isoformas distintas por splicing alternativo. Elige uno para ver en 3D en qué se diferencian.</p>
+    <ul class="genes" id="genes"></ul>
+  </section>
+  <p class="credit">Datos: GENCODE 50 · STRING · AlphaFold DB</p>
+
+  <script src="home.js"></script>
+</body>
+</html>

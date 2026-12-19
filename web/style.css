@@ -1,0 +1,76 @@
+:root {
+  --field: #070A1F;      /* campo oscuro del microscopio */
+  --field-2: #11163A;
+  --dapi: #5B7CFF;       /* isoforma B */
+  --cherry: #FF5C8A;     /* región que solo tiene la isoforma A */
+  --yfp: #FFC857;        /* datos */
+  --ink: #E8ECF8;
+  --muted: #8A93B5;
+  --display: "Avenir Next", "Avenir", "Segoe UI", system-ui, sans-serif;
+  --text: "Iowan Old Style", "Palatino", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--field); color: var(--ink); font-family: var(--display); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--yfp); outline-offset: 3px; }
+
+/* ---------- portada ---------- */
+.home { height: 100vh; overflow: hidden; }
+#graph { position: fixed; inset: 0; }
+@media (min-width: 900px) { #graph { left: 32vw; } }
+.intro {
+  position: fixed; left: clamp(1.5rem, 4vw, 4rem); bottom: clamp(1.5rem, 6vh, 4rem);
+  max-width: 34rem; pointer-events: none;
+}
+.intro h1 {
+  margin: 0; font-weight: 600; font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: .95; letter-spacing: -.02em;
+}
+.intro h1 .split { display: block; color: transparent; -webkit-text-stroke: 1px var(--ink); }
+.intro p { font-family: var(--text); font-size: 1.15rem; line-height: 1.5; color: var(--muted); margin: 1.2rem 0 1.4rem; }
+.genes { display: flex; flex-wrap: wrap; gap: .6rem; pointer-events: auto; list-style: none; padding: 0; margin: 0; }
+.genes a {
+  display: inline-block; padding: .55rem 1rem; border: 1px solid var(--cherry); border-radius: 2rem;
+  text-decoration: none; font-weight: 600; background: rgba(7, 10, 31, .7);
+}
+.genes a:hover { background: var(--cherry); color: var(--field); }
+.genes small { font-weight: 400; color: var(--muted); margin-left: .4rem; }
+.genes a:hover small { color: var(--field); }
+.credit { position: fixed; right: 1.2rem; bottom: 1rem; font-size: .75rem; color: var(--muted); }
+
+/* ---------- página de gen ---------- */
+.gene { max-width: 1280px; margin: 0 auto; padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 4rem; }
+.back { color: var(--muted); text-decoration: none; font-size: .95rem; }
+.back:hover { color: var(--ink); }
+.gene header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; align-items: end; margin: 1.5rem 0 2rem; }
+.gene h1 { font-size: clamp(3rem, 7vw, 6rem); margin: 0; line-height: .9; letter-spacing: -.03em; }
+.gene h1 + p { margin: .6rem 0 0; color: var(--muted); }
+.why { font-family: var(--text); font-size: 1.12rem; line-height: 1.6; margin: 0; max-width: 62ch; }
+.draft { color: var(--yfp); }
+
+.exons { background: var(--field-2); border-radius: 6px; padding: 1.2rem 1.4rem; margin-bottom: 1.5rem; }
+.exons h2, .panel h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .8rem; color: var(--muted); }
+.exons svg { width: 100%; height: auto; display: block; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; }
+#viewer { position: relative; height: 70vh; min-height: 420px; border-radius: 6px; overflow: hidden; background: #0A0E2A; }
+.panel { display: flex; flex-direction: column; gap: 1.4rem; }
+.iso { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; align-items: start; }
+.swatch { width: 1rem; height: 1rem; border-radius: 50%; margin-top: .25rem; }
+.iso strong { font-size: 1.25rem; }
+.iso p { grid-column: 2; margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.big { font-size: 2.6rem; font-weight: 600; color: var(--yfp); line-height: 1; }
+.metric p { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.controls button {
+  font: inherit; font-size: .9rem; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--muted); border-radius: 2rem; padding: .45rem .9rem;
+}
+.controls button[aria-pressed="true"] { background: var(--ink); color: var(--field); border-color: var(--ink); }
+.note { font-size: .8rem; color: var(--muted); line-height: 1.45; }
+
+@media (max-width: 900px) {
+  .gene header, .stage { grid-template-columns: 1fr; }
+  #viewer { height: 55vh; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isoformas en 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/3Dmol-min.js"></script>
+</head>
+<body>
+  <main class="gene">
+    <a class="back" href="index.html">← Volver a la red</a>
+    <header>
+      <div>
+        <h1 id="name"></h1>
+        <p id="locus"></p>
+      </div>
+      <p class="why" id="why"></p>
+    </header>
+
+    <section class="exons">
+      <h2>Exones que usa cada isoforma (de 5′ a 3′; los intrones están acortados)</h2>
+      <svg id="exons" role="img"></svg>
+    </section>
+
+    <section class="stage">
+      <div id="viewer" aria-label="Estructuras 3D superpuestas"></div>
+      <aside class="panel">
+        <div id="isos"></div>
+        <div class="metric">
+          <h2>Diferencia estructural</h2>
+          <div class="big" id="rmsd"></div>
+          <p id="rmsd-text"></p>
+        </div>
+        <div>
+          <h2>Mostrar</h2>
+          <div class="controls" id="controls">
+            <button data-mode="both" aria-pressed="true">Ambas</button>
+            <button data-mode="a" aria-pressed="false"></button>
+            <button data-mode="b" aria-pressed="false"></button>
+            <button data-mode="plddt" aria-pressed="false">Confianza de la predicción</button>
+            <button id="spin" aria-pressed="true">Girar</button>
+          </div>
+        </div>
+        <p class="note" id="source"></p>
+      </aside>
+    </section>
+  </main>
+  <script src="gene.js"></script>
+</body>
+</html>
