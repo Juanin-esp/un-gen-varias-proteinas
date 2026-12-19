@@ -35,10 +35,12 @@ Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
 
 - **Portada con Three.js** (`web/helix.js`): hélice de ADN cuyos tramos son los exones reales; al cambiar de isoforma, los que no usa salen de la hélice.
 - **Célula animada** (WebGL propio, `web/cell.js`): muestra el destino de la célula con cada isoforma. Es ilustrativa, no una simulación.
-- **Dos visores 3D** con la misma postura inicial, giro sincronizado y lo que cambia en el color de contraste.
-- **Modo VMD** (`web/viewer.js`, `web/vmdsel.js`): Drawing Method, Coloring Method, plano de corte y Selected Atoms con la sintaxis de VMD, por ejemplo `same residue as (within 4 of resid 126 to 188)`. La palabra `cambia` es nuestra: equivale a los residuos propios de cada isoforma. Admite un subconjunto del lenguaje; si algo no existe, lo dice.
+- **Dos visores 3D** con la misma postura inicial, giro sincronizado, zoom independiente y lo que cambia en el color de contraste.
+- **Modo VMD** (`web/vmdpanel.js`, `web/vmdsel.js`): forma, color, vistas rápidas, plano de corte y selección de átomos con la sintaxis de VMD, por ejemplo `same residue as (within 4 of resid 126 to 188)`. La palabra `cambia` es nuestra: equivale a los residuos propios de cada isoforma. Admite un subconjunto del lenguaje; si algo no existe, lo dice.
 - **Abrir en VMD de escritorio**: aparece si `server.py` corre en la misma computadora y encuentra VMD. Si está en otra carpeta, indícala con la variable `VMD_PATH`.
-- **Editor de exones**, niveles Curioso, Estudiante y Científico, y recorrido guiado.
+- **Etiquetas en cada modelo** (`web/labels.js`): señalan las partes de la proteína y las siguen al moverla; al tocar una se explica y se resalta. Salen de `parts` en `pipeline/catalog.json`, numeradas sobre la isoforma izquierda.
+- **Una sobre otra** (`web/merge.js`): un deslizador junta las dos isoformas hasta superponerlas.
+- **Íconos propios** (`web/icons.js`), niveles Curioso, Estudiante y Científico, y recorrido guiado.
 - **Modo claro y oscuro**: se elige en la cabecera y el navegador lo recuerda. Los colores de cada gen se adaptan (`web/theme.js`).
 - **Red de interacciones** (`web/network.js`): se gira, se desplaza y sus puntos se mueven; al pasar el cursor por uno de los 10 genes se ven sus dos formas. Las imágenes están en `web/data/thumbs/GEN_a.webp` y `GEN_b.webp`.
 - **Tabla de fármacos** en la portada, con filtros, estado y enlaces a fuentes oficiales (`web/data/pharma.json`).

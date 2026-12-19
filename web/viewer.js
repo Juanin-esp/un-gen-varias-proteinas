@@ -23,6 +23,7 @@ function drawStructures(d, A, B, onlyA, onlyB) {
   Promise.all(sides.map(load)).then(pdbs => {
     sides.forEach((s, i) => {
       s.v = $3Dmol.createViewer(s.box, { backgroundColor: C.bg });
+      s.pdb = pdbs[i];
       s.model = s.v.addModel(pdbs[i], "pdb");
       s.atoms = s.model.selectedAtoms({});
     });
@@ -37,7 +38,8 @@ function drawStructures(d, A, B, onlyA, onlyB) {
 const changedIn = only => only.length ? `resid ${only.map(([s, e]) => `${s} to ${e}`).join(" ")}` : "none";
 
 function startViewers(d, A, sides) {
-  const state = { mark: true, sync: true, spin: false, draw: "NewCartoon", color: "iso", sel: "all", clip: 0 };
+  const state = { mark: true, sync: true, spin: false, draw: "NewCartoon", color: "iso", sel: "all", clip: 0, part: null };
+  const items = partItems(d, sides);
 
   const colorOf = s => {
     const base = {
@@ -45,7 +47,9 @@ function startViewers(d, A, sides) {
       ss: a => a.ss === "h" ? "#8E3FB0" : a.ss === "s" ? "#E0A100" : "#9AA9B2",
       index: a => `hsl(${Math.round(240 - 240 * a.resi / s.iso.length)},70%,45%)`,
     }[state.color];
-    return a => state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
+    // Con una etiqueta abierta, solo su parte conserva el color
+    const part = state.part && items[sides.indexOf(s)].find(p => p.id === state.part), lit = part && new Set(part.res), dim = mix("#8795A0", C.bg, 0.35);
+    return a => state.part && !(lit && lit.has(a.resi)) ? dim : state.mark && state.color === "iso" && inRanges(s.only, a.resi) ? C.diff : base(a);
   };
 
   // Aplica la representación y devuelve cuántos átomos quedaron en cada lado
@@ -125,7 +129,7 @@ function startViewers(d, A, sides) {
   }
   toggle("spin", "spin", turn);
   new IntersectionObserver(es => { near = es[es.length - 1].isIntersecting; if (near && state.spin) turn(); }).observe($("compare"));
-  $("center").onclick = () => { if (state.spin) $("spin").click(); state.clip = Number($("v-clip").value = 0); center(); };
+  $("center").onclick = () => { if (state.spin) $("spin").click(); state.clip = Number($("v-clip").value = 0); $("v-clip").style.setProperty("--p", "0%"); center(); };
   // Teclado: flechas para rotar, + y - para acercar
   const KEYS = { ArrowLeft: v => v.rotate(-10, "y"), ArrowRight: v => v.rotate(10, "y"), ArrowUp: v => v.rotate(-10, "x"), ArrowDown: v => v.rotate(10, "x"), "+": v => v.zoom(1.15), "-": v => v.zoom(1 / 1.15) };
   sides.forEach((s, i) => s.box.addEventListener("keydown", e => {
@@ -141,59 +145,19 @@ function startViewers(d, A, sides) {
   apply();
   center();
   onMode.push(() => { sides.forEach(s => s.v.setBackgroundColor(C.bg)); apply(); });
+  const labels = sides.map((s, i) => createLabels(s.box, s.v, items[i], {
+    pick: id => {
+      state.part = state.part === id ? null : id;
+      labels.forEach(l => l.open(state.part));
+      apply();
+    },
+  }));
+  $("tags").onclick = () => {
+    const on = $("tags").getAttribute("aria-pressed") !== "true";
+    $("tags").setAttribute("aria-pressed", on);
+    labels.forEach(l => l.show(on));
+    if (!on && state.part) { state.part = null; labels.forEach(l => l.open(null)); apply(); }
+  };
   setupVmd(d, state, apply, clip);
-}
-
-function setupVmd(d, state, apply, clip) {
-  const form = $("vmd"), out = $("v-out"), [A, B] = d.isoforms;
-  const say = (text, bad) => { out.className = bad ? "wide bad" : "wide"; out.textContent = text; };
-  const only = d.comparison.only_in, differs = only[A.label].length + only[B.label].length > 0;
-  const presets = [
-    ["Todo", "all", "NewCartoon", "iso"],
-    ...(differs ? [["Lo que cambia", "cambia", "Licorice", "name"], ["Vecinos a 4 Å", "same residue as (within 4 of cambia)", "Licorice", "restype"]] : []),
-    ["Nitrógenos", "element N", "VDW", "name"], ["Cargados", "charged", "CPK", "restype"],
-    ["Hidrofóbicos", "hydrophobic", "Licorice", "restype"], ["Hélices", "helix", "NewCartoon", "ss"],
-    ["Predicción confiable", "beta > 70", "NewCartoon", "beta"],
-  ];
-  const run = () => {
-    const before = { ...state };
-    Object.assign(state, { draw: $("v-draw").value, color: $("v-color").value, sel: $("v-sel").value.trim() || "all" });
-    try {
-      const n = apply();
-      say(`${A.label}: ${n[0]} átomos · ${B.label}: ${n[1]} átomos` +
-        (/\bcambia\b/.test(state.sel) ? `. Aquí "cambia" equivale a ${changedIn(only[A.label])} en ${A.label} y a ${changedIn(only[B.label])} en ${B.label}.` : ""));
-    } catch (e) {
-      Object.assign(state, before);
-      say(e.message, true);
-    }
-  };
-  presets.forEach(([name, sel, draw, color]) => {
-    const b = el("button", "", name);
-    b.type = "button";
-    b.title = sel;
-    b.onclick = () => { $("v-sel").value = sel; $("v-draw").value = draw; $("v-color").value = color; run(); };
-    $("v-chips").append(b);
-  });
-  form.onsubmit = e => { e.preventDefault(); run(); };
-  $("v-draw").onchange = $("v-color").onchange = run;
-  $("v-clip").oninput = e => { state.clip = Number(e.target.value); clip(); };
-  $("vmd-toggle").onclick = () => {
-    form.hidden = !form.hidden;
-    $("vmd-toggle").setAttribute("aria-expanded", !form.hidden);
-    if (!form.hidden) run();
-  };
-
-  // Solo aparece si server.py corre en esta computadora y encontró VMD
-  const open = $("vmd-open");
-  fetch("api/status").then(r => r.ok ? r.json() : {}).then(s => { open.hidden = !s.vmd; }).catch(() => {});
-  open.onclick = async () => {
-    open.disabled = true;
-    try {
-      const r = await fetch("api/vmd", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ gene: d.gene }) });
-      const j = await r.json();
-      if (!r.ok) throw new Error(j.error);
-      say("Abriendo VMD. La ventana puede tardar unos segundos.");
-    } catch (e) { say(e.message, true); }
-    open.disabled = false;
-  };
+  setupMerge(d, sides, items);
 }

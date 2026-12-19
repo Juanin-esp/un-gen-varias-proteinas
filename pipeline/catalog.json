@@ -70,7 +70,49 @@
         "a": "#0B5D43",
         "b": "#43B97F",
         "diff": "#D9982B"
-      }
+      },
+      "parts": [
+        {
+          "name": "BH4",
+          "range": [
+            4,
+            24
+          ],
+          "what": "Hélice que ayuda a proteger a la célula de la muerte."
+        },
+        {
+          "name": "BH3",
+          "range": [
+            86,
+            100
+          ],
+          "what": "Tramo de contacto con otras proteínas de la familia BCL2."
+        },
+        {
+          "name": "BH1",
+          "range": [
+            129,
+            148
+          ],
+          "what": "Forma parte del surco que atrapa a las proteínas que matan a la célula."
+        },
+        {
+          "name": "BH2",
+          "range": [
+            180,
+            195
+          ],
+          "what": "Cierra el surco protector junto con BH1."
+        },
+        {
+          "name": "Ancla de membrana",
+          "range": [
+            210,
+            226
+          ],
+          "what": "La sujeta a la membrana de la mitocondria."
+        }
+      ]
     },
     {
       "gene": "TP53",
@@ -142,7 +184,41 @@
         "a": "#1F3FA8",
         "b": "#5B9BF0",
         "diff": "#F0A020"
-      }
+      },
+      "parts": [
+        {
+          "name": "Activación",
+          "range": [
+            1,
+            44
+          ],
+          "what": "Enciende los genes que frenan a la célula dañada."
+        },
+        {
+          "name": "Unión al ADN",
+          "range": [
+            102,
+            292
+          ],
+          "what": "Se agarra al ADN. Aquí caen muchas mutaciones del cáncer."
+        },
+        {
+          "name": "Unión en cuartetos",
+          "range": [
+            325,
+            356
+          ],
+          "what": "Junta cuatro copias de p53 para que funcione."
+        },
+        {
+          "name": "Zona reguladora",
+          "range": [
+            368,
+            387
+          ],
+          "what": "Ajusta cuándo se une al ADN."
+        }
+      ]
     },
     {
       "gene": "VEGFA",
@@ -214,7 +290,33 @@
         "a": "#A3123A",
         "b": "#F07A8C",
         "diff": "#1F8FA8"
-      }
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            26
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Unión al receptor",
+          "range": [
+            34,
+            135
+          ],
+          "what": "Se acopla al receptor VEGFR de los vasos sanguíneos."
+        },
+        {
+          "name": "Unión a heparina",
+          "range": [
+            137,
+            185
+          ],
+          "what": "La retiene cerca de la superficie de las células."
+        }
+      ]
     },
     {
       "gene": "MAPT",
@@ -286,7 +388,49 @@
         "a": "#5A2CA0",
         "b": "#A987E8",
         "diff": "#E8A21C"
-      }
+      },
+      "parts": [
+        {
+          "name": "Insertos del inicio",
+          "range": [
+            45,
+            102
+          ],
+          "what": "Dos tramos que separan a tau de sus vecinas."
+        },
+        {
+          "name": "Repetición 1",
+          "range": [
+            244,
+            274
+          ],
+          "what": "Se une a los microtúbulos, los rieles de la neurona."
+        },
+        {
+          "name": "Repetición 2",
+          "range": [
+            275,
+            305
+          ],
+          "what": "La repetición extra: con ella hay cuatro, sin ella hay tres."
+        },
+        {
+          "name": "Repetición 3",
+          "range": [
+            306,
+            336
+          ],
+          "what": "Se une a los microtúbulos."
+        },
+        {
+          "name": "Repetición 4",
+          "range": [
+            337,
+            368
+          ],
+          "what": "Se une a los microtúbulos."
+        }
+      ]
     },
     {
       "gene": "PKM",
@@ -357,7 +501,34 @@
         "a": "#B0430A",
         "b": "#F59A45",
         "diff": "#2563A8"
-      }
+      },
+      "parts": [
+        {
+          "name": "Dominio B",
+          "range": [
+            117,
+            218
+          ],
+          "what": "Tapa móvil que se cierra sobre el sitio activo."
+        },
+        {
+          "name": "Sitio activo",
+          "range": [
+            270,
+            296
+          ],
+          "what": "Aquí se produce la energía (ATP)."
+        },
+        {
+          "name": "Interruptor FBP",
+          "range": [
+            432,
+            437
+          ],
+          "what": "Donde se une FBP, la molécula que activa a PKM2.",
+          "side": "a"
+        }
+      ]
     },
     {
       "gene": "FAS",
@@ -429,7 +600,41 @@
         "a": "#0A5F73",
         "b": "#3FB8C9",
         "diff": "#E0603A"
-      }
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            25
+          ],
+          "what": "Lleva a la proteína hasta la superficie y luego se corta."
+        },
+        {
+          "name": "Receptor de la señal",
+          "range": [
+            47,
+            166
+          ],
+          "what": "Fuera de la célula: recibe la orden de morir (FasL)."
+        },
+        {
+          "name": "Ancla de membrana",
+          "range": [
+            174,
+            190
+          ],
+          "what": "La sujeta a la membrana de la célula."
+        },
+        {
+          "name": "Dominio de muerte",
+          "range": [
+            230,
+            314
+          ],
+          "what": "Dentro de la célula: pone en marcha su muerte."
+        }
+      ]
     },
     {
       "gene": "CASP9",
@@ -499,7 +704,33 @@
         "a": "#4B5D0F",
         "b": "#A5BF3A",
         "diff": "#D0452F"
-      }
+      },
+      "parts": [
+        {
+          "name": "CARD",
+          "range": [
+            1,
+            92
+          ],
+          "what": "La conecta con el apoptosoma, donde se activa."
+        },
+        {
+          "name": "Sitio activo",
+          "range": [
+            237,
+            287
+          ],
+          "what": "Las cuchillas: corta a la siguiente caspasa."
+        },
+        {
+          "name": "Subunidad pequeña",
+          "range": [
+            331,
+            416
+          ],
+          "what": "Completa la tijera activa."
+        }
+      ]
     },
     {
       "gene": "BDNF",
@@ -570,7 +801,33 @@
         "a": "#3A2E8C",
         "b": "#7E8BF0",
         "diff": "#F0709A"
-      }
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            18
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Propéptido",
+          "range": [
+            19,
+            128
+          ],
+          "what": "Ayuda a plegarla y se retira al madurar."
+        },
+        {
+          "name": "BDNF maduro",
+          "range": [
+            129,
+            247
+          ],
+          "what": "La parte que actúa sobre las neuronas."
+        }
+      ]
     },
     {
       "gene": "INS",
@@ -641,7 +898,41 @@
         "a": "#0B62A8",
         "b": "#4CC0F0",
         "diff": "#F2B632"
-      }
+      },
+      "parts": [
+        {
+          "name": "Señal de salida",
+          "range": [
+            1,
+            24
+          ],
+          "what": "Dirige a la proteína fuera de la célula y luego se corta."
+        },
+        {
+          "name": "Cadena B",
+          "range": [
+            25,
+            54
+          ],
+          "what": "Una de las dos cadenas de la insulina madura."
+        },
+        {
+          "name": "Péptido C",
+          "range": [
+            57,
+            87
+          ],
+          "what": "Conector que se retira al madurar."
+        },
+        {
+          "name": "Cadena A",
+          "range": [
+            90,
+            110
+          ],
+          "what": "La otra cadena de la insulina madura."
+        }
+      ]
     },
     {
       "gene": "BRCA1",
@@ -711,7 +1002,33 @@
         "a": "#B3246E",
         "b": "#F089B5",
         "diff": "#3A7CC0"
-      }
+      },
+      "parts": [
+        {
+          "name": "RING",
+          "range": [
+            24,
+            65
+          ],
+          "what": "Se une a BARD1 para marcar proteínas."
+        },
+        {
+          "name": "Unión a PALB2",
+          "range": [
+            1397,
+            1424
+          ],
+          "what": "Llama al equipo que repara el ADN."
+        },
+        {
+          "name": "BRCT",
+          "range": [
+            1642,
+            1855
+          ],
+          "what": "Reconoce proteínas marcadas en el ADN dañado."
+        }
+      ]
     }
   ]
 }

@@ -13,7 +13,7 @@ json("data/catalog.json").then(catalog => {
     select.add(new Option(`${g.gene}: ${g.labels.join(" y ")}`, g.gene));
     const b = document.createElement("button");
     b.type = "button";
-    b.textContent = g.gene;
+    b.append(icon(g.gene), g.gene);
     b.style.setProperty("--ga", g.colors.a);
     b.style.setProperty("--gb", g.colors.b);
     b.onclick = () => choose(g.gene);

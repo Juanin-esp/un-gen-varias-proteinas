@@ -9,13 +9,14 @@
   <script>try { document.documentElement.dataset.theme = localStorage.getItem("modo") || "claro"; } catch { document.documentElement.dataset.theme = "claro"; }</script>
   <link rel="stylesheet" href="style.css">
   <script defer src="theme.js"></script>
+  <script defer src="icons.js"></script>
   <script defer src="splice.js"></script>
   <script defer src="network.js"></script>
   <script defer src="pharma.js"></script>
   <script defer src="home.js"></script>
 </head>
 <body class="home">
-  <header class="top"><p>Un gen, varias proteínas</p><div><a href="#red">Red</a><a href="#farmacos">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro">Claro</button><button type="button" data-mode="oscuro">Oscuro</button></div></div></header>
+  <header class="top"><p data-icon="helice">Un gen, varias proteínas</p><div><a href="#red" data-icon="red">Red</a><a href="#farmacos" data-icon="farmaco">Fármacos</a><div class="seg" id="mode" role="group" aria-label="Modo de apariencia"><button type="button" data-mode="claro" data-icon="sol" aria-label="Modo claro" title="Modo claro"></button><button type="button" data-mode="oscuro" data-icon="luna" aria-label="Modo oscuro" title="Modo oscuro"></button></div></div></header>
   <main>
     <section class="stage">
       <canvas id="helix" role="img" aria-label="Hélice de ADN en 3D con los exones del gen elegido"></canvas>

@@ -35,17 +35,16 @@ function render(d) {
   const [A, B] = d.isoforms, cmp = d.comparison;
   const onlyA = cmp.only_in[A.label], onlyB = cmp.only_in[B.label];
   document.title = `${d.gene}: ${A.label} y ${B.label}`;
-  $("name").textContent = d.gene;
+  $("name").append(icon(d.gene), d.gene);
   $("official").textContent = d.official_name;
   $("question").textContent = d.question;
   $("why").textContent = d.why;
   $("mechanism").textContent = `${d.function} ${d.mechanism}`;
 
-  const pick = setupCell([A, B]);
+  setupCell([A, B]);
   setupSide($("side-a"), A, B, onlyA, "IZQUIERDA · Canónica", "a");
   setupSide($("side-b"), B, A, onlyB, "DERECHA · Alternativa", "b");
   setupLevel();
-  setupEditor(d, A, B, pick);
   drawTable(d, A, B, onlyA, onlyB);
   drawExons(d, A, B);
   drawStructures(d, A, B, onlyA, onlyB);
@@ -80,7 +79,6 @@ function setupCell(isos) {
   const choose = i => { now = i; pick(i); };
   choose(0);
   onMode.push(() => pick(now));
-  return choose;
 }
 
 /* ---------- paneles izquierda y derecha ---------- */
@@ -98,14 +96,14 @@ function setupSide(root, iso, other, only, side, key) {
 
   const p = iso.pharma;
   const tabs = [
-    ["Ventajas", box => box.append(el("p", "", iso.pros))],
-    ["Desventajas", box => box.append(el("p", "", iso.cons))],
-    ["Posibles enfermedades", box => {
+    ["Ventajas", "ventajas", box => box.append(el("p", "", iso.pros))],
+    ["Desventajas", "desventajas", box => box.append(el("p", "", iso.cons))],
+    ["Posibles enfermedades", "enfermedades", box => {
       const ul = el("ul");
       iso.diseases.forEach(t => ul.append(el("li", "", t)));
       box.append(ul);
     }],
-    ["Farmacología", box => {
+    ["Farmacología", "farmaco", box => {
       box.append(el("p", "", p.role), el("p", "warn", MED_WARNING));
       pharma.then(rows => {
         const r = rows.find(x => x.gene === gene && x.side.includes(key));
@@ -127,8 +125,9 @@ function setupSide(root, iso, other, only, side, key) {
   const bar = el("div", "facts"), box = el("div", "factbox");
   box.hidden = true;
   box.id = `facts-${key}`;
-  tabs.forEach(([name, fill]) => {
-    const b = el("button", "", name);
+  tabs.forEach(([name, ico, fill]) => {
+    const b = el("button");
+    b.append(icon(ico), name);
     b.type = "button";
     b.setAttribute("aria-expanded", "false");
     b.setAttribute("aria-controls", box.id);
@@ -156,51 +155,6 @@ function setupLevel() {
   let saved = null;
   try { saved = localStorage.getItem("nivel"); } catch { /* sin almacenamiento */ }
   set(btns.some(b => b.dataset.level === saved) ? saved : "estudiante");
-}
-
-/* ---------- editor de exones ---------- */
-function setupEditor(d, A, B, pick) {
-  const { segs, utr } = spliceSegments(d);
-  $("edit-goal").textContent = `Empiezas con ${A.label}. Pega o recorta los trozos marcados hasta fabricar ${B.label}.` +
-    (utr ? " Aquí los trozos que cambian no se traducen a proteína." : "");
-  const on = segs.map(x => x.a);
-  const btns = segs.map((x, i) => {
-    const b = el("button", "seg-x");
-    b.type = "button";
-    b.style.flexGrow = Math.sqrt(x.bp);
-    if (x.a && x.b) {
-      b.disabled = true;
-      b.setAttribute("aria-label", `Trozo ${i + 1}, común a las dos formas`);
-    } else {
-      b.classList.add("var");
-      b.onclick = () => { on[i] = !on[i]; update(); };
-    }
-    $("strip").append(b);
-    return b;
-  });
-  function update(first) {
-    btns.forEach((b, i) => {
-      if (b.disabled) return;
-      b.setAttribute("aria-pressed", on[i]);
-      b.textContent = on[i] ? "Recortar" : "Pegar";
-      b.setAttribute("aria-label", `${on[i] ? "Recortar" : "Pegar"} trozo ${i + 1}, de ${segs[i].bp} letras`);
-    });
-    const is = k => segs.every((x, i) => on[i] === x[k]), out = $("edit-out");
-    out.className = "result";
-    if (is("a")) {
-      out.textContent = `Mensaje actual: ${A.label}. ${A.simple}`;
-      out.classList.add("a");
-      if (!first) pick(0);
-    } else if (is("b")) {
-      out.textContent = `¡Lo lograste! Ahora la célula fabrica ${B.label}. ${B.simple}`;
-      out.classList.add("b");
-      pick(1);
-    } else {
-      const left = segs.filter((x, i) => on[i] !== x.b).length;
-      out.textContent = `Esta combinación no es ninguna de las dos formas. ${left === 1 ? "Te falta 1 cambio" : `Te faltan ${left} cambios`} para llegar a ${B.label}.`;
-    }
-  }
-  update(true);
 }
 
 /* ---------- tabla y exones ---------- */
@@ -285,7 +239,7 @@ function setupTour() {
     ["hero", "Empieza aquí: cambia la proteína que fabrica la célula y mira qué le ocurre."],
     ["compare", "Las dos formas, en la misma posición. Lo que cambia entre ellas lleva otro color."],
     ["side-a", "Debajo de cada forma puedes abrir sus ventajas, desventajas, enfermedades y farmacología."],
-    ["edit", "Ahora edita tú: recorta o pega los trozos marcados para pasar de una proteína a la otra."],
+    ["merge", "Desliza para juntar las dos formas y ver dónde coinciden."],
     ["tech", "Y aquí está el respaldo: transcritos, longitudes y estructuras."],
   ];
   const card = $("tour");

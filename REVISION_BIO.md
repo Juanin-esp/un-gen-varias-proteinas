@@ -89,3 +89,9 @@ Los datos de esta primera parte se comprobaron con GENCODE 50 y UniProt. Los tex
 - [ ] Confirmar en la fuente el estado de eprenetapopt e idasanutlin (TP53): la tabla dice que llegaron a fase 3 sin aprobación.
 - [ ] Confirmar las indicaciones y el estado de los demás fármacos antes de presentarlos como definitivos.
 - Corregido respecto al documento de partida: idasanutlin es DB12325 (no DB11842) y rimiducid es DB04974 (no DB12670).
+
+## Etiquetas de los modelos 3D (campo parts de pipeline/catalog.json)
+
+- Los rangos salen de las anotaciones de UniProt. En MAPT se restaron 317 posiciones para pasar de la secuencia canónica (758 aa) a tau 2N4R (441 aa).
+- [ ] Confirmar los rangos que no están en UniProt: unión al receptor (34–135) y a heparina (137–185) en VEGFA, insertos del inicio (45–102) en MAPT, y dominio B (117–218) y sitio activo (270–296) en PKM.
+- [ ] Revisar las frases cortas que explican cada parte.
