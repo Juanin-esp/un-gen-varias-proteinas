@@ -16,21 +16,9 @@
       "port": 8765
     },
     {
-      "name": "mock-grok",
+      "name": "demo",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "/private/tmp/claude-501/s/701877334342/scratchpad/mock_grok.py"
-      ],
-      "port": 8799
-    },
-    {
-      "name": "demo-mock",
-      "runtimeExecutable": "/usr/bin/env",
-      "runtimeArgs": [
-        "XAI_API_KEY=clave-falsa",
-        "GROK_BASE_URL=http://127.0.0.1:8799/v1",
-        "GROK_MODEL=simulado",
-        "python3",
         "server.py",
         "--port",
         "8766"
