@@ -49,6 +49,18 @@
       </aside>
     </section>
 
+    <section class="chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Pregúntale a la proteína</h2>
+      <p class="note" id="chat-status">Conectando con el bot…</p>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="chat-form">
+        <label class="sr" for="chat-q">Tu pregunta</label>
+        <input id="chat-q" name="q" autocomplete="off" maxlength="1000" placeholder="Escribe una pregunta sobre estas isoformas" disabled>
+        <button type="submit" id="chat-send" disabled>Preguntar</button>
+      </form>
+    </section>
+
     <section class="render" id="render" hidden>
       <h2>Render en VMD</h2>
       <img id="render-img" alt="">

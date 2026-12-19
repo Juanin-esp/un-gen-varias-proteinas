@@ -2,13 +2,22 @@
 
 Explorador de isoformas de proteínas humanas en 3D. Datos: GENCODE 50, AlphaFold DB, STRING. Renders: VMD.
 
-## Ver la demo (no necesita internet)
+## Ver la demo
 
 ```bash
-python3 -m http.server 8765 --directory web
+python3 server.py
 ```
 
-Luego abrir http://localhost:8765
+Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
+
+### Chat "Pregúntale a la proteína" (Grok)
+
+Cada página de gen tiene un bot que responde preguntas usando los datos de ese gen (isoformas, regiones, RMSD, textos). Usa la API de Grok (xAI) a través de `server.py`, así la clave nunca llega al navegador ni a GitHub.
+
+1. Copiar `.env.example` como `.env` y pegar la clave en `XAI_API_KEY=`.
+2. Reiniciar `python3 server.py`. Sin clave o sin internet, el chat lo indica y el resto de la web sigue funcionando.
+
+`python3 server.py --lan` deja entrar a otras computadoras de la red (usan tus créditos).
 
 ## Agregar un gen
 

@@ -69,6 +69,29 @@ a { color: inherit; }
 .controls button[aria-pressed="true"] { background: var(--ink); color: var(--field); border-color: var(--ink); }
 .note { font-size: .8rem; color: var(--muted); line-height: 1.45; }
 
+.chat { margin-top: 2.5rem; max-width: 52rem; }
+.chat h2 { font-size: 1.6rem; margin: 0 0 .3rem; }
+.chat-log { display: flex; flex-direction: column; gap: .8rem; margin: 1rem 0; }
+.msg { padding: .8rem 1rem; border-radius: 6px; line-height: 1.55; max-width: 44rem; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--field-2); font-family: var(--display); }
+.msg.bot { align-self: flex-start; background: #0E1440; border-left: 3px solid var(--dapi); font-family: var(--text); font-size: 1.05rem; }
+.msg.error { border-left-color: var(--cherry); color: var(--muted); font-family: var(--display); font-size: .95rem; }
+.msg.wait { color: var(--muted); font-family: var(--display); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+.chips button, #chat-form button {
+  font: inherit; font-size: .9rem; color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--dapi); border-radius: 2rem; padding: .5rem .9rem; min-height: 44px;
+}
+.chips button:hover:not(:disabled) { background: var(--dapi); color: var(--field); }
+#chat-form { display: flex; gap: .6rem; }
+#chat-form input {
+  flex: 1; font: inherit; font-size: 16px; color: var(--ink); background: var(--field-2);
+  border: 1px solid var(--muted); border-radius: 6px; padding: .7rem .9rem; min-height: 44px;
+}
+#chat-form button { background: var(--ink); color: var(--field); border-color: var(--ink); font-weight: 600; }
+button:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 .render { margin-top: 2.5rem; }
 .render h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .8rem; color: var(--muted); }
 .render img { width: 100%; max-width: 960px; display: block; border-radius: 6px; }
