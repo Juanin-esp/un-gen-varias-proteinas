@@ -3,23 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Un gen, varias proteínas</title>
-  <meta name="claude:search" content="Explorador de isoformas de proteínas humanas. La portada es una red 3D giratoria de proteínas que interactúan, en fondo azul noche; al elegir un gen se abre la comparación de sus isoformas. Parecido a un grafo de interacciones de STRING o a un mapa de red.">
+  <title>Un gen, varias proteínas · IsoView 3D</title>
+  <meta name="description" content="Explora una red de proteínas y compara en 3D dos isoformas de cada gen.">
+  <link rel="icon" href="marca.svg">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/3d-force-graph.min.js"></script>
-  <!-- Sin la copia local (p. ej. en el enlace de Claude), se carga la misma versión desde el CDN -->
   <script>window.ForceGraph3D || document.write('<script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.81.0/dist/3d-force-graph.min.js"><\/script>')</script>
 </head>
 <body class="home">
-  <div id="graph" aria-label="Red de interacciones entre proteínas"></div>
-
-  <section class="intro">
-    <h1>Un gen,<span class="split">varias proteínas</span></h1>
-    <p>Cada punto es una proteína humana y cada línea, una interacción conocida. Los genes marcados producen isoformas distintas por splicing alternativo. Elige uno para ver en 3D en qué se diferencian.</p>
-    <ul class="genes" id="genes"></ul>
-  </section>
-  <p class="credit">Datos: GENCODE 50 · STRING · AlphaFold DB</p>
-
+  <header class="top">
+    <a class="brand" href="index.html"><img src="marca.svg" alt="">IsoView <span>3D</span></a>
+    <span class="back">Red de proteínas</span>
+    <span class="credit">GENCODE 50 · STRING · AlphaFold DB · PDB</span>
+  </header>
+  <main class="landing">
+    <section class="intro">
+      <div class="eyebrow">Splicing alternativo</div>
+      <h1>Un gen,<br>varias <span>proteínas</span></h1>
+      <p>Una célula puede combinar los exones de un gen de distintas maneras. Elige un gen y compara las dos proteínas resultantes en 3D.</p>
+      <ul class="genes" id="genes"></ul>
+    </section>
+    <section class="network" aria-label="Red de interacciones entre proteínas">
+      <div id="graph"></div>
+      <div id="labels" aria-hidden="true"></div>
+      <div class="graph-control">
+        <p id="network-note" class="note">Cada punto representa una proteína y cada línea, una interacción.</p>
+        <button id="orbit" aria-pressed="false" hidden>Girar</button>
+      </div>
+    </section>
+  </main>
   <script src="home.js"></script>
 </body>
 </html>

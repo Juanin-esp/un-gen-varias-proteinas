@@ -3,53 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isoformas en 3D</title>
-  <meta name="claude:search" content="Página de un gen con dos isoformas de proteína: diagrama de exones, las dos estructuras de AlphaFold superpuestas en un visor 3D que gira, el RMSD entre ellas y un render hecho en VMD. Parecido a un visor molecular como Mol* o PyMOL.">
+  <title>IsoView 3D · Comparador de isoformas</title>
+  <link rel="icon" href="marca.svg">
   <link rel="stylesheet" href="style.css">
   <script src="vendor/3Dmol-min.js"></script>
-  <!-- Sin la copia local (p. ej. en el enlace de Claude), se carga la misma versión desde el CDN -->
   <script>window.$3Dmol || document.write('<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.5/build/3Dmol-min.js"><\/script>')</script>
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="marca.svg" alt="">IsoView <span>3D</span></a>
+    <a href="index.html" class="back">← Red de proteínas</a>
+    <nav id="genes" aria-label="Cambiar de gen"></nav>
+  </header>
   <main class="gene">
-    <a class="back" href="index.html">← Volver a la red</a>
-    <header>
-      <div>
-        <h1 id="name"></h1>
-        <p id="locus"></p>
+    <header class="title">
+      <div><div class="eyebrow" id="mechanism"></div><h1 id="name"></h1></div>
+      <p id="locus"></p>
+      <div class="links">
+        <a href="#exones">Exones</a><a href="#farmacos" id="drug-link" hidden>Fármacos</a>
+        <a href="#chat">Preguntar</a><a href="#render" id="vmd-link" hidden>VMD</a>
       </div>
-      <p class="why" id="why"></p>
     </header>
-
-    <section class="exons">
-      <h2>Exones que usa cada isoforma (de 5′ a 3′; los intrones están acortados)</h2>
-      <svg id="exons" role="img"></svg>
-    </section>
-
-    <section class="stage">
-      <div id="viewer" aria-label="Estructuras 3D superpuestas"></div>
-      <aside class="panel">
-        <div id="isos"></div>
-        <div class="metric">
-          <h2>Diferencia estructural</h2>
-          <div class="big" id="rmsd"></div>
-          <p id="rmsd-text"></p>
+    <section aria-label="Comparador de isoformas">
+      <div class="toolbar">
+        <div class="segments" id="modes">
+          <button data-mode="split" aria-pressed="true">Paralelo</button>
+          <button data-mode="both" aria-pressed="false">Superponer</button>
+          <button data-mode="a" aria-pressed="false"></button>
+          <button data-mode="b" aria-pressed="false"></button>
         </div>
+        <div class="tools">
+          <select id="style" aria-label="Representación molecular">
+            <option value="cartoon">Cintas</option><option value="stick">Átomos</option><option value="surface">Superficie</option>
+          </select>
+          <select id="color" aria-label="Color de los residuos">
+            <option value="iso">Por isoforma</option><option value="aa">Aminoácidos</option>
+            <option value="ss">Estructura secundaria</option><option value="plddt">Confianza (pLDDT)</option>
+          </select>
+          <button id="spin" aria-pressed="false">↻ Girar</button>
+          <button id="reset">Centrar</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="frame">
+          <div id="viewer" class="canvas"></div>
+          <div class="caption" id="caption-a"></div>
+        </div>
+        <div class="frame alternative" id="right">
+          <div id="viewer-b" class="canvas"></div>
+          <div class="caption" id="caption-b"></div>
+        </div>
+        <div class="metric"><span>RMSD</span><strong id="rmsd"></strong></div>
+      </div>
+      <div class="bar">
+        <span id="sync">Vistas sincronizadas</span>
+        <button id="highlight" aria-pressed="true">Resaltar diferencias</button>
+        <button id="focus">Acercar región</button>
+        <button id="clear-exon" hidden>Quitar selección</button>
+        <div class="legend" id="legend"></div>
+      </div>
+      <p class="note" id="feedback" role="status"></p>
+      <div id="isos"></div>
+      <div class="summary">
+        <div><h2>¿Qué cambia?</h2><p id="why"></p></div>
+        <div><h2>Diferencia estructural</h2><p id="rmsd-text"></p><p class="note" id="source"></p></div>
+      </div>
+    </section>
+    <section class="card" id="exones">
+      <div class="eyebrow">GENCODE 50 · 5′ → 3′</div>
+      <h2>Exones de cada isoforma</h2>
+      <div class="scroll"><svg id="exons" role="group"></svg></div>
+      <p class="note"><strong>Elige un bloque relleno para verlo en 3D.</strong> El contorno marca cada exón y el relleno indica la parte codificante. El color intenso identifica tramos codificantes exclusivos de cada transcrito. Los intrones están acortados. Si un codón cruza la unión de dos exones, su aminoácido se incluye en ambos bloques.</p>
+    </section>
+    <section class="card" id="farmacos" hidden>
+      <div class="eyebrow">Estructuras experimentales · PDB</div>
+      <h2>Fármacos y sitio de unión</h2>
+      <div class="segments" id="complexes"></div>
+      <div class="drug-grid">
         <div>
-          <h2>Mostrar</h2>
-          <div class="controls" id="controls">
-            <button data-mode="both" aria-pressed="true">Ambas</button>
-            <button data-mode="a" aria-pressed="false"></button>
-            <button data-mode="b" aria-pressed="false"></button>
-            <button data-mode="plddt" aria-pressed="false">Confianza de la predicción</button>
-            <button id="spin" aria-pressed="true">Girar</button>
+          <div class="canvas" id="drug-view" aria-label="Complejo experimental en tres dimensiones"></div>
+          <div class="tools">
+            <button id="binding" aria-pressed="true">Sitio de unión</button>
+            <button id="whole" aria-pressed="false">Vista general</button>
+            <button id="contacts" aria-pressed="true">Contactos</button>
           </div>
         </div>
-        <p class="note" id="source"></p>
-      </aside>
+        <div>
+          <h3 id="drug-name"></h3>
+          <p id="drug-info"></p>
+          <div class="legend" id="drug-key"></div>
+          <p id="drug-result" aria-live="polite"></p>
+          <div id="residues"></div>
+          <p class="note" id="drug-note"></p>
+          <a id="pdb" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
     </section>
-
-    <section class="chat" aria-labelledby="chat-title">
+    <section class="chat card" id="chat" aria-labelledby="chat-title">
       <h2 id="chat-title">Pregúntale a la proteína</h2>
       <p class="note" id="chat-status">Conectando con el bot…</p>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -61,12 +111,13 @@
       </form>
     </section>
 
-    <section class="render" id="render" hidden>
+    <section class="render card" id="render" hidden>
       <h2>Render en VMD</h2>
       <img id="render-img" alt="">
-      <p class="note">Mismos colores que el visor: gris, la parte común de la primera isoforma; rojo, lo que solo ella tiene; azul, la segunda isoforma superpuesta.</p>
+      <p class="note">Predicciones de AlphaFold representadas con VMD. Gris y rojo para la primera isoforma, azul para la segunda y ámbar para su región exclusiva cuando la hay.</p>
     </section>
   </main>
+  <script src="farmacos.js"></script>
   <script src="gene.js"></script>
 </body>
 </html>
