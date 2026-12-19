@@ -37,6 +37,11 @@ function render(d) {
   const src = [A, B].map(i => i.structure ? `${i.label}: ${i.structure.source} (${i.structure.uniprot}), confianza media ${i.structure.mean_plddt}/100` : `${i.label}: sin estructura disponible`);
   document.getElementById("source").textContent = `Estructuras predichas, no experimentales. ${src.join(". ")}.`;
 
+  const img = document.getElementById("render-img");
+  img.onload = () => { document.getElementById("render").hidden = false; };
+  img.alt = `${A.label} y ${B.label} superpuestas, girando, renderizadas con VMD`;
+  img.src = `data/media/${d.gene}.webp`;
+
   drawExons(d, A, B);
   drawStructures(A, B, onlyA, onlyB);
 }

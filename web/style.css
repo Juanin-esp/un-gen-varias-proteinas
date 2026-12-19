@@ -69,6 +69,10 @@ a { color: inherit; }
 .controls button[aria-pressed="true"] { background: var(--ink); color: var(--field); border-color: var(--ink); }
 .note { font-size: .8rem; color: var(--muted); line-height: 1.45; }
 
+.render { margin-top: 2.5rem; }
+.render h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .8rem; color: var(--muted); }
+.render img { width: 100%; max-width: 960px; display: block; border-radius: 6px; }
+
 @media (max-width: 900px) {
   .gene header, .stage { grid-template-columns: 1fr; }
   #viewer { height: 55vh; }
