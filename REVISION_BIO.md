@@ -83,3 +83,9 @@ Los datos de esta primera parte se comprobaron con GENCODE 50 y UniProt. Los tex
 - [ ] Farmacología de BRCA1 completa: Olaparib / Talazoparib (Inhibidores de PARP). Dosis: Olaparib (referencia clínica en adultos): 300 mg (dos tabletas de 150 mg) dos veces al día por vía oral, bajo prescripción oncológica.
 - [ ] **BRCA1-Δ11q** (ENST00000491747, P38398-3): función, ventajas, desventajas y enfermedades.
 - [ ] Farmacología de BRCA1-Δ11q: sin fármaco directo
+
+## Tabla de fármacos (web/data/pharma.json)
+
+- [ ] Confirmar en la fuente el estado de eprenetapopt e idasanutlin (TP53): la tabla dice que llegaron a fase 3 sin aprobación.
+- [ ] Confirmar las indicaciones y el estado de los demás fármacos antes de presentarlos como definitivos.
+- Corregido respecto al documento de partida: idasanutlin es DB12325 (no DB11842) y rimiducid es DB04974 (no DB12670).

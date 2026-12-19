@@ -14,7 +14,7 @@ const STYLE = {
 const MAX_SURF = 8000; // átomos por lado; más, la superficie congela el navegador
 
 function drawStructures(d, A, B, onlyA, onlyB) {
-  const sides = [{ iso: A, only: onlyA, col: C.a, box: $("view-a") }, { iso: B, only: onlyB, col: C.b, box: $("view-b") }];
+  const sides = [{ iso: A, only: onlyA, key: "a", box: $("view-a") }, { iso: B, only: onlyB, key: "b", box: $("view-b") }];
   if (!A.structure || !B.structure || !window.$3Dmol) {
     sides.forEach(s => { s.box.textContent = window.$3Dmol ? "Falta la estructura de una de las isoformas." : "No se pudo cargar el visor 3D."; });
     return;
@@ -41,7 +41,7 @@ function startViewers(d, A, sides) {
 
   const colorOf = s => {
     const base = {
-      iso: () => s.col, name: a => ELEM[a.elem] || "#C49BFF", restype: a => RESTYPE(a.resn), beta: a => PLDDT(a.b),
+      iso: () => C[s.key], name: a => ELEM[a.elem] || "#C49BFF", restype: a => RESTYPE(a.resn), beta: a => PLDDT(a.b),
       ss: a => a.ss === "h" ? "#8E3FB0" : a.ss === "s" ? "#E0A100" : "#9AA9B2",
       index: a => `hsl(${Math.round(240 - 240 * a.resi / s.iso.length)},70%,45%)`,
     }[state.color];
@@ -90,12 +90,12 @@ function startViewers(d, A, sides) {
     busy = false;
     clip();
   }
-  // Copia rotación, zoom y desplazamiento de un visor al otro, respetando el centro de cada proteína
+  // Copia rotación y desplazamiento de un visor al otro. El zoom de cada lado es independiente
   function follow(from) {
     const to = sides[1 - from], src = sides[from];
     if (!src.home || !to.home) return;
     const v = src.v.getView();
-    to.v.setView([0, 1, 2, 3].map(k => to.home[k] + v[k] - src.home[k]).concat(v.slice(4)));
+    to.v.setView([0, 1, 2].map(k => to.home[k] + v[k] - src.home[k]).concat(to.v.getView()[3], v.slice(4)));
   }
   sides.forEach((s, i) => s.v.setViewChangeCallback(() => {
     if (busy || !state.sync) return;
@@ -140,6 +140,7 @@ function startViewers(d, A, sides) {
 
   apply();
   center();
+  onMode.push(() => { sides.forEach(s => s.v.setBackgroundColor(C.bg)); apply(); });
   setupVmd(d, state, apply, clip);
 }
 

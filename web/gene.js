@@ -1,10 +1,12 @@
-let C; // colores del gen, ver theme.js
+const C = {}; // colores del gen según el modo, ver theme.js
+setupMode();
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gene = location.hash.slice(1) || new URLSearchParams(location.search).get("g") || "BCL2L1";
 addEventListener("hashchange", () => location.reload());
 
+const pharma = fetch("data/pharma.json").then(r => r.json()).catch(e => { console.error(e); return []; });
 const MED_WARNING = "Información educativa de referencia. Todo tratamiento, dosis u horario debe ser indicado por un profesional de la salud.";
 const fmt = rs => rs.map(([s, e]) => s === e ? `${s}` : `${s}–${e}`).join(", ");
 const count = rs => rs.reduce((n, [s, e]) => n + e - s + 1, 0);
@@ -14,7 +16,8 @@ fetch("data/catalog.json").then(r => r.json()).then(cat => {
     $("gene-select").add(new Option(`${g.gene}: ${g.labels.join(" y ")}`, g.gene, false, g.gene === gene));
     const a = el("a", "", g.gene);
     a.href = `#${g.gene}`;
-    a.style.setProperty("--g", g.colors.a);
+    a.style.setProperty("--ga", g.colors.a);
+    a.style.setProperty("--gb", g.colors.b);
     if (g.gene === gene) a.setAttribute("aria-current", "page");
     $("quick").append(a);
   });
@@ -27,7 +30,8 @@ fetch(`data/genes/${encodeURIComponent(gene)}.json`)
   .catch(err => { console.error(err); $("error").textContent = err.message; $("error").hidden = false; });
 
 function render(d) {
-  C = applyTheme(d.colors);
+  Object.assign(C, applyTheme(d.colors));
+  onMode.push(() => Object.assign(C, applyTheme(d.colors)));
   const [A, B] = d.isoforms, cmp = d.comparison;
   const onlyA = cmp.only_in[A.label], onlyB = cmp.only_in[B.label];
   document.title = `${d.gene}: ${A.label} y ${B.label}`;
@@ -61,7 +65,7 @@ function setupCell(isos) {
   const btns = isos.map((iso, i) => {
     const b = el("button", i ? "b" : "a", iso.label);
     b.type = "button";
-    b.onclick = () => pick(i);
+    b.onclick = () => choose(i);
     $("switch").append(b);
     return b;
   });
@@ -72,8 +76,11 @@ function setupCell(isos) {
     $("cell").setAttribute("aria-label", `Célula animada con ${isos[i].label}: ${isos[i].fate.text}`);
     if (cell) cell.set(isos[i].fate, i ? C.b : C.a);
   }
-  pick(0);
-  return pick;
+  let now = 0;
+  const choose = i => { now = i; pick(i); };
+  choose(0);
+  onMode.push(() => pick(now));
+  return choose;
 }
 
 /* ---------- paneles izquierda y derecha ---------- */
@@ -88,7 +95,6 @@ function setupSide(root, iso, other, only, side, key) {
   root.append(view, el("p", "simple", iso.simple), el("p", "desc", iso.description),
     el("p", "sci", `${iso.transcript} · UniProt ${iso.uniprot} · ${s ? `${s.source}, pLDDT medio ${s.mean_plddt}/100` : "sin estructura"}. ` +
       (only.length ? `Exclusivo frente a ${other.label}: residuos ${fmt(only)}.` : `Sin residuos exclusivos frente a ${other.label}.`)));
-  if ("speechSynthesis" in window) root.append(listenButton(iso));
 
   const p = iso.pharma;
   const tabs = [
@@ -101,6 +107,12 @@ function setupSide(root, iso, other, only, side, key) {
     }],
     ["Farmacología", box => {
       box.append(el("p", "", p.role), el("p", "warn", MED_WARNING));
+      pharma.then(rows => {
+        const r = rows.find(x => x.gene === gene && x.side.includes(key));
+        if (r && box.contains(anchor)) anchor.replaceWith(el("p", "state " + r.state, r.status), pharmaLinks(r));
+      });
+      const anchor = el("span");
+      box.append(anchor);
       if (!p.drug && !p.dose) { box.append(el("p", "note", "No hay un fármaco aprobado que actúe directamente sobre esta forma.")); return; }
       const b = el("button", "ghost", "Consultar fármaco y pauta"), dl = el("dl");
       b.type = "button";
@@ -131,26 +143,6 @@ function setupSide(root, iso, other, only, side, key) {
     bar.append(b);
   });
   root.append(bar, box);
-}
-
-function listenButton(iso) {
-  const b = el("button", "ghost listen", "Escuchar");
-  b.type = "button";
-  b.onclick = () => {
-    const was = b.dataset.on;
-    speechSynthesis.cancel();
-    if (was) return;
-    const curious = document.body.dataset.level === "curioso";
-    const u = new SpeechSynthesisUtterance(`${iso.label}. ${iso.simple}${curious ? "" : ` ${iso.description}`}`);
-    const voice = speechSynthesis.getVoices().find(v => v.lang.startsWith("es"));
-    u.lang = voice ? voice.lang : "es-ES";
-    if (voice) u.voice = voice;
-    u.onend = u.onerror = () => { b.textContent = "Escuchar"; delete b.dataset.on; };
-    b.textContent = "Detener";
-    b.dataset.on = "1";
-    speechSynthesis.speak(u);
-  };
-  return b;
 }
 
 function setupLevel() {
@@ -232,6 +224,7 @@ function drawTable(d, A, B, onlyA, onlyB) {
   both("Estructura 3D", i => i.structure ? `${i.structure.source} (${i.structure.uniprot})` : "Sin estructura");
   both("Confianza media (pLDDT)", i => i.structure ? `${i.structure.mean_plddt}/100` : "Sin datos");
   const rm = cmp.rmsd_confident ?? cmp.rmsd;
+  if (rm != null) { $("rmsd").hidden = false; $("rmsd").append(el("span", "", "RMSD"), el("strong", "", `${rm} Å`)); }
   row("Gen", `${d.official_name} · cromosoma ${d.cytoband} · cadena ${d.strand === "-" ? "reversa" : "directa"} · ${d.source}`);
   row("Aminoácidos en común", `${cmp.common_residues} de ${Math.max(A.length, B.length)}`);
   row("RMSD", rm == null ? "Sin datos" : `${rm} Å`);
@@ -270,7 +263,7 @@ function drawExons(d, A, B) {
     const ends = [iso.exons[0], iso.exons[iso.exons.length - 1]].map(([s, e]) => span(s, e)[0]);
     let g = `<text x="0" y="${y + 5}" fill="${iso === B ? C.bText : col}" font-size="17" font-weight="600">${iso.label}</text>`;
     g += `<line x1="${ends[0]}" x2="${ends[1]}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.5" opacity=".6"/>`;
-    for (const [s, e] of iso.exons) g += rect(s, e, y, 12, `fill="#fff" stroke="${col}" stroke-width="1.5"`);
+    for (const [s, e] of iso.exons) g += rect(s, e, y, 12, `style="fill:var(--paper)" stroke="${col}" stroke-width="1.5"`);
     for (const [s, e] of iso.cds) g += rect(s, e, y, 26, `fill="${col}"`);
     // Parte codificante que la otra isoforma no usa
     const cuts = [...new Set([...iso.cds, ...other.cds].flatMap(([s, e]) => [s, e + 1]))].sort((p, q) => p - q);
@@ -281,7 +274,9 @@ function drawExons(d, A, B) {
   };
   svg.setAttribute("viewBox", `0 0 ${W} 110`);
   svg.setAttribute("aria-label", `Exones de ${A.label} y ${B.label}. Las cajas llenas codifican proteína; en el color de contraste, lo que la otra forma no usa.`);
-  svg.innerHTML = row(A, B, 30, C.a) + row(B, A, 80, C.b);
+  const paint = () => { svg.innerHTML = row(A, B, 30, C.a) + row(B, A, 80, C.b); };
+  paint();
+  onMode.push(paint);
 }
 
 /* ---------- recorrido guiado ---------- */

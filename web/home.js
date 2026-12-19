@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(`falta ${url}`); return r.json(); });
 let choose = () => {};
+setupMode();
 
 const helix = import("./helix.js").then(m => m.createHelix($("helix"))).catch(e => { console.error(e); return null; });
 helix.then(h => { if (!h) $("helix").hidden = true; });
@@ -13,14 +14,16 @@ json("data/catalog.json").then(catalog => {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = g.gene;
-    b.style.setProperty("--g", g.colors.a);
+    b.style.setProperty("--ga", g.colors.a);
+    b.style.setProperty("--gb", g.colors.b);
     b.onclick = () => choose(g.gene);
     quick.append(b);
   });
 
+  let colors = null;
   choose = gene => {
     const g = catalog.find(x => x.gene === gene);
-    applyTheme(g.colors);
+    colors = applyTheme(g.colors);
     select.value = gene;
     $("question").textContent = g.question;
     $("summary").textContent = g.why;
@@ -50,12 +53,17 @@ json("data/catalog.json").then(catalog => {
     btns[1].setAttribute("aria-pressed", "false");
     Promise.all([helix, json(`data/genes/${gene}.json`)]).then(([h, d]) => {
       if (!h || select.value !== gene) return; // se eligió otro gen mientras cargaba
-      h.setGene(spliceSegments(d).segs, g.colors);
+      h.setGene(spliceSegments(d).segs, colors);
       h.setIso(btns[1].getAttribute("aria-pressed") === "true" ? 1 : 0);
     }).catch(console.error);
   };
   select.onchange = () => choose(select.value);
   choose("BCL2L1");
+  onMode.push(() => {
+    const alt = $("fates").lastChild.getAttribute("aria-pressed") === "true";
+    choose(select.value);
+    if (alt) $("fates").lastChild.click();
+  });
 }).catch(e => { $("summary").textContent = `No se pudieron cargar los datos: ${e.message}`; });
 
 /* ---------- red de interacciones: se carga al acercarse ---------- */
@@ -73,37 +81,4 @@ new IntersectionObserver((es, io) => {
     .catch(e => { console.error(e); $("graph").textContent = "No se pudo cargar la red."; });
 }, { rootMargin: "400px" }).observe($("red"));
 
-function drawNetwork([net, catalog]) {
-  const color = Object.fromEntries(catalog.map(g => [g.gene, g.colors]));
-  const el = $("graph");
-  const ends = l => color[l.source.id || l.source] || color[l.target.id || l.target];
-  const graph = ForceGraph3D()(el)
-    .width(el.clientWidth).height(el.clientHeight)
-    .backgroundColor("#F6F8FA").showNavInfo(false)
-    .graphData(net)
-    .nodeLabel(n => `<span style="color:#14202A;font-weight:600">${n.id}</span>`)
-    .nodeColor(n => n.catalog ? color[n.id].a : color[n.group] ? color[n.group].b : "#B4C0C8")
-    .nodeVal(n => n.catalog ? 34 : 1.2)
-    .nodeOpacity(1).nodeResolution(20)
-    .linkColor(l => ends(l) ? ends(l).a : "#8795A0")
-    .linkOpacity(0.16)
-    .onNodeClick(n => { if (n.catalog) location.href = `gene.html#${n.id}`; });
-  graph.d3Force("charge").strength(-60);
-  graph.cameraPosition({ z: 520 });
-  // La rueda debe desplazar la página, no acercar la red
-  graph.controls().noZoom = true;
-  graph.controls().enableZoom = false;
-
-  let held = false, angle = 0, seen = true;
-  el.addEventListener("pointerdown", () => { held = true; });
-  new IntersectionObserver(es => {
-    seen = es[es.length - 1].isIntersecting;
-    if (seen) graph.resumeAnimation(); else graph.pauseAnimation();
-  }).observe(el);
-  if (!reduce) setInterval(() => {
-    if (held || !seen || document.hidden) return;
-    angle += 0.002;
-    graph.cameraPosition({ x: 520 * Math.sin(angle), y: 0, z: 520 * Math.cos(angle) });
-  }, 33);
-  new ResizeObserver(() => graph.width(el.clientWidth).height(el.clientHeight)).observe(el);
-}
+json("data/pharma.json").then(drawPharma).catch(e => { console.error(e); $("pharma-empty").hidden = false; $("pharma-empty").textContent = "No se pudo cargar la tabla de fármacos."; });

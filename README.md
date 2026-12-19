@@ -38,7 +38,10 @@ Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
 - **Dos visores 3D** con la misma postura inicial, giro sincronizado y lo que cambia en el color de contraste.
 - **Modo VMD** (`web/viewer.js`, `web/vmdsel.js`): Drawing Method, Coloring Method, plano de corte y Selected Atoms con la sintaxis de VMD, por ejemplo `same residue as (within 4 of resid 126 to 188)`. La palabra `cambia` es nuestra: equivale a los residuos propios de cada isoforma. Admite un subconjunto del lenguaje; si algo no existe, lo dice.
 - **Abrir en VMD de escritorio**: aparece si `server.py` corre en la misma computadora y encuentra VMD. Si está en otra carpeta, indícala con la variable `VMD_PATH`.
-- **Editor de exones**, niveles Curioso, Estudiante y Científico, lectura en voz alta y recorrido guiado.
+- **Editor de exones**, niveles Curioso, Estudiante y Científico, y recorrido guiado.
+- **Modo claro y oscuro**: se elige en la cabecera y el navegador lo recuerda. Los colores de cada gen se adaptan (`web/theme.js`).
+- **Red de interacciones** (`web/network.js`): se gira, se desplaza y sus puntos se mueven; al pasar el cursor por uno de los 10 genes se ven sus dos formas. Las imágenes están en `web/data/thumbs/GEN_a.webp` y `GEN_b.webp`.
+- **Tabla de fármacos** en la portada, con filtros, estado y enlaces a fuentes oficiales (`web/data/pharma.json`).
 - Ventajas, desventajas, enfermedades y farmacología por isoforma. Esos textos deben pasar la lista de [REVISION_BIO.md](REVISION_BIO.md).
 
 ### Chat "Pregúntale a la proteína" (Grok)

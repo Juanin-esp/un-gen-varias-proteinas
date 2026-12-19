@@ -1,0 +1,226 @@
+[
+ {
+  "gene": "INS",
+  "side": "ab",
+  "group": "directo",
+  "drug": "Insulina humana recombinante y análogos (glargina, lispro, aspart)",
+  "how": "La proteína misma es el medicamento",
+  "conditions": [
+   "Diabetes tipo 1",
+   "Diabetes tipo 2",
+   "Diabetes gestacional"
+  ],
+  "state": "aprobado",
+  "status": "Aprobada (FDA y EMA)",
+  "links": [
+   {
+    "name": "DrugBank DB00030",
+    "url": "https://go.drugbank.com/drugs/DB00030"
+   },
+   {
+    "name": "UniProt P01308",
+    "url": "https://www.uniprot.org/uniprotkb/P01308"
+   }
+  ]
+ },
+ {
+  "gene": "FAS",
+  "side": "b",
+  "group": "directo",
+  "drug": "Asunercept (APG101)",
+  "how": "Versión recombinante de la parte soluble de FAS, unida a un anticuerpo",
+  "conditions": [
+   "Glioblastoma recurrente",
+   "Síndromes mielodisplásicos"
+  ],
+  "state": "ensayo",
+  "status": "En ensayos, fase 2",
+  "links": [
+   {
+    "name": "NCI: asunercept",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/asunercept"
+   },
+   {
+    "name": "Ensayo NCT01071837",
+    "url": "https://clinicaltrials.gov/study/NCT01071837"
+   }
+  ]
+ },
+ {
+  "gene": "BDNF",
+  "side": "a",
+  "group": "directo",
+  "drug": "AAV2-BDNF (terapia génica)",
+  "how": "Lleva el gen de BDNF al cerebro",
+  "conditions": [
+   "Enfermedad de Alzheimer",
+   "Deterioro cognitivo leve"
+  ],
+  "state": "ensayo",
+  "status": "En ensayos, fase 1",
+  "links": [
+   {
+    "name": "Ensayo NCT05040217",
+    "url": "https://clinicaltrials.gov/study/NCT05040217"
+   }
+  ]
+ },
+ {
+  "gene": "BCL2L1",
+  "side": "a",
+  "group": "diana",
+  "drug": "Navitoclax (ABT-263)",
+  "how": "Ocupa el surco de Bcl-xL y deja que la célula dañada muera",
+  "conditions": [
+   "Mielofibrosis",
+   "Linfomas",
+   "Leucemia linfocítica crónica"
+  ],
+  "state": "ensayo",
+  "status": "En ensayos, fase 3",
+  "links": [
+   {
+    "name": "DrugBank DB12340",
+    "url": "https://go.drugbank.com/drugs/DB12340"
+   },
+   {
+    "name": "NCI: navitoclax",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/navitoclax"
+   }
+  ]
+ },
+ {
+  "gene": "VEGFA",
+  "side": "a",
+  "group": "diana",
+  "drug": "Bevacizumab, ranibizumab, aflibercept y faricimab",
+  "how": "Atrapan VEGF-A para que no crezcan vasos nuevos",
+  "conditions": [
+   "Degeneración macular húmeda",
+   "Retinopatía diabética",
+   "Cáncer colorrectal, pulmonar y renal"
+  ],
+  "state": "aprobado",
+  "status": "Aprobados (FDA y EMA)",
+  "links": [
+   {
+    "name": "DrugBank: bevacizumab",
+    "url": "https://go.drugbank.com/drugs/DB00112"
+   },
+   {
+    "name": "DrugBank: ranibizumab",
+    "url": "https://go.drugbank.com/drugs/DB01270"
+   }
+  ]
+ },
+ {
+  "gene": "PKM",
+  "side": "ab",
+  "group": "diana",
+  "drug": "Mitapivat; TEPP-46 (preclínico)",
+  "how": "Mitapivat activa la piruvato quinasa de los glóbulos rojos (gen PKLR) y también PKM2",
+  "conditions": [
+   "Anemia por deficiencia de piruvato quinasa",
+   "Anemia por talasemia"
+  ],
+  "state": "aprobado",
+  "status": "Mitapivat aprobado (FDA); TEPP-46 preclínico",
+  "links": [
+   {
+    "name": "DrugBank DB16236",
+    "url": "https://go.drugbank.com/drugs/DB16236"
+   }
+  ]
+ },
+ {
+  "gene": "BRCA1",
+  "side": "ab",
+  "group": "diana",
+  "drug": "Olaparib, talazoparib, rucaparib y niraparib",
+  "how": "Bloquean PARP: la célula sin BRCA1 funcional ya no puede reparar su ADN",
+  "conditions": [
+   "Cáncer de mama",
+   "Cáncer de ovario",
+   "Cáncer de páncreas y próstata"
+  ],
+  "state": "aprobado",
+  "status": "Aprobados (FDA y EMA)",
+  "links": [
+   {
+    "name": "DrugBank: olaparib",
+    "url": "https://go.drugbank.com/drugs/DB09074"
+   },
+   {
+    "name": "NCI: olaparib",
+    "url": "https://www.cancer.gov/about-cancer/treatment/drugs/olaparib"
+   }
+  ]
+ },
+ {
+  "gene": "TP53",
+  "side": "a",
+  "group": "ensayo",
+  "drug": "Eprenetapopt (APR-246) e idasanutlin",
+  "how": "Buscan devolver a p53 su función o protegerla de su degradación",
+  "conditions": [
+   "Síndrome mielodisplásico con TP53 mutado",
+   "Leucemia mieloide aguda"
+  ],
+  "state": "ensayo",
+  "status": "Llegaron a fase 3, sin aprobación",
+  "links": [
+   {
+    "name": "NCI: eprenetapopt",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/eprenetapopt"
+   },
+   {
+    "name": "DrugBank: idasanutlin",
+    "url": "https://go.drugbank.com/drugs/DB12325"
+   }
+  ]
+ },
+ {
+  "gene": "MAPT",
+  "side": "ab",
+  "group": "ensayo",
+  "drug": "BIIB080 y bepranemab",
+  "how": "BIIB080 reduce toda la proteína tau, 4R y 3R",
+  "conditions": [
+   "Enfermedad de Alzheimer"
+  ],
+  "state": "ensayo",
+  "status": "En ensayos, fase 2",
+  "links": [
+   {
+    "name": "Ensayo NCT05399888",
+    "url": "https://clinicaltrials.gov/study/NCT05399888"
+   },
+   {
+    "name": "UniProt P10636",
+    "url": "https://www.uniprot.org/uniprotkb/P10636"
+   }
+  ]
+ },
+ {
+  "gene": "CASP9",
+  "side": "a",
+  "group": "ensayo",
+  "drug": "Rimiducid (AP1903)",
+  "how": "Enciende iCasp9, una caspasa-9 modificada que sirve de interruptor de seguridad",
+  "conditions": [
+   "Enfermedad injerto contra huésped en terapia celular"
+  ],
+  "state": "ensayo",
+  "status": "En ensayos, sin aprobación",
+  "links": [
+   {
+    "name": "DrugBank DB04974",
+    "url": "https://go.drugbank.com/drugs/DB04974"
+   },
+   {
+    "name": "NCI: rimiducid",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rimiducid"
+   }
+  ]
+ }
+]
