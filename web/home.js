@@ -82,3 +82,20 @@ new IntersectionObserver((es, io) => {
 }, { rootMargin: "400px" }).observe($("red"));
 
 json("data/pharma.json").then(drawPharma).catch(e => { console.error(e); $("pharma-empty").hidden = false; $("pharma-empty").textContent = "No se pudo cargar la tabla de fármacos."; });
+
+setupGuti({
+  gene: () => $("gene-select").value || "BCL2L1",
+  stops: [
+    ["inicio", "Empieza por aquí", "Elige un gen abajo y prueba sus dos formas: los tramos que una no usa salen de la hélice."],
+    ["red", "La red de proteínas", "Cada punto es una proteína. Pasa el cursor por uno grande para ver sus dos formas y haz clic para entrar."],
+    ["farmacos", "Fármacos y evidencia", "Busca un gen, un fármaco o una enfermedad. Cada fila dice en qué estado está y enlaza su fuente."],
+  ],
+  answers: [
+    ["¿Qué es una isoforma?", "Es una de las versiones de proteína que puede fabricar un mismo gen. La célula corta y une el mensaje de maneras distintas, y de cada una sale una forma diferente.", /isoforma|splicing|empalme/],
+    ["¿Qué es un exón?", "Es un trozo del gen que se queda en el mensaje final. Si una forma usa un exón que la otra no, sus proteínas pueden cambiar. En la hélice, esos tramos llevan otro color.", /exon|helice|tramo/],
+    ["¿Por dónde empiezo?", "Por BCL2L1: una de sus formas protege a la célula y la otra la lleva a morir. Pulsa el botón «Explorar» para ver las dos en 3D.", /empiez|empez|comenz|explor|elegir/],
+    ["¿Cómo uso la red?", "Arrastra el fondo para girar y un punto para moverlo. Tras un clic, la rueda acerca. Si te pierdes, pulsa «Centrar».", /\bred\b|punto|mover|muevo|zoom/],
+    ["¿De dónde salen los datos?", "De GENCODE 50, AlphaFold DB, STRING y las fuentes enlazadas en la tabla de fármacos. Las estructuras de AlphaFold son predicciones.", /dato|fuente|real|alphafold/],
+    ["¿Me puede decir qué tomar?", "No. Esta página es educativa: cualquier tratamiento, dosis u horario debe indicarlo un profesional de la salud.", /tomar|dosis|medic|tratam|farmac/],
+  ],
+});

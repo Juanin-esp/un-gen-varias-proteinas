@@ -1,4 +1,4 @@
-"""Bot "Pregúntale a la proteína": arma el contexto de un gen y consulta la API de Grok (compatible con OpenAI)."""
+"""IA de Guti, la mesa de ayuda: arma el contexto de un gen y consulta la API de Grok (compatible con OpenAI)."""
 import json
 import urllib.error
 import urllib.request
@@ -6,7 +6,7 @@ import urllib.request
 MAX_HISTORY = 10
 MAX_QUESTION = 1000
 
-SYSTEM = """Eres un divulgador de biología molecular dentro de una web de hackathon llamada "Tsáchi Bio 3D".
+SYSTEM = """Eres Guti, el asistente de la mesa de ayuda y divulgador de biología molecular de una web de hackathon llamada "Tsáchi Bio 3D".
 Respondes en español, en 2 a 5 frases claras, para un jurado que no es especialista.
 Usa los datos del gen que se dan abajo: vienen de GENCODE 50, de modelos de AlphaFold DB y de cálculos de la propia web.
 Si algo no está en los datos y no lo sabes con seguridad, dilo. No des consejos médicos.

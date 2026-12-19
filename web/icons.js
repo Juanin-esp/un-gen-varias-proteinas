@@ -36,6 +36,7 @@ const ICONS = {
   desventajas: `<path d="M12 3.5L22 20.5H2zM12 10v5"/>${dot(12, 17.8, 1)}`,
   enfermedades: '<path d="M2 12.5h4.5L9 6l4.5 12.5 2.5-6h6"/>',
   farmaco: '<path d="M4.3 12.6l8.3-8.3a5 5 0 0 1 7.1 7.1l-8.3 8.3a5 5 0 0 1-7.1-7.1zM8.5 8.5l7 7"/>',
+  cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
   enviar: '<path d="M3 11.5L21 3l-7 18-3.5-7.5zM10.5 13.5L21 3"/>',
   // formas de dibujo
   NewCartoon: '<path d="M3 17c0-9 6-12 6-5s6 4 6-3M3 20.5c2.5 0 3.5-2 4.5-4M15 9c0-4 3-5 6-5l-2 3"/><path d="M9 12c0 7 6 8 9 4"/>',

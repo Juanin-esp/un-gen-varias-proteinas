@@ -56,8 +56,7 @@ function render(d) {
   drawExons(d, A, B);
   drawStructures(d, A, B, onlyA, onlyB);
   prepararFarmacos(d.gene, onlyA);
-  setupChat(d, A, B);
-  setupTour();
+  startGuti(d, A, B);
 
   const img = $("render-img");
   img.onload = () => { $("render").hidden = false; };
@@ -137,6 +136,7 @@ function setupSide(root, iso, other, only, side, key) {
     }],
   ];
   const bar = el("div", "facts"), box = el("div", "factbox");
+  bar.id = `tabs-${key}`;
   box.hidden = true;
   box.id = `facts-${key}`;
   tabs.forEach(([name, ico, fill]) => {
@@ -276,29 +276,31 @@ function drawExons(d, A, B) {
   $("clear-exon").onclick = () => choose(null);
 }
 
-/* ---------- recorrido guiado ---------- */
-function setupTour() {
-  const steps = [
-    ["hero", "Empieza aquí: cambia la proteína que fabrica la célula y mira qué le ocurre."],
-    ["compare", "Las dos formas, en la misma posición. Lo que cambia entre ellas lleva otro color."],
-    ["side-a", "Debajo de cada forma puedes abrir sus ventajas, desventajas, enfermedades y farmacología."],
-    ["merge", "Desliza para juntar las dos formas y ver dónde coinciden."],
-    ["tech", "Y aquí está el respaldo: transcritos, longitudes y estructuras."],
-  ];
-  const card = $("tour");
-  let i = 0;
-  const clear = () => document.querySelectorAll(".lit").forEach(n => n.classList.remove("lit"));
-  const show = () => {
-    clear();
-    const n = $(steps[i][0]);
-    n.classList.add("lit");
-    n.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-    $("tour-text").textContent = `${i + 1} de ${steps.length}. ${steps[i][1]}`;
-    $("tour-next").textContent = i === steps.length - 1 ? "Terminar" : "Siguiente";
-  };
-  const end = () => { clear(); card.hidden = true; $("tour-start").focus({ preventScroll: true }); };
-  $("tour-start").onclick = () => { i = 0; card.hidden = false; show(); $("tour-next").focus({ preventScroll: true }); };
-  $("tour-next").onclick = () => { if (++i < steps.length) show(); else end(); };
-  $("tour-end").onclick = end;
-  addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden) end(); });
+/* ---------- Guti, la mesa de ayuda ---------- */
+function startGuti(d, A, B) {
+  const rm = d.comparison.rmsd_confident ?? d.comparison.rmsd, same = A.sequence === B.sequence;
+  const list = iso => iso.diseases.join("; ");
+  setupGuti({
+    gene: () => d.gene,
+    stops: [
+      ["hero", `Este es el gen ${d.gene}`, `Pulsa ${A.label} o ${B.label} debajo de la célula y mira qué le ocurre con cada una.`],
+      ["compare", "Las dos proteínas en 3D", `A la izquierda está ${A.label} y a la derecha, ${B.label}. Arrastra una y giran juntas; el zoom es de cada lado.${same ? "" : " Lo que cambia lleva otro color."}`],
+      ["tabs-a", "Qué hace cada forma", "Abre sus ventajas, desventajas, posibles enfermedades y farmacología."],
+      ["merge", "Una sobre otra", "Elige por dónde entran y cómo giran, y desliza para juntarlas. Así se ve en qué coinciden."],
+      ["tech", "Los datos de respaldo", "Aquí están los transcritos, las longitudes y la confianza de cada estructura."],
+      ["exons", "Los exones", "Son los trozos del gen que forman cada mensaje. Toca un bloque relleno y te lo muestro en 3D."],
+      ["complejos", "Fármacos en su sitio", "Son estructuras experimentales. Toca un residuo para ver dónde roza al fármaco."],
+    ],
+    answers: [
+      ["¿Qué es una isoforma?", "Es una de las versiones de proteína que puede fabricar un mismo gen. La célula corta y une el mensaje de maneras distintas, y de cada una sale una forma diferente.", /isoforma|splicing|empalme/],
+      [`¿Por qué ${A.label} y ${B.label} son distintas?`, `${d.why} ${d.mechanism}`, /distint|diferen|cambia/],
+      ["¿Qué hace cada una?", `${A.label}: ${A.simple}\n\n${B.label}: ${B.simple}`, /que hace|funcion|para que sirve/],
+      ["¿Qué significa el RMSD?", same ? "Mide cuánto se separan dos formas al ponerlas una sobre otra. Aquí las dos tienen la misma secuencia, así que la proteína es la misma."
+        : `Mide cuánto se separan, en promedio, las partes comunes al poner una forma sobre otra. Aquí es de ${rm} Å. ${rm < 2 ? "Es poco: las partes comunes son casi iguales." : "Es alto, pero ojo: en un modelo predicho, las zonas flexibles también lo aumentan."}`, /rmsd|angstrom|superp/],
+      ["¿Con qué enfermedades se relaciona?", `${A.label}: ${list(A)}.\n\n${B.label}: ${list(B)}.\n\nEs información educativa, no un diagnóstico.`, /enferm|cancer|diabet|alzheimer/],
+      ["¿Las estructuras son reales?", `Las de ${A.label} y ${B.label} son predicciones de AlphaFold, no experimentos.${$("complejos").hidden ? "" : " Las de la sección de fármacos sí son experimentales y vienen del PDB."}`, /real|alphafold|predic|confia|plddt/],
+      ["¿Cómo muevo las moléculas?", "Arrastra para girar y usa la rueda o pellizca para acercar. «Mover juntas» copia el giro al otro lado y «Centrar vista fija» vuelve al inicio.", /mover|muevo|girar|giro|zoom|acerc|centrar/],
+      ["¿Hay fármacos relacionados?", `${A.label}: ${A.pharma.role}\n\n${B.label}: ${B.pharma.role}\n\nNo puedo indicar dosis ni tratamientos: eso le corresponde a un profesional de la salud.`, /farmac|medic|dosis|tratam|pastilla/],
+    ],
+  });
 }

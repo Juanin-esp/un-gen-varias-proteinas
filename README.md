@@ -44,18 +44,19 @@ Luego abrir http://localhost:8765. Todo funciona sin internet salvo el chat.
 - **Una sobre otra** (`web/merge.js`): un deslizador junta las dos isoformas hasta superponerlas. Se elige por dónde entra cada una, cómo gira y qué destacar; la posición final no depende del modo.
 - **Exones en 3D**: al elegir un bloque del diagrama de exones, su tramo se colorea y se acerca en el visor.
 - **Fármacos unidos a la proteína** (`web/farmacos.js`): complejos experimentales del PDB para BCL2L1 (2YXJ, 4QNQ) y PKM (4G1N), con los residuos de contacto.
-- **Íconos propios** (`web/icons.js`), niveles Curioso, Estudiante y Científico, y recorrido guiado.
+- **Íconos propios** (`web/icons.js`), y niveles Curioso, Estudiante y Científico.
+- **Guti, la mesa de ayuda** (`web/guti.js`): la bolita de abajo a la derecha explica cada sección al bajar, hace el recorrido guiado y responde preguntas. Las más comunes tienen respuesta guardada y funcionan sin internet.
 - **Modo claro y oscuro**: se elige en la cabecera y el navegador lo recuerda. Los colores de cada gen se adaptan (`web/theme.js`).
 - **Red de interacciones** (`web/network.js`): se gira, se desplaza y sus puntos se mueven; al pasar el cursor por uno de los 10 genes se ven sus dos formas. Las imágenes están en `web/data/thumbs/GEN_a.webp` y `GEN_b.webp`.
 - **Tabla de fármacos** en la portada, con filtros, estado y enlaces a fuentes oficiales (`web/data/pharma.json`).
 - Ventajas, desventajas, enfermedades y farmacología por isoforma. Esos textos deben pasar la lista de [REVISION_BIO.md](REVISION_BIO.md).
 
-### Chat "Pregúntale a la proteína" (Grok)
+### Preguntas libres a Guti (Grok)
 
-Cada página de gen tiene un bot que responde preguntas usando los datos de ese gen (isoformas, regiones, RMSD, textos). Usa la API de Grok (xAI) a través de `server.py`, así la clave nunca llega al navegador ni a GitHub.
+Con una clave, Guti también responde preguntas libres usando los datos del gen (isoformas, regiones, RMSD, textos). Usa la API de Grok (xAI) a través de `server.py`, así la clave nunca llega al navegador ni a GitHub.
 
 1. Copiar `.env.example` como `.env` y pegar la clave en `XAI_API_KEY=`.
-2. Reiniciar `python3 server.py`. Sin clave o sin internet, el chat lo indica y el resto de la web sigue funcionando.
+2. Reiniciar `python3 server.py`. Sin clave o sin internet, Guti usa sus respuestas guardadas y el resto de la web sigue funcionando.
 
 `python3 server.py --lan` deja entrar a otras computadoras de la red (usan tus créditos).
 
