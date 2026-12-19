@@ -60,6 +60,7 @@ function render(d) {
   setupTour();
 
   const img = $("render-img");
+  // Sin carga diferida: la sección está oculta hasta que la imagen carga, y una imagen diferida y oculta nunca se pide
   img.onload = () => { $("render").hidden = false; };
   img.alt = `${A.label} y ${B.label} superpuestas, renderizadas con VMD`;
   img.src = `data/media/${d.gene}.webp`;
